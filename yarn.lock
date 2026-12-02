@@ -2255,20 +2255,20 @@ __metadata:
   linkType: hard
 
 "@tabler/icons-solidjs@npm:^3.49.0":
-  version: 3.53.0
-  resolution: "@tabler/icons-solidjs@npm:3.53.0"
+  version: 3.54.0
+  resolution: "@tabler/icons-solidjs@npm:3.54.0"
   dependencies:
-    "@tabler/icons": "npm:3.53.0"
+    "@tabler/icons": "npm:3.54.0"
   peerDependencies:
     solid-js: ^1.4.7
-  checksum: 10c0/6837aaa153a03bbe1049944448f2adcd1b63fc02862a765f86c6339b6ed5f525e95423e5a9baa96ec4e6783cd5c086a82be371d41102d6941cecb652c90d71ce
+  checksum: 10c0/c350f33aef1656cf9194c34c6a58aa1e24bca23a3b66cf914840f03fb70fb1f6519b9aa590ca73a082999386ee562e940e30d29b2462da57db0ba7a12014ff8a
   languageName: node
   linkType: hard
 
-"@tabler/icons@npm:3.53.0":
-  version: 3.53.0
-  resolution: "@tabler/icons@npm:3.53.0"
-  checksum: 10c0/8caf11a62354a6ba39ad2fd2262f9ddce70e4b7a82d7aaf55620020ce83c2a3a952ed604d8bdca16064982268376fc70f839444d65563320e4bdec33dcec9247
+"@tabler/icons@npm:3.54.0":
+  version: 3.54.0
+  resolution: "@tabler/icons@npm:3.54.0"
+  checksum: 10c0/295cf25cf02524f2a59be3e84fb827f83ea7bae01414bc386c479d36ec018683ebc608649dbd718f72fc4b652025827a689e6ed1c1c3b48c4155aafc5a0185d7
   languageName: node
   linkType: hard
 
