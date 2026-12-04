@@ -10,9 +10,12 @@ export const useSearchWorkspaces = () => {
   const [keyword, setKeyword] = createSignal('')
   const [isSearching, setIsSearching] = createSignal(false)
 
-  createEffect(() => {
-    setKeyword(workspaces()?.meta.searchQuery ?? '')
-  })
+  createEffect(
+    () => workspaces()?.meta.searchQuery ?? '',
+    (searchQuery) => {
+      setKeyword(searchQuery)
+    },
+  )
 
   const handleSearch = async () => {
     setIsSearching(true)

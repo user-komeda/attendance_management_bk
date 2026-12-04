@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@solidjs/testing-library'
-import { createSignal, type JSX } from 'solid-js'
+import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
+import { createSignal } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
+
+import type { JSX } from '@solidjs/web'
 
 import { CommonDialog } from '~/components/CommonDialog'
 
@@ -94,7 +96,7 @@ describe('CommonDialog', () => {
     expect(screen.queryByTestId('dialog-footer')).not.toBeInTheDocument()
   })
 
-  it('DialogからonOpenChangeが呼ばれたときopenを更新すること', () => {
+  it('DialogからonOpenChangeが呼ばれたときopenを更新すること', async () => {
     const [open, setOpen] = createSignal(true)
 
     render(() => (
@@ -109,6 +111,6 @@ describe('CommonDialog', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'close dialog' }))
 
-    expect(open()).toBe(false)
+    await waitFor(() => expect(open()).toBe(false))
   })
 })

@@ -1,5 +1,6 @@
-import { render, screen } from '@solidjs/testing-library'
-import { Bell, Plus, User } from 'lucide-solid'
+import { Bell, Plus, User } from '@lucide/solid'
+import { render, screen, waitFor } from '@solidjs/testing-library'
+import { createSignal } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import { SideMenuWrap, Item } from '~/components/sideMenu/SideMenuWrap'
@@ -11,7 +12,8 @@ vi.mock('@solidjs/router', async (importOriginal) => {
     A: (props: {
       href: string
       children?:
-        import('solid-js').JSX.Element | (() => import('solid-js').JSX.Element)
+        | import('@solidjs/web').JSX.Element
+        | (() => import('@solidjs/web').JSX.Element)
       class?: string
       activeClass?: string
     }) => (
@@ -37,6 +39,23 @@ const itemsWithSeparate: Item[] = [
 ]
 
 describe('SideMenuWrap', () => {
+  it('items と表示方法の変更を反映すること', async () => {
+    const [items, setItems] = createSignal(baseItems)
+    const [isTooltip, setIsTooltip] = createSignal(false)
+    render(() => <SideMenuWrap items={() => items()} isTooltip={isTooltip()} />)
+
+    expect(screen.getByText('Item1')).toBeInTheDocument()
+    setItems(itemsWithSeparate)
+    setIsTooltip(true)
+
+    await waitFor(() => {
+      expect(screen.queryByText('Item1')).not.toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Top1' })).toContainHTML(
+        '<span class="sr-only">Top1</span>',
+      )
+      expect(screen.getAllByRole('navigation')).toHaveLength(2)
+    })
+  })
   it('isTooltip=falseの場合SideMenuを表示すること', () => {
     render(() => <SideMenuWrap items={() => baseItems} isTooltip={false} />)
     expect(screen.getByText('Item1')).toBeInTheDocument()
@@ -45,8 +64,14 @@ describe('SideMenuWrap', () => {
 
   it('isTooltip=trueの場合SideMenuWithTooltipを表示すること', () => {
     render(() => <SideMenuWrap items={() => baseItems} isTooltip={true} />)
-    expect(screen.getByText('Item1')).toBeInTheDocument()
-    expect(screen.getByText('Item2')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Item1' })).toHaveAttribute(
+      'href',
+      '/item1',
+    )
+    expect(screen.getByRole('link', { name: 'Item2' })).toHaveAttribute(
+      'href',
+      '/item2',
+    )
   })
 
   it('separateがある場合はbottomItemsを下部に表示すること', () => {
