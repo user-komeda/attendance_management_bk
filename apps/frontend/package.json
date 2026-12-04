@@ -27,7 +27,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^18.0.6",
-    "h3": "2.0.1",
+    "h3": "2.0.8",
     "jose": "^6.2.12",
     "solid-js": "^2.0.4",
     "tailwind-merge": "^3.7.0",
