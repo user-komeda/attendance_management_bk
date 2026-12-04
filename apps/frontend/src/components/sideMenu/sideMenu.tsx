@@ -1,5 +1,3 @@
-import { A } from '@solidjs/router'
-
 import { Item } from '~/components/sideMenu/SideMenuWrap'
 import { buttonVariants } from '~/components/ui/button'
 import { cn } from '~/lib/utils'
@@ -10,7 +8,7 @@ const SideMenuLink = (props: {
   text: string
   Icon: Item['icon']
 }) => (
-  <A
+  <a
     href={props.href}
     class={cn(
       buttonVariants({
@@ -21,12 +19,12 @@ const SideMenuLink = (props: {
       'w-full justify-start gap-2',
       'text-muted-foreground hover:text-foreground',
       'dark:hover:bg-muted dark:text-muted-foreground dark:bg-transparent dark:hover:text-white',
+      'data-[active]:bg-violet-100 data-[active]:font-semibold data-[active]:text-violet-700 data-[active]:hover:bg-violet-100 data-[active]:hover:text-violet-700',
     )}
-    activeClass="bg-violet-100 text-violet-700 font-semibold hover:bg-violet-100 hover:text-violet-700"
   >
     {props.Icon && <props.Icon />}
     <span>{props.text}</span>
-  </A>
+  </a>
 )
 
 export const SideMenu = (props: Item) => {
