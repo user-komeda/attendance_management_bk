@@ -1,14 +1,23 @@
-import { MemoryRouter, Route } from '@solidjs/router'
+import { createRouter, memoryHistory } from '@solidjs/router'
 import { render, screen } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
 
-import Home from '~/routes/(auth)'
+import { WorkspaceProvider } from '~/provider/workspacesProvider'
+import Home from '~/routes/(auth)/(home)/index'
 
-vi.mock('~/components/RequireAuth', () => ({
-  default: (props: { children?: import('solid-js').JSX.Element }) => (
-    <div>{props.children}</div>
-  ),
-}))
+const Router = createRouter({
+  routes: [
+    {
+      path: '/',
+      component: () => (
+        <WorkspaceProvider>
+          <Home />
+        </WorkspaceProvider>
+      ),
+    },
+  ],
+  history: memoryHistory(),
+})
 
 // mock useSubmission and bffFetchWrapper
 vi.mock('~/util/bffFetchWrapper', () => ({
@@ -29,11 +38,7 @@ vi.mock('~/util/bffFetchWrapper', () => ({
 
 describe('home Route', () => {
   it('renders HomePage', async () => {
-    render(() => (
-      <MemoryRouter>
-        <Route path="/" component={Home} />
-      </MemoryRouter>
-    ))
+    render(() => <Router />)
 
     expect(await screen.findByText('Test Workspace')).toBeInTheDocument()
   })

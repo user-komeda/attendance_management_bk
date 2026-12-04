@@ -1,10 +1,10 @@
-import { render, screen } from '@solidjs/testing-library'
+import { render, screen, waitFor } from '@solidjs/testing-library'
 import { describe, it, expect } from 'vitest'
 
 import { useUserId, UserIdProvider } from '~/provider/userIdProvider'
 
 describe('UserIdProvider', () => {
-  it('provides userId and can update it', () => {
+  it('provides userId and can update it', async () => {
     const TestComponent = () => {
       const { userId, setUserId } = useUserId()
       return (
@@ -23,10 +23,12 @@ describe('UserIdProvider', () => {
 
     expect(screen.getByTestId('user-id')).toHaveTextContent('initial-id')
     screen.getByRole('button').click()
-    expect(screen.getByTestId('user-id')).toHaveTextContent('new-id')
+    await waitFor(() =>
+      expect(screen.getByTestId('user-id')).toHaveTextContent('new-id'),
+    )
   })
 
-  it('can clear userId', () => {
+  it('can clear userId', async () => {
     const TestComponent = () => {
       const { userId, clearUserId } = useUserId()
       return (
@@ -45,7 +47,9 @@ describe('UserIdProvider', () => {
 
     expect(screen.getByTestId('user-id')).toHaveTextContent('some-id')
     screen.getByRole('button').click()
-    expect(screen.getByTestId('user-id')).toHaveTextContent('')
+    await waitFor(() =>
+      expect(screen.getByTestId('user-id')).toBeEmptyDOMElement(),
+    )
   })
 
   it('throws error when used outside provider', () => {

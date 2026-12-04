@@ -1,6 +1,8 @@
-import { MemoryRouter, Route, RouteSectionProps } from '@solidjs/router'
+import { RouteSectionProps } from '@solidjs/router'
 import { render, screen } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
+
+import type { JSX } from '@solidjs/web'
 
 import AuthLayout from '~/routes/(auth)'
 
@@ -8,7 +10,7 @@ const mockWorkspaceDetail = { value: undefined as unknown }
 const mockWorkspaceList = { value: [] as unknown[] }
 
 vi.mock('~/provider/workspacesProvider', () => ({
-  WorkspaceProvider: (props: { children: import('solid-js').JSX.Element }) => (
+  WorkspaceProvider: (props: { children: JSX.Element }) => (
     <>{props.children}</>
   ),
   useWorkspace: () => ({
@@ -18,7 +20,7 @@ vi.mock('~/provider/workspacesProvider', () => ({
 
 vi.mock('~/provider/workspacesDetailProvider', () => ({
   WorkspaceDetailProvider: (props: {
-    children: import('solid-js').JSX.Element
+    children: JSX.Element
     slug?: string
   }) => <>{props.children}</>,
   useWorkspaceDetail: () => ({
@@ -27,13 +29,18 @@ vi.mock('~/provider/workspacesDetailProvider', () => ({
 }))
 
 vi.mock('~/components/sideMenu/SideMenuWrap', () => ({
-  SideMenuWrap: (props: { isTooltip: boolean }) => (
-    <div data-testid={props.isTooltip ? 'icon-menu' : 'detail-menu'} />
+  SideMenuWrap: (props: { isTooltip: boolean; items: () => unknown[] }) => (
+    <div data-testid={props.isTooltip ? 'icon-menu' : 'detail-menu'}>
+      {props.items().length}
+    </div>
   ),
 }))
 
 vi.mock('~/util/sideMenuItems', () => ({
-  buildSideIconItems: () => [{ key: 'icon' }],
+  buildSideIconItems: (getWorkspaces: () => unknown) => {
+    getWorkspaces()
+    return [{ key: 'icon' }]
+  },
   buildSideMenuItems: () => [{ key: 'menu' }],
 }))
 
@@ -48,8 +55,8 @@ vi.mock('~/util/bffFetchWrapper', () => ({
 }))
 
 vi.mock('~/components/RequireAuth', () => ({
-  default: (props: { children?: import('solid-js').JSX.Element }) => (
-    <div>{props.children}</div>
+  default: (props: { children?: JSX.Element }) => (
+    <div data-testid="require-auth">{props.children}</div>
   ),
 }))
 
@@ -63,6 +70,7 @@ vi.mock('@solidjs/router', async (importOriginal) => {
         return mockPathname.value
       },
     }),
+    useParams: () => ({}),
   }
 })
 
@@ -72,19 +80,15 @@ describe('AuthLayout', () => {
     mockWorkspaceDetail.value = undefined
 
     render(() => (
-      <MemoryRouter>
-        <Route
-          path="/"
-          component={(props: RouteSectionProps) => (
-            <AuthLayout {...props}>
-              <div data-testid="child">Authenticated Content</div>
-            </AuthLayout>
-          )}
-        />
-      </MemoryRouter>
+      <AuthLayout {...({} as RouteSectionProps)}>
+        <div data-testid="child">Authenticated Content</div>
+      </AuthLayout>
     ))
 
     expect(await screen.findByText('Authenticated Content')).toBeInTheDocument()
+    expect(screen.getByTestId('require-auth')).toContainElement(
+      screen.getByTestId('child'),
+    )
     expect(screen.getByTestId('icon-menu')).toBeInTheDocument()
     expect(screen.queryByTestId('detail-menu')).not.toBeInTheDocument()
   })
@@ -94,16 +98,9 @@ describe('AuthLayout', () => {
     mockWorkspaceDetail.value = { id: 'workspace-id' }
 
     render(() => (
-      <MemoryRouter>
-        <Route
-          path="/"
-          component={(props: RouteSectionProps) => (
-            <AuthLayout {...props}>
-              <div data-testid="child">Blog Content</div>
-            </AuthLayout>
-          )}
-        />
-      </MemoryRouter>
+      <AuthLayout {...({} as RouteSectionProps)}>
+        <div data-testid="child">Blog Content</div>
+      </AuthLayout>
     ))
 
     expect(await screen.findByText('Blog Content')).toBeInTheDocument()

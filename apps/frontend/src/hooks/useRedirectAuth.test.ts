@@ -77,6 +77,15 @@ describe('useRequireAuth', () => {
     })
   })
 
+  it('通信エラーの場合も未認証としてリダイレクトすること', async () => {
+    vi.mocked(bffFetchWrapper).mockRejectedValue(new Error('network error'))
+
+    const { result } = renderHook(() => useRequireAuth())
+    await waitFor(() => expect(result.isLoading()).toBe(false))
+    expect(result.isAuthenticated()).toBe(false)
+    expect(mockNavigate).toHaveBeenCalledWith('/signin', { replace: true })
+  })
+
   it('dataがnullの場合も未認証として扱うこと', async () => {
     vi.mocked(bffFetchWrapper).mockResolvedValue({
       ok: true,

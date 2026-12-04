@@ -1,4 +1,4 @@
-import { ColumnDef, TableFeatures } from '@tanstack/solid-table'
+import { ColumnDef, TableFeatures } from '@tanstack/table-core'
 import { Show } from 'solid-js'
 
 import { BasicDataTable } from '~/components/table/BasicDataTable'

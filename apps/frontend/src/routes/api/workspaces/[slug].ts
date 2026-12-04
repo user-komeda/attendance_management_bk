@@ -1,4 +1,4 @@
-import { APIEvent } from '@solidjs/start/server/spa'
+import type { APIEvent } from 'filesystem-routing/api'
 
 import getCurrentUserId from '~/lib/getCurrentUserId'
 import { WorkSpaceWithMemberShips } from '~/schema/api/workSpaces'
@@ -13,7 +13,7 @@ export const GET = async (event: APIEvent) => {
     })
   }
 
-  const slug = event.params.slug
+  const slug = event.params?.slug
 
   if (!slug) {
     return new Response(

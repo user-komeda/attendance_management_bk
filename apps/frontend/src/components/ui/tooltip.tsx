@@ -1,34 +1,33 @@
-import type { ValidComponent } from 'solid-js'
-import { splitProps, type Component } from 'solid-js'
+import type { ComponentProps } from '@solidjs/web'
+import { omit } from 'solid-js'
 
-import type { PolymorphicProps } from '@kobalte/core/polymorphic'
-import * as TooltipPrimitive from '@kobalte/core/tooltip'
+import {
+  Tooltip as SdkTooltip,
+  TooltipTrigger as SdkTooltipTrigger,
+  TooltipContent as SdkTooltipContent,
+} from '@ui-sdk/solid/tooltip'
 
 import { cn } from '~/lib/utils'
 
-const TooltipTrigger = TooltipPrimitive.Trigger
+const TooltipTrigger = SdkTooltipTrigger
 
-const Tooltip: Component<TooltipPrimitive.TooltipRootProps> = (props) => {
-  return <TooltipPrimitive.Root gutter={4} {...props} />
-}
+const Tooltip = SdkTooltip
 
-type TooltipContentProps<T extends ValidComponent = 'div'> =
-  TooltipPrimitive.TooltipContentProps<T> & { class?: string | undefined }
+type TooltipContentProps = Omit<
+  ComponentProps<typeof SdkTooltipContent>,
+  'class'
+> & { class?: string }
 
-const TooltipContent = <T extends ValidComponent = 'div'>(
-  props: PolymorphicProps<T, TooltipContentProps<T>>,
-) => {
-  const [local, others] = splitProps(props as TooltipContentProps, ['class'])
+const TooltipContent = (props: TooltipContentProps) => {
+  const others = omit(props, 'class')
   return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
-        class={cn(
-          'bg-popover text-popover-foreground animate-in fade-in-0 zoom-in-95 z-50 origin-[var(--kb-popover-content-transform-origin)] overflow-hidden rounded-md border px-3 py-1.5 text-sm shadow-md',
-          local.class,
-        )}
-        {...others}
-      />
-    </TooltipPrimitive.Portal>
+    <SdkTooltipContent
+      class={cn(
+        'bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 z-50 origin-[var(--transform-origin)] overflow-hidden rounded-md border px-3 py-1.5 text-sm shadow-md',
+        props.class,
+      )}
+      {...others}
+    />
   )
 }
 

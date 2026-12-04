@@ -10,7 +10,10 @@ vi.mock(import('~/util/bffFetchWrapper'), () => ({
 }))
 
 vi.mock('@solidjs/router', () => ({
-  action: vi.fn((fn) => fn),
+  formAction: vi.fn((fn) => fn),
+}))
+
+vi.mock('@solidjs/web', () => ({
   redirect: vi.fn((url) => ({ type: 'redirect', url })),
 }))
 

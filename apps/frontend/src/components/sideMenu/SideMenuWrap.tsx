@@ -24,21 +24,18 @@ interface Props {
 
 // eslint-disable-next-line max-lines-per-function
 export const SideMenuWrap = (props: Props) => {
-  const { items } = props
-  const { isTooltip } = props
-
   const separateIndex = createMemo(() =>
-    items().findIndex((item) => item.separate),
+    props.items().findIndex((item) => item.separate),
   )
 
   const topItems = createMemo(() => {
     const index = separateIndex()
 
     if (index === -1) {
-      return items()
+      return props.items()
     }
 
-    return items().slice(0, index)
+    return props.items().slice(0, index)
   })
 
   const bottomItems = createMemo(() => {
@@ -48,12 +45,12 @@ export const SideMenuWrap = (props: Props) => {
       return []
     }
 
-    return items().slice(index)
+    return props.items().slice(index)
   })
 
   const renderItem = (item: Item) => {
     return (
-      <Show when={isTooltip} fallback={<SideMenu {...item} />}>
+      <Show when={props.isTooltip} fallback={<SideMenu {...item} />}>
         <SideMenuWithTooltip {...item} />
       </Show>
     )

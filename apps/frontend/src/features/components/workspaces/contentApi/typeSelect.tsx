@@ -3,11 +3,7 @@ import { For, Show } from 'solid-js'
 import type { Accessor } from 'solid-js'
 
 import { Flex } from '~/components/ui/flex'
-import {
-  RadioGroup,
-  RadioGroupItem,
-  RadioGroupItemLabel,
-} from '~/components/ui/radio-group'
+import { RadioGroup, RadioGroupItem } from '~/components/ui/radio-group'
 import {
   ApiType,
   CreateContentApiResult,
@@ -35,27 +31,23 @@ const apiTypes = [
 
 const SelectContent = ({ item }: { item: (typeof apiTypes)[number] }) => {
   return (
-    <RadioGroupItem
-      value={item.value}
-      class="h-[250px] rounded border border-slate-200 text-left transition-colors hover:bg-slate-50 data-[checked]:border-indigo-600"
-    >
-      <RadioGroupItemLabel class="h-full w-full cursor-pointer p-6">
-        <Flex
-          flexDirection="col"
-          justifyContent="center"
-          alignItems="center"
-          class="h-full"
-        >
-          <h3 class="mb-6 text-center text-base font-bold text-slate-950">
-            {item.title}
-          </h3>
+    <label class="h-[250px] cursor-pointer rounded border border-slate-200 p-6 text-left transition-colors hover:bg-slate-50 has-[[data-checked]]:border-indigo-600">
+      <RadioGroupItem value={item.value} />
+      <Flex
+        flexDirection="col"
+        justifyContent="center"
+        alignItems="center"
+        class="h-full"
+      >
+        <h3 class="mb-6 text-center text-base font-bold text-slate-950">
+          {item.title}
+        </h3>
 
-          <p class="w-full text-sm leading-6 text-slate-500">
-            {item.description}
-          </p>
-        </Flex>
-      </RadioGroupItemLabel>
-    </RadioGroupItem>
+        <p class="w-full text-sm leading-6 text-slate-500">
+          {item.description}
+        </p>
+      </Flex>
+    </label>
   )
 }
 
@@ -73,6 +65,7 @@ export const TypeSelect = (props: {
 
       <RadioGroup
         name="apiType"
+        aria-label="APIの型"
         defaultValue="list"
         class="mx-auto grid max-w-[680px] grid-cols-2 gap-20"
       >

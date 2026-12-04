@@ -1,4 +1,4 @@
-import { createRoot, createSignal } from 'solid-js'
+import { createRoot, createSignal, flush, runWithOwner } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import { useDataTablePagination } from '~/hooks/table/useDataTablePagination'
@@ -36,7 +36,9 @@ describe('useDataTablePagination', () => {
         onPageSizeChange: vi.fn(),
       })
 
-      setMeta({ ...defaultMeta, page: 2 })
+      runWithOwner(null, () =>
+        flush(() => setMeta({ ...defaultMeta, page: 2 })),
+      )
 
       return new Promise<void>((resolve) => {
         setTimeout(() => {
@@ -62,7 +64,7 @@ describe('useDataTablePagination', () => {
 
       expect(canNextPage()).toBe(true)
 
-      handleNextPage()
+      runWithOwner(null, () => flush(handleNextPage))
 
       expect(pagination()).toEqual({ pageIndex: 1, pageSize: 10 })
       expect(onPageChange).toHaveBeenCalledWith(2, 10)
@@ -88,7 +90,7 @@ describe('useDataTablePagination', () => {
 
       expect(canPreviousPage()).toBe(true)
 
-      handlePreviousPage()
+      runWithOwner(null, () => flush(handlePreviousPage))
 
       expect(pagination()).toEqual({ pageIndex: 0, pageSize: 10 })
       expect(onPageChange).toHaveBeenCalledWith(1, 10)
@@ -159,7 +161,7 @@ describe('useDataTablePagination', () => {
         onPageSizeChange,
       })
 
-      handlePageSizeChange(20)
+      runWithOwner(null, () => flush(() => handlePageSizeChange(20)))
 
       expect(pagination()).toEqual({ pageIndex: 0, pageSize: 20 })
       expect(onPageSizeChange).toHaveBeenCalledWith(20)

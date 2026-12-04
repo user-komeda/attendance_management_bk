@@ -1,4 +1,4 @@
-import { ColumnDef, TableFeatures } from '@tanstack/solid-table'
+import { ColumnDef, TableFeatures } from '@tanstack/table-core'
 import { createRoot } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 

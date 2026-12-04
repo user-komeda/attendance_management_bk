@@ -1,11 +1,11 @@
-import { Plus } from 'lucide-solid'
+import { Plus } from '@lucide/solid'
 import { For, Show } from 'solid-js'
 
 import type { Accessor } from 'solid-js'
 import type { CreateContentApiResult } from '~/features/components/workspaces/contentApi/createForm'
 
 import { Card, CardContent } from '~/components/ui/card'
-import { Switch, SwitchControl, SwitchThumb } from '~/components/ui/switch'
+import { Switch } from '~/components/ui/switch'
 import {
   FieldHeader,
   FieldInputs,
@@ -50,17 +50,15 @@ const FieldConfig = (props: {
     <FieldInputs index={props.index} result={props.result} />
 
     <div class="mt-5 flex items-center justify-end gap-2 px-2 text-sm text-slate-700">
-      <span>必須項目</span>
       <input
         type="hidden"
         name={`fields[${props.index}][required]`}
         value="false"
       />
-      <Switch name={`fields[${props.index}][required]`} value="true">
-        <SwitchControl>
-          <SwitchThumb />
-        </SwitchControl>
-      </Switch>
+      <label class="flex items-center gap-2">
+        必須項目
+        <Switch name={`fields[${props.index}][required]`} value="true" />
+      </label>
     </div>
   </div>
 )

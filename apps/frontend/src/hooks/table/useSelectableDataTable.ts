@@ -1,15 +1,15 @@
 import {
-  createTable,
   RowData,
   RowSelectionState,
-  SolidTable,
+  Table,
   stockFeatures,
   TableFeatures,
   tableFeatures,
   Updater,
-} from '@tanstack/solid-table'
+} from '@tanstack/table-core'
 import { createSignal } from 'solid-js'
 
+import { createSolidTable } from '~/hooks/table/createSolidTable'
 import { UseDataTableProps } from '~/hooks/table/useDataTable'
 import { useDataTablePagination } from '~/hooks/table/useDataTablePagination'
 
@@ -19,13 +19,16 @@ export const useSelectableDataTable = <TData extends RowData>(
   params: UseDataTableProps<TData>,
   paginationData: PaginationData,
 ): {
-  table: SolidTable<TableFeatures, TData>
+  table: Table<TableFeatures, TData>
   rowSelection: () => RowSelectionState
   // eslint-disable-next-line max-lines-per-function
 } => {
-  const [rowSelection, setRowSelection] = createSignal<RowSelectionState>({})
+  const [rowSelection, setRowSelection] = createSignal<RowSelectionState>(
+    {},
+    { ownedWrite: true },
+  )
 
-  const table = createTable<TableFeatures, TData>({
+  const table = createSolidTable<TableFeatures, TData>({
     features: tableFeatures(stockFeatures),
     get data() {
       return params.data

@@ -1,21 +1,22 @@
-import type { ValidComponent } from 'solid-js'
-import { Show, splitProps } from 'solid-js'
+import type { ComponentProps } from '@solidjs/web'
+import { Show, omit } from 'solid-js'
 
-import type { DynamicProps, HandleProps, RootProps } from '@corvu/resizable'
-import ResizablePrimitive from '@corvu/resizable'
+import {
+  Resizable as SdkResizable,
+  ResizablePanel as SdkResizablePanel,
+  ResizableHandle as SdkResizableHandle,
+} from '@ui-sdk/solid/resizable'
 
 import { cn } from '~/lib/utils'
 
-type ResizableProps<T extends ValidComponent = 'div'> = RootProps<T> & {
+type ResizableProps = Omit<ComponentProps<typeof SdkResizable>, 'class'> & {
   class?: string
 }
 
-const Resizable = <T extends ValidComponent = 'div'>(
-  props: DynamicProps<T, ResizableProps<T>>,
-) => {
-  const [, rest] = splitProps(props as ResizableProps, ['class'])
+const Resizable = (props: ResizableProps) => {
+  const rest = omit(props, 'class')
   return (
-    <ResizablePrimitive
+    <SdkResizable
       class={cn(
         'flex size-full data-[orientation=vertical]:flex-col',
         props.class,
@@ -25,23 +26,24 @@ const Resizable = <T extends ValidComponent = 'div'>(
   )
 }
 
-const ResizablePanel = ResizablePrimitive.Panel
-
-type ResizableHandleProps<T extends ValidComponent = 'button'> =
-  HandleProps<T> & {
+const ResizablePanel = (
+  props: Omit<ComponentProps<typeof SdkResizablePanel>, 'class'> & {
     class?: string
-    withHandle?: boolean
-  }
+  },
+) => <SdkResizablePanel {...props} class={cn('min-h-0 min-w-0', props.class)} />
 
-const ResizableHandle = <T extends ValidComponent = 'button'>(
-  props: DynamicProps<T, ResizableHandleProps<T>>,
-) => {
-  const [, rest] = splitProps(props as ResizableHandleProps, [
-    'class',
-    'withHandle',
-  ])
+type ResizableHandleProps = Omit<
+  ComponentProps<typeof SdkResizableHandle>,
+  'class'
+> & {
+  class?: string
+  withHandle?: boolean
+}
+
+const ResizableHandle = (props: ResizableHandleProps) => {
+  const rest = omit(props, 'class', 'withHandle')
   return (
-    <ResizablePrimitive.Handle
+    <SdkResizableHandle
       class={cn(
         'bg-border focus-visible:ring-ring relative flex w-px shrink-0 items-center justify-center after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:outline-none data-[orientation=vertical]:h-px data-[orientation=vertical]:w-full data-[orientation=vertical]:after:left-0 data-[orientation=vertical]:after:h-1 data-[orientation=vertical]:after:w-full data-[orientation=vertical]:after:translate-x-0 data-[orientation=vertical]:after:-translate-y-1/2 [&[data-orientation=vertical]>div]:rotate-90',
         props.class,
@@ -69,8 +71,13 @@ const ResizableHandle = <T extends ValidComponent = 'button'>(
           </svg>
         </div>
       </Show>
-    </ResizablePrimitive.Handle>
+    </SdkResizableHandle>
   )
 }
 
-export { Resizable, ResizablePanel, ResizableHandle }
+export {
+  Resizable,
+  Resizable as ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+}

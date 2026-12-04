@@ -1,12 +1,11 @@
 import { useNavigate } from '@solidjs/router'
 import {
   ColumnDef,
-  flexRender,
   HeaderGroup,
   RowData,
   TableFeatures,
-} from '@tanstack/solid-table'
-import { For, Show } from 'solid-js'
+} from '@tanstack/table-core'
+import { createMemo, For, Show } from 'solid-js'
 
 import { FailbackTable } from '~/components/table/failbackTable'
 import { PaginationArea } from '~/components/table/paginationArea'
@@ -22,17 +21,21 @@ import {
 } from '~/components/ui/table'
 import { useDataTable } from '~/hooks/table/useDataTable'
 
+const flexRender = <T,>(template: T | ((props: never) => T), props: unknown) =>
+  typeof template === 'function'
+    ? createMemo(() => (template as (props: never) => T)(props as never))
+    : template
+
 const TableHeadersContent = <TData extends RowData>(props: {
   headers: HeaderGroup<TableFeatures, TData>[]
 }) => {
-  const { headers } = props
   return (
-    <For each={headers}>
+    <For each={props.headers}>
       {(headerGroup) => (
         <TableRow>
           <For each={headerGroup.headers}>
             {(header) => (
-              <TableHead colSpan={header.colSpan}>
+              <TableHead colspan={header.colSpan}>
                 <Show when={!header.isPlaceholder}>
                   {flexRender(
                     header.column.columnDef.header,
@@ -101,11 +104,7 @@ export function BasicDataTable<TData extends RowData>(
           </TableHeader>
 
           <TableBody>
-            <TableBodyContent
-              table={props.table}
-              columns={props.columns}
-              getRowHref={props.getRowHref}
-            />
+            <TableBodyContent {...props} />
           </TableBody>
         </Table>
       </div>

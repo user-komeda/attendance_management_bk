@@ -1,4 +1,4 @@
-import { GripVertical, Settings, X } from 'lucide-solid'
+import { GripVertical, Settings, X } from '@lucide/solid'
 import { Accessor } from 'solid-js'
 
 import type { CreateContentApiResult } from '~/features/components/workspaces/contentApi/createForm'

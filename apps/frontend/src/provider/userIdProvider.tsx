@@ -2,10 +2,11 @@ import {
   Accessor,
   createContext,
   createSignal,
-  JSX,
   Setter,
   useContext,
 } from 'solid-js'
+
+import type { JSX } from '@solidjs/web'
 
 interface UserIdContextValue {
   userId: Accessor<string>
@@ -13,7 +14,7 @@ interface UserIdContextValue {
   clearUserId: () => void
 }
 
-const UserIdContext = createContext<UserIdContextValue>()
+const UserIdContext = createContext<UserIdContextValue | null>(null)
 
 export function UserIdProvider(props: {
   initialUserId?: string
@@ -26,9 +27,9 @@ export function UserIdProvider(props: {
   }
 
   return (
-    <UserIdContext.Provider value={{ userId, setUserId, clearUserId }}>
+    <UserIdContext value={{ userId, setUserId, clearUserId }}>
       {props.children}
-    </UserIdContext.Provider>
+    </UserIdContext>
   )
 }
 

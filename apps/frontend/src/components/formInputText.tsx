@@ -1,10 +1,10 @@
 import { Show } from 'solid-js'
 
 import {
-  TextField,
-  TextFieldErrorMessage,
-  TextFieldInput,
-  TextFieldLabel,
+  Field,
+  FieldError,
+  Input,
+  FieldLabel,
 } from '~/components/ui/text-field'
 import { ActionResult } from '~/types/action'
 import { findError } from '~/util/error'
@@ -20,9 +20,14 @@ export const FormInputText = <Key extends string>(props: {
 
   return (
     <>
-      <TextField validationState={errorMessage() ? 'invalid' : 'valid'}>
-        <TextFieldLabel for={props.name}>{props.label}</TextFieldLabel>
-        <TextFieldInput
+      <Field
+        invalid={errorMessage() ? true : undefined}
+        class="flex flex-col gap-1"
+      >
+        <FieldLabel for={props.name} class="text-sm font-medium">
+          {props.label}
+        </FieldLabel>
+        <Input
           id={props.name}
           type={props.type ?? 'text'}
           name={props.name}
@@ -31,10 +36,12 @@ export const FormInputText = <Key extends string>(props: {
 
         <Show when={errorMessage()}>
           {(message) => (
-            <TextFieldErrorMessage>{message()}</TextFieldErrorMessage>
+            <FieldError match class="text-destructive text-xs">
+              {message()}
+            </FieldError>
           )}
         </Show>
-      </TextField>
+      </Field>
     </>
   )
   // 分岐がないはずなのにbranchが50%になるため無視

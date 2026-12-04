@@ -1,5 +1,5 @@
+import { render } from '@solidjs/web'
 import { createRoot, createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 import { useCreateContentApi } from '~/hooks/contentApi/useCreateContentApi'
@@ -8,13 +8,9 @@ const mockUseSubmission = vi.hoisted(() => vi.fn())
 const mockMoveToErrorStep = vi.hoisted(() => vi.fn())
 const mockUseCreateContentApiStep = vi.hoisted(() => vi.fn())
 
-vi.mock('@solidjs/router', async (importOriginal) => {
-  const actual = (await importOriginal()) as Record<string, unknown>
-  return {
-    ...actual,
-    useSubmission: mockUseSubmission,
-  }
-})
+vi.mock('~/util/actionWrapperSubmission', () => ({
+  useActionWrapperSubmission: mockUseSubmission,
+}))
 
 vi.mock('~/hooks/contentApi/useCreateContentApiStep', () => ({
   useCreateContentApiStep: mockUseCreateContentApiStep,

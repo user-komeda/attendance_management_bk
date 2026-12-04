@@ -1,7 +1,7 @@
 import { render, screen } from '@solidjs/testing-library'
 import { describe, expect, it, vi } from 'vitest'
 
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 import { FieldTypeSelect } from '~/features/components/workspaces/contentApi/schemaConfigSelectParts'
 
@@ -10,35 +10,25 @@ vi.mock('~/components/ui/select', () => ({
     children: JSX.Element
     name: string
     placeholder: string
-    itemComponent?: (props: {
-      item: { rawValue: { label: string } }
-    }) => JSX.Element
   }) => (
     <div
       data-testid="select"
       data-name={props.name}
       data-placeholder={props.placeholder}
     >
-      {props.itemComponent?.({ item: { rawValue: { label: 'テキスト' } } })}
       {props.children}
     </div>
   ),
-  SelectContent: () => <div data-testid="select-content" />,
-  SelectHiddenSelect: () => <div data-testid="select-hidden" />,
-  SelectItem: (props: { children: JSX.Element }) => <div>{props.children}</div>,
+  SelectContent: (props: { children: JSX.Element }) => (
+    <div data-testid="select-content">{props.children}</div>
+  ),
+  SelectItem: (props: { children: JSX.Element; value: string }) => (
+    <div data-value={props.value}>{props.children}</div>
+  ),
   SelectTrigger: (props: { id: string; children: JSX.Element }) => (
     <div data-testid={props.id}>{props.children}</div>
   ),
-  SelectValue: (props: {
-    children: (state: {
-      selectedOption: () => { label: string } | undefined
-    }) => JSX.Element
-  }) => (
-    <div>
-      {props.children({ selectedOption: () => ({ label: 'テキスト' }) })}
-      {props.children({ selectedOption: () => undefined })}
-    </div>
-  ),
+  SelectValue: () => <div />,
 }))
 
 describe('FieldTypeSelect', () => {
@@ -55,7 +45,26 @@ describe('FieldTypeSelect', () => {
     expect(screen.getByTestId('select')).toBeInTheDocument()
     expect(screen.getByTestId('fields-0-fieldType')).toBeInTheDocument()
     expect(screen.getByTestId('select-content')).toBeInTheDocument()
-    expect(screen.getByTestId('select-hidden')).toBeInTheDocument()
+    expect(screen.getByText('テキスト')).toBeInTheDocument()
+  })
+
+  it('各フィールド種類に対応する値を渡すこと', () => {
+    render(() => (
+      <FieldTypeSelect id="field-type" name="fieldType" result={undefined} />
+    ))
+
+    expect(screen.getByText('テキスト')).toHaveAttribute('data-value', 'text')
+    expect(screen.getByText('テキストエリア')).toHaveAttribute(
+      'data-value',
+      'textarea',
+    )
+    expect(screen.getByText('リッチエディタ')).toHaveAttribute(
+      'data-value',
+      'richEditor',
+    )
+    expect(screen.getByText('画像')).toHaveAttribute('data-value', 'image')
+    expect(screen.getByText('数値')).toHaveAttribute('data-value', 'number')
+    expect(screen.getByText('真偽値')).toHaveAttribute('data-value', 'boolean')
   })
 
   it('fieldTypeのエラーがある場合はメッセージを表示すること', () => {
