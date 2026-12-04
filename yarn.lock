@@ -2192,8 +2192,8 @@ __metadata:
   linkType: hard
 
 "@solidjs/start@npm:^2.0.5":
-  version: 2.2.3
-  resolution: "@solidjs/start@npm:2.2.3"
+  version: 2.2.4
+  resolution: "@solidjs/start@npm:2.2.4"
   dependencies:
     "@babel/core": "npm:^7.29.7"
     "@babel/traverse": "npm:^7.29.7"
@@ -2226,7 +2226,7 @@ __metadata:
   peerDependenciesMeta:
     "@solidjs/router":
       optional: true
-  checksum: 10c0/e0a3b44c8e868ab096dc754d709ba701e8da2854670db85b35afe5167e4d7c9534990ee04020a7b2571f1eed2ffa6a0fcdb9393f148cf491bc7c3bbbba29da8d
+  checksum: 10c0/39381cbea74836392ad062418bbd85d81952da6d9467b38af5e336958ee2f5b937fc85b76d190b308fe9bf632c4605e42f097b14f357b9ed3e69e9cfd608e910
   languageName: node
   linkType: hard
 
