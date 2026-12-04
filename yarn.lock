@@ -1822,7 +1822,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solidjs/vite-plugin@npm:^3.0.1":
+"@solidjs/vite-plugin@npm:3.0.1":
   version: 3.0.1
   resolution: "@solidjs/vite-plugin@npm:3.0.1"
   dependencies:
@@ -3859,7 +3859,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"filesystem-routing@npm:^0.5.0":
+"filesystem-routing@npm:0.5.0":
   version: 0.5.0
   resolution: "filesystem-routing@npm:0.5.0"
   dependencies:
@@ -3937,7 +3937,7 @@ __metadata:
     "@playwright/test": "npm:1.65.1"
     "@solidjs/router": "npm:^2.0.1"
     "@solidjs/testing-library": "npm:1.0.0-rc.2"
-    "@solidjs/vite-plugin": "npm:^3.0.1"
+    "@solidjs/vite-plugin": "npm:3.0.1"
     "@solidjs/web": "npm:^2.0.3"
     "@tailwindcss/vite": "npm:4.3.5"
     "@tanstack/table-core": "npm:9.3.1"
@@ -3964,7 +3964,7 @@ __metadata:
     eslint-plugin-solid: "npm:0.20.1"
     eslint-plugin-testing-library: "npm:7.16.3"
     eslint-plugin-unused-imports: "npm:4.4.1"
-    filesystem-routing: "npm:^0.5.0"
+    filesystem-routing: "npm:0.5.0"
     h3: "npm:2.0.1"
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
     jose: "npm:^6.2.12"
