@@ -89,9 +89,8 @@ test.describe('Workspace Detail E2E Tests', () => {
 
     await page.locator('input[name="fields[0][fieldId]"]').fill('title')
     await page.locator('input[name="fields[0][displayName]"]').fill('タイトル')
-    await page
-      .locator('select[name="fields[0][fieldType]"]')
-      .selectOption('text')
+    await page.getByRole('combobox', { name: '種類' }).click()
+    await page.getByRole('option', { name: 'テキスト', exact: true }).click()
 
     await page.getByRole('button', { name: '作成' }).click()
 
@@ -162,9 +161,8 @@ test.describe('Workspace Detail E2E Tests', () => {
 
     await page.locator('input[name="fields[0][fieldId]"]').fill('title')
     await page.locator('input[name="fields[0][displayName]"]').fill('タイトル')
-    await page
-      .locator('select[name="fields[0][fieldType]"]')
-      .selectOption('text')
+    await page.getByRole('combobox', { name: '種類' }).click()
+    await page.getByRole('option', { name: 'テキスト', exact: true }).click()
 
     await page.getByRole('button', { name: '作成' }).click()
 

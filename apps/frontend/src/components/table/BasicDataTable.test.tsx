@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from '@solidjs/testing-library'
+import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
 import {
   ColumnDef,
   RowSelectionState,
   TableFeatures,
-} from '@tanstack/solid-table'
+} from '@tanstack/table-core'
+import { createSignal, flush, runWithOwner, untrack } from 'solid-js'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 import { BasicDataTable } from '~/components/table/BasicDataTable'
@@ -69,7 +70,11 @@ describe('BasicDataTable', () => {
     })
 
     if (props.initialRowSelection) {
-      table.setRowSelection(props.initialRowSelection)
+      runWithOwner(null, () =>
+        untrack(() =>
+          flush(() => table.setRowSelection(props.initialRowSelection!)),
+        ),
+      )
     }
 
     return (
@@ -84,6 +89,40 @@ describe('BasicDataTable', () => {
 
   beforeEach(() => {
     navigateMock.mockClear()
+  })
+
+  it('初期表示とデータ更新時に追跡されない読み取りを発生させないこと', async () => {
+    const warn = vi.spyOn(console, 'warn')
+    const error = vi.spyOn(console, 'error')
+    try {
+      const Wrapper = () => {
+        const [data, setData] = createSignal<TestData[]>([
+          { id: '1', name: 'First' },
+        ])
+        return (
+          <>
+            <button onClick={() => setData([{ id: '2', name: 'Second' }])}>
+              Replace data
+            </button>
+            <TableWrapper data={data()} selectable />
+          </>
+        )
+      }
+      render(() => <Wrapper />)
+      expect(screen.getByText('First')).toBeInTheDocument()
+      fireEvent.click(screen.getByText('Replace data'))
+      await waitFor(() =>
+        expect(screen.getByText('Second')).toBeInTheDocument(),
+      )
+      const messages = [...warn.mock.calls, ...error.mock.calls]
+        .flat()
+        .map(String)
+        .filter((message) => message.includes('STRICT_READ_UNTRACKED'))
+      expect(messages).toEqual([])
+    } finally {
+      warn.mockRestore()
+      error.mockRestore()
+    }
   })
 
   it('ヘッダーと行データを表示すること', () => {

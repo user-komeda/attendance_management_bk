@@ -1,4 +1,4 @@
-import { action } from '@solidjs/router'
+import { formAction } from '@solidjs/router'
 import * as v from 'valibot'
 
 import { ActionResultOf, FormDataActionWithParamOf } from '~/types/action'
@@ -23,7 +23,7 @@ const actionWrapperWithParam = <S extends v.GenericSchema, Param>({
   S,
   Param
 > => {
-  return action(
+  return formAction(
     async (param: Param, formData: FormData): Promise<ActionResultOf<S>> => {
       const parsed = parseFormData(schema, formData)
 

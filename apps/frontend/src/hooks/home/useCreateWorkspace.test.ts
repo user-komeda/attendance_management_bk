@@ -1,6 +1,5 @@
-import { useSubmission, type Submission } from '@solidjs/router'
-import { renderHook } from '@solidjs/testing-library'
-import { createRoot, createSignal } from 'solid-js'
+import { renderHook, waitFor } from '@solidjs/testing-library'
+import { createSignal } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import { useCreateWorkspace } from '~/hooks/home/useCreateWorkspace'
@@ -8,18 +7,15 @@ import {
   useWorkspace,
   WorkspaceContextValue,
 } from '~/provider/workspacesProvider'
+import { useActionWrapperSubmission as useSubmission } from '~/util/actionWrapperSubmission'
 
 vi.mock('~/provider/workspacesProvider', () => ({
   useWorkspace: vi.fn(),
 }))
 
-vi.mock('@solidjs/router', async (importOriginal) => {
-  const actual = (await importOriginal()) as Record<string, unknown>
-  return {
-    ...actual,
-    useSubmission: vi.fn(),
-  }
-})
+vi.mock('~/util/actionWrapperSubmission', () => ({
+  useActionWrapperSubmission: vi.fn(),
+}))
 
 describe('useCreateWorkspace', () => {
   it('成功時にモーダルを閉じてワークスペ�Eスを�E取得すること', async () => {
@@ -35,31 +31,32 @@ describe('useCreateWorkspace', () => {
         return result()
       },
       pending: false,
-    } as unknown as Submission<[formData: FormData], unknown>)
+      clear: vi.fn(),
+    })
 
-    await createRoot(async () => {
-      const { result: hook } = renderHook(() => useCreateWorkspace())
+    const { result: hook } = renderHook(() => useCreateWorkspace())
 
-      hook.handleOpen()
-      expect(hook.isOpen()).toBe(true)
+    hook.handleOpen()
+    await waitFor(() => expect(hook.isOpen()).toBe(true))
 
-      setResult({ ok: true })
+    setResult({ ok: true })
 
-      await new Promise((r) => setTimeout(r, 0))
-
+    await waitFor(() => {
       expect(hook.isOpen()).toBe(false)
       expect(refetchWorkspaces).toHaveBeenCalled()
     })
   })
 
-  it('pending中はhandleCloseを呼んでもモーダルが閉じなぁE��と', () => {
+  it('pending中はhandleCloseを呼んでもモーダルが閉じなぁE��と', async () => {
     vi.mocked(useSubmission).mockReturnValue({
       result: null,
       pending: true,
-    } as unknown as Submission<[formData: FormData], unknown>)
+      clear: vi.fn(),
+    })
 
     const { result: hook } = renderHook(() => useCreateWorkspace())
     hook.handleOpen()
+    await waitFor(() => expect(hook.isOpen()).toBe(true))
     hook.handleClose()
     expect(hook.isOpen()).toBe(true)
   })
@@ -68,7 +65,8 @@ describe('useCreateWorkspace', () => {
     vi.mocked(useSubmission).mockReturnValue({
       result: null,
       pending: false,
-    } as unknown as Submission<[formData: FormData], unknown>)
+      clear: vi.fn(),
+    })
 
     const { result: hook } = renderHook(() => useCreateWorkspace())
     hook.handleOpen()

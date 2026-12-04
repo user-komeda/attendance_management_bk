@@ -1,4 +1,5 @@
 import { render, screen } from '@solidjs/testing-library'
+import { createSignal } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import RequireAuth from '~/components/RequireAuth'
@@ -11,7 +12,7 @@ vi.mock('~/hooks/useRedirectAuth', () => ({
 describe('RequireAuth', () => {
   it('ロード中の場合はLoadingを表示すること', () => {
     vi.mocked(useRedirectAuth).mockReturnValue({
-      isLoading: () => true,
+      isLoading: createSignal(true)[0],
       isAuthenticated: () => false,
     })
 
@@ -27,7 +28,7 @@ describe('RequireAuth', () => {
 
   it('認証済みの場合はコンテンツを表示すること', () => {
     vi.mocked(useRedirectAuth).mockReturnValue({
-      isLoading: () => false,
+      isLoading: createSignal(false)[0],
       isAuthenticated: () => true,
     })
 
@@ -43,7 +44,7 @@ describe('RequireAuth', () => {
 
   it('未認証の場合はLoadingを表示すること（fallback）', () => {
     vi.mocked(useRedirectAuth).mockReturnValue({
-      isLoading: () => false,
+      isLoading: createSignal(false)[0],
       isAuthenticated: () => false,
     })
 

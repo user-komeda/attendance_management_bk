@@ -28,3 +28,4 @@ node_modules
 /apps/.idea/inspectionProfiles/Project_Default.xml
 /.idea/modules.xml
 /.output2.txt
+/.idea/dataSources.xml

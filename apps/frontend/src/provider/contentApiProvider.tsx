@@ -1,11 +1,8 @@
-import {
-  Accessor,
-  createContext,
-  createResource,
-  JSX,
-  useContext,
-} from 'solid-js'
+import { Accessor, createContext, useContext } from 'solid-js'
 
+import type { JSX } from '@solidjs/web'
+
+import { useAsyncData } from '~/hooks/useAsyncData'
 import bffFetchWrapper from '~/util/bffFetchWrapper'
 
 export interface ContentApi {
@@ -38,18 +35,20 @@ export interface ContentApiContextValue {
   refetchContentApis: () => Promise<ListContentApisResponse | null | undefined>
 }
 
-export const ContentApiContext = createContext<ContentApiContextValue>()
+export const ContentApiContext = createContext<ContentApiContextValue | null>(
+  null,
+)
 
 interface ContentApiProviderProps {
   children: JSX.Element
 }
 
 export const ContentApiProvider = (props: ContentApiProviderProps) => {
-  const [contentApis, { refetch }] = createResource<ListContentApisResponse>(
-    fetchContentApisRequest,
-  )
-
-  const isLoadingContentApis = () => contentApis.loading
+  const {
+    value: contentApis,
+    loading: isLoadingContentApis,
+    refetch,
+  } = useAsyncData(() => true, fetchContentApisRequest)
 
   const refetchContentApis = async (): Promise<
     ListContentApisResponse | null | undefined
@@ -58,7 +57,7 @@ export const ContentApiProvider = (props: ContentApiProviderProps) => {
   }
 
   return (
-    <ContentApiContext.Provider
+    <ContentApiContext
       value={{
         contentApis,
         isLoadingContentApis,
@@ -66,7 +65,7 @@ export const ContentApiProvider = (props: ContentApiProviderProps) => {
       }}
     >
       {props.children}
-    </ContentApiContext.Provider>
+    </ContentApiContext>
   )
 }
 

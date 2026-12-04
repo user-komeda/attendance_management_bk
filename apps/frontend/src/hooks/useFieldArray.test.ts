@@ -1,4 +1,4 @@
-import { createRoot } from 'solid-js'
+import { renderHook, waitFor } from '@solidjs/testing-library'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useFieldArray } from '~/hooks/useFieldArray'
@@ -13,16 +13,11 @@ describe('useFieldArray', () => {
       randomUUID: vi.fn().mockReturnValue('field-1'),
     })
 
-    createRoot((dispose) => {
-      const { fields } = useFieldArray()
-
-      expect(fields()).toEqual([{ key: 'field-1' }])
-
-      dispose()
-    })
+    const { result } = renderHook(() => useFieldArray())
+    expect(result.fields()).toEqual([{ key: 'field-1' }])
   })
 
-  it('appendでフィールドを追加できること', () => {
+  it('appendでフィールドを追加できること', async () => {
     vi.stubGlobal('crypto', {
       randomUUID: vi
         .fn()
@@ -30,34 +25,24 @@ describe('useFieldArray', () => {
         .mockReturnValueOnce('field-2'),
     })
 
-    createRoot((dispose) => {
-      const { fields, append } = useFieldArray()
-
-      append()
-
-      expect(fields()).toEqual([{ key: 'field-1' }, { key: 'field-2' }])
-
-      dispose()
-    })
+    const { result } = renderHook(() => useFieldArray())
+    result.append()
+    await waitFor(() =>
+      expect(result.fields()).toEqual([{ key: 'field-1' }, { key: 'field-2' }]),
+    )
   })
 
-  it('removeは1件しかない場合は削除しないこと', () => {
+  it('removeは1件しかない場合は削除しないこと', async () => {
     vi.stubGlobal('crypto', {
       randomUUID: vi.fn().mockReturnValue('field-1'),
     })
 
-    createRoot((dispose) => {
-      const { fields, remove } = useFieldArray()
-
-      remove('field-1')
-
-      expect(fields()).toEqual([{ key: 'field-1' }])
-
-      dispose()
-    })
+    const { result } = renderHook(() => useFieldArray())
+    result.remove('field-1')
+    await waitFor(() => expect(result.fields()).toEqual([{ key: 'field-1' }]))
   })
 
-  it('removeは2件以上の場合に対象キーを削除すること', () => {
+  it('removeは2件以上の場合に対象キーを削除すること', async () => {
     vi.stubGlobal('crypto', {
       randomUUID: vi
         .fn()
@@ -66,16 +51,13 @@ describe('useFieldArray', () => {
         .mockReturnValueOnce('field-3'),
     })
 
-    createRoot((dispose) => {
-      const { fields, append, remove } = useFieldArray()
-
-      append()
-      append()
-      remove('field-2')
-
-      expect(fields()).toEqual([{ key: 'field-1' }, { key: 'field-3' }])
-
-      dispose()
-    })
+    const { result } = renderHook(() => useFieldArray())
+    result.append()
+    result.append()
+    await waitFor(() => expect(result.fields()).toHaveLength(3))
+    result.remove('field-2')
+    await waitFor(() =>
+      expect(result.fields()).toEqual([{ key: 'field-1' }, { key: 'field-3' }]),
+    )
   })
 })

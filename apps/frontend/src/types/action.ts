@@ -47,7 +47,7 @@ export type FormDataActionWithParamOf<
 > = FormAction<
   [param: Param, formData: FormData],
   ActionResultOf<Schema>,
-  [formData: FormData]
+  [param: Param, formData: FormData]
 >
 
 export type ParseFormDataResult<S extends v.GenericSchema> =

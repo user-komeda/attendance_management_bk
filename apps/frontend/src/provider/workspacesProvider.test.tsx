@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
+import { createRoot } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import {
@@ -19,7 +20,7 @@ vi.mock('~/util/bffFetchWrapper', () => ({
 
 describe('homeWorkspacesProvider', () => {
   it('useHomeWorkspaces throws error when used outside provider', () => {
-    expect(() => useWorkspace()).toThrow(
+    expect(() => createRoot(() => useWorkspace())).toThrow(
       'useWorkspace must be used within WorkspaceProvider',
     )
   })
