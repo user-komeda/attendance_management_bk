@@ -1,10 +1,9 @@
-import * as ButtonPrimitive from '@kobalte/core/button'
+import { Button as SdkButton } from '@ui-sdk/solid/button'
 import { cva } from 'class-variance-authority'
-import { splitProps } from 'solid-js'
+import { merge, omit } from 'solid-js'
 
-import type { PolymorphicProps } from '@kobalte/core/polymorphic'
 import type { VariantProps } from 'class-variance-authority'
-import type { JSX, ValidComponent } from 'solid-js'
+import type { ComponentProps } from '@solidjs/web'
 
 import { cn } from '~/lib/utils'
 
@@ -37,28 +36,34 @@ const buttonVariants = cva(
   },
 )
 
-type ButtonProps<T extends ValidComponent = 'button'> =
-  ButtonPrimitive.ButtonRootProps<T> &
-    VariantProps<typeof buttonVariants> & {
-      class?: string | undefined
-      children?: JSX.Element
-    }
+type ButtonProps = Omit<ComponentProps<typeof SdkButton>, 'class'> &
+  VariantProps<typeof buttonVariants> & {
+    class?: string | undefined
+  }
 
-const Button = <T extends ValidComponent = 'button'>(
-  props: PolymorphicProps<T, ButtonProps<T>>,
-) => {
-  const [local, others] = splitProps(props as ButtonProps, [
-    'variant',
-    'size',
-    'class',
-  ])
+const Button = (props: ButtonProps) => {
+  const others = omit(props, 'variant', 'size', 'class', 'render')
   return (
-    <ButtonPrimitive.Root
-      class={cn(
-        buttonVariants({ variant: local.variant, size: local.size }),
-        local.class,
-      )}
+    <SdkButton
+      data-variant={props.variant ?? 'default'}
+      data-size={props.size ?? 'default'}
       {...others}
+      class={cn(
+        buttonVariants({ variant: props.variant, size: props.size }),
+        props.class,
+      )}
+      render={(part, state) => {
+        const slotted = merge(part, {
+          get 'data-slot'() {
+            return props['data-slot'] ?? part['data-slot']
+          },
+        })
+        return props.render ? (
+          props.render(slotted, state)
+        ) : (
+          <button {...slotted} />
+        )
+      }}
     />
   )
 }
