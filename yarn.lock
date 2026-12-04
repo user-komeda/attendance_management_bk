@@ -1189,8 +1189,8 @@ __metadata:
   linkType: hard
 
 "@kobalte/core@npm:^0.13.14":
-  version: 0.13.14
-  resolution: "@kobalte/core@npm:0.13.14"
+  version: 0.13.15
+  resolution: "@kobalte/core@npm:0.13.15"
   dependencies:
     "@floating-ui/dom": "npm:^1.5.1"
     "@internationalized/number": "npm:^3.2.1"
@@ -1201,7 +1201,7 @@ __metadata:
     solid-prevent-scroll: "npm:^0.1.11"
   peerDependencies:
     solid-js: ^1.9.8
-  checksum: 10c0/57fd61f66dbeff20b23172ff2ee4179c5c78d0b0311a3fc747238329d96ac095fab801fbe626a9e397f8d4050fa1d6cf5ba3a6b61bba51d1f8ab1cbcbb43fd35
+  checksum: 10c0/9a06157723fa1c5a1634647afef3a0f3076af77854cbb348463c5ca113aaa41d8ab63e93e5920e4856b42cd31e91768a6e6dd015829025b54b7a7f16a451f7aa
   languageName: node
   linkType: hard
 
