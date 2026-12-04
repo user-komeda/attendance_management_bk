@@ -1,4 +1,4 @@
-import { ColumnDef, RowData, TableFeatures } from '@tanstack/solid-table'
+import { ColumnDef, RowData, TableFeatures } from '@tanstack/table-core'
 
 import { useDataTable } from '~/hooks/table/useDataTable'
 import { useDataTablePagination } from '~/hooks/table/useDataTablePagination'

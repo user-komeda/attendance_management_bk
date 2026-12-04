@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { Action } from '@solidjs/router'
+import type { FormAction } from '@solidjs/router'
 
 import { HttpMethod } from '~/types/fetch'
 
@@ -35,7 +35,7 @@ export type ActionResultOf<Schema extends v.GenericSchema> = ActionResult<
   FieldKeyOf<Schema>
 >
 
-export type FormDataActionOf<Schema extends v.GenericSchema> = Action<
+export type FormDataActionOf<Schema extends v.GenericSchema> = FormAction<
   [formData: FormData],
   ActionResultOf<Schema>,
   [formData: FormData]
@@ -44,7 +44,7 @@ export type FormDataActionOf<Schema extends v.GenericSchema> = Action<
 export type FormDataActionWithParamOf<
   Schema extends v.GenericSchema,
   Param,
-> = Action<
+> = FormAction<
   [param: Param, formData: FormData],
   ActionResultOf<Schema>,
   [formData: FormData]

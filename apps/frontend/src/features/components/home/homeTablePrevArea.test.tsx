@@ -1,7 +1,8 @@
-import { type Submission } from '@solidjs/router'
-import { render, screen, fireEvent } from '@solidjs/testing-library'
-import { type JSX } from 'solid-js'
+import { render, screen, fireEvent, waitFor } from '@solidjs/testing-library'
+import { createSignal } from 'solid-js'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+import type { JSX } from '@solidjs/web'
 
 import { HomeTableHeader } from '~/features/components/home/homeTablePrevArea'
 import * as useCreateWorkspaceHook from '~/hooks/home/useCreateWorkspace'
@@ -48,13 +49,16 @@ describe('HomeTableHeader', () => {
     keyword?: string
     isSearching?: boolean
     isOpen?: boolean
-    submissionResult?: unknown
+    submissionResult?: ActionResultOf<typeof CreateWorkspaceSchema>
     submissionPending?: boolean
   } = {}) => {
+    const [currentKeyword, setCurrentKeyword] = createSignal(keyword)
+    mockSetKeyword.mockImplementation(setCurrentKeyword)
+
     vi.mocked(useSearchWorkspacesHook.useSearchWorkspaces).mockReturnValue({
-      keyword: () => keyword,
+      keyword: currentKeyword,
       setKeyword: mockSetKeyword,
-      isSearching: () => isSearching,
+      isSearching: createSignal(isSearching)[0],
       handleSearch: mockHandleSearch,
     })
 
@@ -66,15 +70,14 @@ describe('HomeTableHeader', () => {
         result: submissionResult,
         pending: submissionPending,
         clear: vi.fn(),
-      } as unknown as Submission<
-        [formData: FormData],
-        ActionResultOf<typeof CreateWorkspaceSchema>
-      >,
-      isOpen: () => isOpen,
+      },
+      isOpen: createSignal(isOpen)[0],
       setIsOpen: vi.fn(),
       handleOpen: mockHandleOpen,
       handleClose: mockHandleClose,
     })
+
+    return currentKeyword
   }
 
   beforeEach(() => {
@@ -84,24 +87,29 @@ describe('HomeTableHeader', () => {
 
   it('検索キーワードを表示すること', () => {
     setupHooks({ keyword: 'test-query' })
-
     render(() => <HomeTableHeader />)
-
     expect(screen.getByDisplayValue('test-query')).toBeInTheDocument()
   })
 
-  it('検索キーワードを変更したときsetKeywordを呼ぶこと', () => {
+  it('検索キーワードを変更したときsetKeywordを呼ぶこと', async () => {
+    const keyword = setupHooks()
     render(() => <HomeTableHeader />)
 
     const input = screen.getByPlaceholderText('ワークスペースを検索...')
     fireEvent.input(input, { target: { value: 'test-query' } })
 
     expect(mockSetKeyword).toHaveBeenCalledWith('test-query')
+    expect(input).toHaveValue('test-query')
+    await waitFor(() => expect(keyword()).toBe('test-query'))
+    fireEvent.input(input, { target: { value: '' } })
+    expect(mockSetKeyword).toHaveBeenLastCalledWith('')
+    expect(input).toHaveValue('')
+    await waitFor(() => expect(keyword()).toBe(''))
+    expect(mockSetKeyword).toHaveBeenCalledTimes(2)
   })
 
   it('検索ボタンをクリックしたときhandleSearchを呼ぶこと', () => {
     render(() => <HomeTableHeader />)
-
     fireEvent.click(screen.getByRole('button', { name: '検索' }))
 
     expect(mockHandleSearch).toHaveBeenCalled()
@@ -157,6 +165,7 @@ describe('HomeTableHeader', () => {
           { key: 'name', message: 'Name is required' },
           { key: 'slug', message: 'Slug is invalid' },
         ],
+        message: '',
       },
     })
 
@@ -172,6 +181,7 @@ describe('HomeTableHeader', () => {
       submissionResult: {
         ok: false,
         message: 'General server error',
+        fieldErrors: [],
       },
     })
 

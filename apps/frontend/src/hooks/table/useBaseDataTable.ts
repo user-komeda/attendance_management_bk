@@ -1,12 +1,12 @@
 import {
-  createTable,
   RowData,
-  SolidTable,
+  Table,
   stockFeatures,
   TableFeatures,
   tableFeatures,
-} from '@tanstack/solid-table'
+} from '@tanstack/table-core'
 
+import { createSolidTable } from '~/hooks/table/createSolidTable'
 import { UseDataTableProps } from '~/hooks/table/useDataTable'
 import { useDataTablePagination } from '~/hooks/table/useDataTablePagination'
 
@@ -15,8 +15,8 @@ type PaginationData = ReturnType<typeof useDataTablePagination>
 export const useBaseDataTable = <TData extends RowData>(
   params: UseDataTableProps<TData>,
   paginationData: PaginationData,
-): { table: SolidTable<TableFeatures, TData> } => {
-  const table = createTable<TableFeatures, TData>({
+): { table: Table<TableFeatures, TData> } => {
+  const table = createSolidTable<TableFeatures, TData>({
     features: tableFeatures(stockFeatures),
     get data() {
       return params.data

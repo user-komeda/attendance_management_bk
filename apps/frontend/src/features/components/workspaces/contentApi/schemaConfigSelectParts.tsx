@@ -1,17 +1,13 @@
-import { Show } from 'solid-js'
+import { For, Show } from 'solid-js'
 
 import {
   Select,
   SelectContent,
-  SelectHiddenSelect,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from '~/components/ui/select'
-import {
-  FieldTypeOption,
-  fieldTypeOptions,
-} from '~/features/components/workspaces/contentApi/schemaConfigParts'
+import { fieldTypeOptions } from '~/features/components/workspaces/contentApi/schemaConfigParts'
 import { CreateContentApiResult } from '~/hooks/contentApi/types/types'
 import { findError } from '~/util/error'
 
@@ -19,7 +15,6 @@ export const FieldTypeSelect = (props: {
   id: string
   name: string
   result: CreateContentApiResult | undefined
-  // eslint-disable-next-line max-lines-per-function
 }) => {
   return (
     <div class="space-y-2">
@@ -27,32 +22,19 @@ export const FieldTypeSelect = (props: {
         種類
       </label>
 
-      <Select<FieldTypeOption>
-        name={props.name}
-        options={fieldTypeOptions}
-        optionValue="value"
-        optionTextValue="label"
-        placeholder="未選択"
-        /* v8 ignore start */
-        itemComponent={(itemProps) => (
-          <SelectItem item={itemProps.item}>
-            {itemProps.item.rawValue.label}
-          </SelectItem>
-        )}
-        /* v8 ignore stop */
-      >
-        <SelectHiddenSelect />
-
+      <Select name={props.name} items={fieldTypeOptions} placeholder="未選択">
         <SelectTrigger
           id={props.id}
           class="h-10 border-rose-500 bg-rose-50 text-sm focus:ring-rose-500"
         >
-          <SelectValue<FieldTypeOption>>
-            {(state) => state.selectedOption()?.label}
-          </SelectValue>
+          <SelectValue />
         </SelectTrigger>
 
-        <SelectContent />
+        <SelectContent>
+          <For each={fieldTypeOptions}>
+            {(item) => <SelectItem value={item.value}>{item.label}</SelectItem>}
+          </For>
+        </SelectContent>
       </Select>
 
       <Show when={findError(props.result, props.name)}>
