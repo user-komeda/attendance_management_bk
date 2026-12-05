@@ -6,9 +6,20 @@ module Application
   module UseCase
     module WorkSpace
       class UpdateWorkSpaceUseCase < WorkSpaceBaseUseCase
+        include AutoInject[
+                  work_space_repository: WORK_SPACE_REPOSITORY,
+                  work_space_service: WORK_SPACE_SERVICE,
+                  transaction_manager: TRANSACTION_MANAGER
+                ]
+
+        # @rbs!
+        #   attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+        #   attr_reader work_space_service: Domain::Service::WorkSpace::WorkSpaceService
+        #   attr_reader transaction_manager: Infrastructure::Transaction::TransactionManager
+
         # @rbs (arg: ::Application::Dto::WorkSpace::UpdateWorkSpaceInputDto) -> ::Application::Dto::WorkSpace::WorkSpaceDto
         def invoke(arg:)
-          with_transaction do
+          transaction_manager.run do
             work_space = fetch_workspace(id: arg.id)
             validate_uniqueness!(new_slug: arg.slug, current_slug: work_space.slug)
 
@@ -19,12 +30,7 @@ module Application
 
         private
 
-        def with_transaction(&)
-          resolve('db.config').gateways[:default].transaction(&)
-        end
-
         def update_workspace(work_space:, input_dto:)
-          work_space_repository = resolve(WORK_SPACE_REPOSITORY)
           work_space.change(change_name: input_dto.name, change_slug: input_dto.slug)
           work_space_repository.update(workspace_entity: work_space)
         end
@@ -34,7 +40,6 @@ module Application
         end
 
         def fetch_workspace(id:)
-          work_space_repository = resolve(WORK_SPACE_REPOSITORY)
           work_space = work_space_repository.find_by_slug(slug: id)
           raise ::Application::Exception::NotFoundException.new(message: 'workspace not found') unless work_space
 
@@ -44,7 +49,6 @@ module Application
         def validate_uniqueness!(new_slug:, current_slug:)
           return if new_slug == current_slug
 
-          work_space_service = resolve(WORK_SPACE_SERVICE)
           return unless work_space_service.exists_by_slug?(slug: new_slug)
 
           raise ::Application::Exception::DuplicatedException.new(message: 'workspace already exists')

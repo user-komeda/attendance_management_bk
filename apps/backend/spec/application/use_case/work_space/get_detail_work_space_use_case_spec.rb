@@ -7,11 +7,11 @@ RSpec.describe Application::UseCase::WorkSpace::GetDetailWorkSpaceUseCase do
 
   describe '#invoke' do
     subject(:use_case) do
-      described_class.new.tap do |uc|
-        allow(uc).to receive(:resolve).with(described_class::WORK_SPACE_REPOSITORY).and_return(work_space_repo)
-        allow(uc).to receive(:resolve).with(described_class::MEMBER_SHIPS_REPOSITORY).and_return(membership_repo)
-        allow(uc).to receive(:resolve).with(described_class::CONTENT_API_REPOSITORY).and_return(content_api_repo)
-      end
+      described_class.new(
+        work_space_repository: work_space_repo,
+        member_ships_repository: membership_repo,
+        content_api_repository: content_api_repo
+      )
     end
 
     let(:work_space_repo) { instance_double(Domain::Repository::WorkSpace::WorkSpaceRepository) }

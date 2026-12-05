@@ -3,7 +3,25 @@
 require_relative '../../../spec_helper'
 
 RSpec.describe Presentation::Controller::User::UserController do
-  let(:controller) { described_class.new }
+  def mock_get_all
+    @mock_get_all ||= instance_double(Application::UseCase::User::GetAllUserUseCase)
+  end
+
+  def mock_get_detail
+    @mock_get_detail ||= instance_double(Application::UseCase::User::GetDetailUserUseCase)
+  end
+
+  def mock_update
+    @mock_update ||= instance_double(Application::UseCase::User::UpdateUserUseCase)
+  end
+
+  let(:controller) do
+    described_class.new(
+      get_all_user_use_case: mock_get_all,
+      get_detail_user_use_case: mock_get_detail,
+      update_user_use_case: mock_update
+    )
+  end
 
   def valid_create_params
     { first_name: 'Taro', last_name: 'Yamada', email: 'taro@example.com' }
@@ -16,7 +34,6 @@ RSpec.describe Presentation::Controller::User::UserController do
   describe '#index' do
     subject(:result) { controller.index }
 
-    let(:mock_use_case) { instance_double(Application::UseCase::User::GetAllUserUseCase) }
     let(:first_user_dto) do
       instance_double(
         Application::Dto::User::UserDto,
@@ -31,9 +48,7 @@ RSpec.describe Presentation::Controller::User::UserController do
     end
 
     before do
-      expected_key = 'application.use_case.user.get_all_user_use_case'
-      allow(controller).to receive(:resolve).with(expected_key).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return([first_user_dto, second_user_dto])
+      allow(mock_get_all).to receive(:invoke).and_return([first_user_dto, second_user_dto])
     end
 
     it 'returns an array' do
@@ -54,23 +69,20 @@ RSpec.describe Presentation::Controller::User::UserController do
   end
 
   describe '#show' do
-    let(:mock_use_case) { instance_double(Application::UseCase::User::GetDetailUserUseCase) }
     let(:stub_dto) do
       instance_double(
         Application::Dto::User::UserDto,
         id: '123', first_name: 'Taro', last_name: 'Yamada', email: 'taro@example.com'
       )
     end
-    let(:expected_key) { 'application.use_case.user.get_detail_user_use_case' }
 
     before do
-      allow(controller).to receive(:resolve).with(expected_key).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return(stub_dto)
+      allow(mock_get_detail).to receive(:invoke).and_return(stub_dto)
     end
 
     it 'invokes use case' do
       controller.show('123')
-      expect(mock_use_case).to have_received(:invoke).with(arg: '123')
+      expect(mock_get_detail).to have_received(:invoke).with(arg: '123')
     end
 
     it 'returns id' do
@@ -101,7 +113,6 @@ RSpec.describe Presentation::Controller::User::UserController do
       subject(:result) { controller.update(valid_update_params, uuid) }
 
       let(:uuid) { '00000000-0000-0000-0000-000000000001' }
-      let(:mock_use_case) { instance_double(Application::UseCase::User::UpdateUserUseCase) }
       let(:stub_dto) do
         instance_double(
           Application::Dto::User::UserDto,
@@ -110,9 +121,7 @@ RSpec.describe Presentation::Controller::User::UserController do
       end
 
       before do
-        expected_key = 'application.use_case.user.update_user_use_case'
-        allow(controller).to receive(:resolve).with(expected_key).and_return(mock_use_case)
-        allow(mock_use_case).to receive(:invoke).and_return(stub_dto)
+        allow(mock_update).to receive(:invoke).and_return(stub_dto)
       end
 
       it 'returns id' do
@@ -127,12 +136,15 @@ RSpec.describe Presentation::Controller::User::UserController do
     context 'with spied use case' do
       let(:uuid) { '00000000-0000-0000-0000-000000000001' }
       let(:spy) { instance_spy(Application::UseCase::User::UpdateUserUseCase) }
+      let(:controller) do
+        described_class.new(
+          get_all_user_use_case: mock_get_all,
+          get_detail_user_use_case: mock_get_detail,
+          update_user_use_case: spy
+        )
+      end
 
       before do
-        allow(controller).to receive(:resolve)
-          .with('application.use_case.user.update_user_use_case')
-          .and_return(spy)
-
         # stub return to avoid UserResponse calling unknown methods on the spy
         allow(spy).to receive(:invoke).and_return(
           instance_double(

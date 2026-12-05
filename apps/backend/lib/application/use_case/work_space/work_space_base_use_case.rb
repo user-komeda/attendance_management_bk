@@ -13,6 +13,7 @@ module Application
         CONTENT_API_REPOSITORY = Constant::ContainerKey::DomainRepositoryKey::WORK_SPACE_DOMAIN_REPOSITORY[:content_api]
                                  .key.freeze # : String
         WORK_SPACE_SERVICE = Constant::ContainerKey::ServiceKey::WORK_SPACE_SERVICE[:work_space].key.freeze # : String
+        TRANSACTION_MANAGER = Constant::ContainerKey::TransactionKey::TRANSACTION_MANAGER.key.freeze # : String
         WORK_SPACE_DTO = Dto::WorkSpace::WorkSpaceDto.freeze # : singleton(Dto::WorkSpace::WorkSpaceDto)
         MEMBER_SHIPS_DTO = Dto::WorkSpace::MemberShipsDto.freeze # : singleton(Dto::WorkSpace::MemberShipsDto)
         WORK_SPACE_WITH_STATUS_DTO = Dto::WorkSpace::WorkSpaceWithStatusDto.freeze # : singleton(Dto::WorkSpace::WorkSpaceWithStatusDto)

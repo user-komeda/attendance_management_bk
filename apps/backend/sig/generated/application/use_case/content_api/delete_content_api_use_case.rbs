@@ -4,6 +4,12 @@ module Application
   module UseCase
     module ContentApi
       class DeleteContentApiUseCase < ContentApiBaseUseCase
+        attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+
+        attr_reader content_api_service: Domain::Service::ContentApi::ContentApiService
+
+        attr_reader transaction_manager: Infrastructure::Transaction::TransactionManager
+
         # @rbs (arg: String, work_space_id: String) -> void
         def invoke: (arg: String, work_space_id: String) -> void
       end

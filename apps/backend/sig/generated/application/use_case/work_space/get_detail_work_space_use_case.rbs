@@ -4,6 +4,12 @@ module Application
   module UseCase
     module WorkSpace
       class GetDetailWorkSpaceUseCase < WorkSpaceBaseUseCase
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
+        attr_reader member_ships_repository: Domain::Repository::WorkSpace::MemberShipsRepository
+
+        attr_reader content_api_repository: Domain::Repository::WorkSpace::ContentApiRepository
+
         # @rbs (arg: String) -> ::Application::Dto::WorkSpace::WorkSpaceWithMemberShipsDto
         def invoke: (arg: String) -> ::Application::Dto::WorkSpace::WorkSpaceWithMemberShipsDto
 

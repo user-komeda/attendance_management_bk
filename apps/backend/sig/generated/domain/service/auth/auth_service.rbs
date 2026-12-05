@@ -4,6 +4,8 @@ module Domain
   module Service
     module Auth
       class AuthService < AuthBaseService
+        attr_reader auth_repository: Domain::Repository::Auth::AuthRepository
+
         # @rbs (email: String) -> bool
         def exist?: (email: String) -> bool
 

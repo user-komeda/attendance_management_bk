@@ -2,6 +2,7 @@
 
 require 'zeitwerk'
 require_relative 'container'
+require_relative 'import'
 require 'dry/validation'
 
 loader = Zeitwerk::Loader.new

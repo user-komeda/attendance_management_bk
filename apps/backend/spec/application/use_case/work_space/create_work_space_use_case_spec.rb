@@ -4,22 +4,22 @@ require 'spec_helper'
 
 RSpec.describe Application::UseCase::WorkSpace::CreateWorkSpaceUseCase do
   let(:use_case) do
-    described_class.new.tap do |uc|
-      allow(uc).to receive(:resolve).with(described_class::WORK_SPACE_REPOSITORY).and_return(work_space_repo)
-      allow(uc).to receive(:resolve).with(described_class::MEMBER_SHIPS_REPOSITORY).and_return(membership_repo)
-      allow(uc).to receive(:resolve).with(described_class::WORK_SPACE_SERVICE).and_return(work_space_service)
-      allow(uc).to receive(:resolve).with('db.config').and_return(memoized_rom_config)
-    end
+    described_class.new(
+      work_space_repository: work_space_repo,
+      member_ships_repository: membership_repo,
+      work_space_service: work_space_service,
+      transaction_manager: transaction_manager
+    )
   end
 
   let(:work_space_repo) { instance_double(Domain::Repository::WorkSpace::WorkSpaceRepository) }
   let(:membership_repo) { instance_double(Domain::Repository::WorkSpace::MemberShipsRepository) }
   let(:work_space_service) { instance_double(Domain::Service::WorkSpace::WorkSpaceService) }
-  let(:memoized_rom_config) { instance_double(ROM::Configuration, gateways: { default: instance_double(ROM::Gateway) }) }
+  let(:transaction_manager) { instance_double(Infrastructure::Transaction::TransactionManager) }
 
   before do
     allow(ContextHelper).to receive(:get_context).and_return({ user_id: SecureRandom.uuid })
-    allow(memoized_rom_config.gateways[:default]).to receive(:transaction).and_yield
+    allow(transaction_manager).to receive(:run).and_yield
   end
 
   private
@@ -28,12 +28,6 @@ RSpec.describe Application::UseCase::WorkSpace::CreateWorkSpaceUseCase do
     Application::Dto::WorkSpace::CreateWorkSpaceInputDto.new(
       params: { name: 'Test WorkSpace', slug: 'test-workspace' }
     )
-  end
-
-  private
-
-  def rom_config
-    instance_double(ROM::Configuration, gateways: { default: instance_double(ROM::Gateway) })
   end
 
   describe '#invoke' do
