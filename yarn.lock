@@ -2273,21 +2273,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui-sdk/core@npm:0.1.0-beta.17":
-  version: 0.1.0-beta.17
-  resolution: "@ui-sdk/core@npm:0.1.0-beta.17"
-  checksum: 10c0/00e8bb2041ab78cec8c3480500fc87cb9ff69ff7a4569a23be1fcca3bfab3cd184fbed085ada0b5d3b8e0d7e2d71f0827e91dd529dbcd71b7b68da105ff5004b
+"@ui-sdk/core@npm:0.1.0-beta.23":
+  version: 0.1.0-beta.23
+  resolution: "@ui-sdk/core@npm:0.1.0-beta.23"
+  checksum: 10c0/5ed0b910001de1050e79c797aae2058defd95139a0ddf1ef97e12ddc6db6561a6cc8c26ace7a9988646a6379997af04f9e46e025e6ec44ebe3af1ae0906001b0
   languageName: node
   linkType: hard
 
-"@ui-sdk/solid@npm:0.1.0-beta.17":
-  version: 0.1.0-beta.17
-  resolution: "@ui-sdk/solid@npm:0.1.0-beta.17"
+"@ui-sdk/solid@npm:0.1.0-beta.23":
+  version: 0.1.0-beta.23
+  resolution: "@ui-sdk/solid@npm:0.1.0-beta.23"
   peerDependencies:
     "@solidjs/web": ^2.0.0
-    "@ui-sdk/core": ^0.1.0-beta.17
+    "@ui-sdk/core": ^0.1.0-beta.23
     solid-js: ^2.0.0
-  checksum: 10c0/98c0ce2b66671e5605a717e39ace8af50eddd76048559efd1af089800fd7402858341629a46845038bf93b319229eee076ab80bb4422457c1162eb63cdb2b59f
+  checksum: 10c0/e4c9e18c37f0b8be85f185d4033dda2260f8950ef6eeb3bd647d55d0ec0030a9404000c917fc24d549ad07fbaf8119cdb1f9b6aa22b7263f2f5dc6f25635d9b7
   languageName: node
   linkType: hard
 
@@ -3845,8 +3845,8 @@ __metadata:
     "@testing-library/user-event": "npm:14.6.13"
     "@types/jsdom": "npm:30.0.0"
     "@types/node": "npm:26.6.11"
-    "@ui-sdk/core": "npm:0.1.0-beta.17"
-    "@ui-sdk/solid": "npm:0.1.0-beta.17"
+    "@ui-sdk/core": "npm:0.1.0-beta.23"
+    "@ui-sdk/solid": "npm:0.1.0-beta.23"
     "@vitest/coverage-v8": "npm:5.1.2"
     "@vitest/eslint-plugin": "npm:1.6.28"
     class-variance-authority: "npm:^0.7.1"
@@ -3878,7 +3878,7 @@ __metadata:
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.74.0"
     valibot: "npm:^1.5.0"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.1"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -5490,7 +5490,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.5.33":
+"postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
@@ -5736,7 +5736,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.3.2":
+"rolldown@npm:~1.3.4":
   version: 1.3.4
   resolution: "rolldown@npm:1.3.4"
   dependencies:
@@ -6608,16 +6608,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.4.0":
-  version: 8.4.0
-  resolution: "vite@npm:8.4.0"
+"vite@npm:8.4.1":
+  version: 8.4.1
+  resolution: "vite@npm:8.4.1"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.33"
-    rolldown: "npm:~1.3.2"
+    postcss: "npm:^8.5.34"
+    rolldown: "npm:~1.3.4"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -6664,7 +6664,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10c0/83ecc5487e05d47b6aec83d5edd59e11ff476ec185a7c1093c4a1f690c4c2d82a90d0800e9c09af192430ed7b2eed9812daa4923f7210eca1eaf3b24803eb0af
+  checksum: 10c0/f145f5b14fd70e10e6b748394c399b3768de13a04cdc0a14ad570a083c3a0969156530382118a2bfc6f8b0130ca17512e54471c5b10f49f3a7c62db23519c7b1
   languageName: node
   linkType: hard
 
