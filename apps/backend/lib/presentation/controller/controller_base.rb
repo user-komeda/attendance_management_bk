@@ -5,19 +5,10 @@
 module Presentation
   module Controller
     class ControllerBase
-      include ContainerHelper
-
       protected
 
       # Some frameworks provide `params`; declare its type for Steep
       # @rbs def params: () -> Hash[Symbol, untyped]
-
-      # @rbs (Symbol key, ?untyped arg) -> untyped
-      def invoke_use_case(key, arg = nil)
-        use_case_key = self.class.const_get(:USE_CASE_CONTAINER)[key].key
-        invoker = resolve(use_case_key)
-        invoker.invoke(arg: arg)
-      end
 
       # @rbs (untyped request_payload, untyped request_class) -> untyped
       def build_request(request_payload, request_class)

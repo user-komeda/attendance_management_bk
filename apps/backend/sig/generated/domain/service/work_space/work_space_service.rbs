@@ -4,6 +4,8 @@ module Domain
   module Service
     module WorkSpace
       class WorkSpaceService < WorkSpaceBaseService
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
         # @rbs (slug: String) -> bool
         def exists_by_slug?: (slug: String) -> bool
       end

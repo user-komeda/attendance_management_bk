@@ -3,8 +3,6 @@
 module Infrastructure
   module Repository
     class RepositoryBase
-      include ContainerHelper
-
       ABSTRACT_REPOSITORY_MESSAGE: ::String
 
       # @rbs () -> Array[::Domain::Entity::DomainEntity]

@@ -3,10 +3,32 @@
 require 'spec_helper'
 
 RSpec.describe Presentation::Controller::ContentApi::ContentApiController do
-  let(:controller) { described_class.new }
+  def mock_detail_use_case
+    @mock_detail_use_case ||= instance_double(Application::UseCase::ContentApi::GetDetailContentApiUseCase)
+  end
+
+  def mock_create_use_case
+    @mock_create_use_case ||= instance_double(Application::UseCase::ContentApi::CreateContentApiUseCase)
+  end
+
+  def mock_update_use_case
+    @mock_update_use_case ||= instance_double(Application::UseCase::ContentApi::UpdateContentApiUseCase)
+  end
+
+  def mock_delete_use_case
+    @mock_delete_use_case ||= instance_double(Application::UseCase::ContentApi::DeleteContentApiUseCase)
+  end
+
+  let(:controller) do
+    described_class.new(
+      get_detail_content_api_use_case: mock_detail_use_case,
+      create_content_api_use_case: mock_create_use_case,
+      update_content_api_use_case: mock_update_use_case,
+      delete_content_api_use_case: mock_delete_use_case
+    )
+  end
   let(:content_api_id) { SecureRandom.uuid }
   let(:work_space_id) { SecureRandom.uuid }
-  let(:mock_use_case) { instance_double(Application::UseCase::ContentApi::GetDetailContentApiUseCase) }
 
   def field_dto
     instance_double(
@@ -43,13 +65,9 @@ RSpec.describe Presentation::Controller::ContentApi::ContentApiController do
     )
   end
 
-  before do
-    allow(controller).to receive(:resolve).and_return(mock_use_case)
-  end
-
   describe '#show' do
     before do
-      allow(mock_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
+      allow(mock_detail_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
     end
 
     it 'returns content_api with fields' do
@@ -78,7 +96,7 @@ RSpec.describe Presentation::Controller::ContentApi::ContentApiController do
     end
 
     before do
-      allow(mock_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
+      allow(mock_create_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
     end
 
     it 'creates a content_api' do
@@ -98,7 +116,7 @@ RSpec.describe Presentation::Controller::ContentApi::ContentApiController do
     end
 
     before do
-      allow(mock_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
+      allow(mock_update_use_case).to receive(:invoke).and_return(content_api_with_fields_dto)
     end
 
     it 'updates a content_api' do
@@ -116,10 +134,7 @@ RSpec.describe Presentation::Controller::ContentApi::ContentApiController do
   end
 
   describe '#destroy' do
-    let(:mock_delete_use_case) { instance_double(Application::UseCase::ContentApi::DeleteContentApiUseCase) }
-
     before do
-      allow(controller).to receive(:resolve).and_return(mock_delete_use_case)
       allow(mock_delete_use_case).to receive(:invoke).with(arg: content_api_id, work_space_id: work_space_id)
     end
 

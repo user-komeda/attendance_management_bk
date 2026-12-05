@@ -2,107 +2,73 @@
 
 # rbs_inline: enabled
 
-require_relative 'update_content_api_context'
-
 module Application
   module UseCase
     module ContentApi
       class UpdateContentApiUseCase < ContentApiBaseUseCase
+        include AutoInject[
+                  content_api_repository: CONTENT_API_REPOSITORY,
+                  content_api_service: CONTENT_API_SERVICE,
+                  transaction_manager: TRANSACTION_MANAGER
+                ]
+
+        # @rbs!
+        #   attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+        #   attr_reader content_api_service: Domain::Service::ContentApi::ContentApiService
+        #   attr_reader transaction_manager: Infrastructure::Transaction::TransactionManager
+
         # @rbs (arg: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
         def invoke(arg:)
-          with_transaction do
-            execute_update(dto: arg)
+          transaction_manager.run do
+            content_api = fetch_and_validate_target!(arg: arg)
+            updated_entity = build_updated_entity(content_api: content_api, arg: arg)
+            save_and_response(updated_entity: updated_entity)
           end
         end
 
         private
 
-        # @rbs (dto: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
-        def execute_update(dto:)
-          context = build_update_context(dto: dto)
-          validate_update_context!(dto: dto, context: context)
-          update_and_build_response(context: context)
+        # @rbs (arg: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> untyped
+        def fetch_and_validate_target!(arg:)
+          content_api = find_content_api!(content_api_repository: content_api_repository, id: arg.id)
+          work_space = find_workspace_by_slug!(content_api_service: content_api_service,
+                                               work_space_slug: arg.work_space_id)
+          validate_content_api_workspace!(content_api: content_api, work_space: work_space)
+          validate_uniqueness!(content_api: content_api, arg: arg)
+          content_api
         end
 
-        # @rbs (dto: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> ::Application::UseCase::ContentApi::UpdateContentApiContext
-        def build_update_context(dto:)
-          id = dto.id
-
-          UpdateContentApiContext.new(
-            id: id,
-            content_api: find_content_api!(content_api_repository: content_api_repository, id: id),
-            content_api_dto: dto.content_api,
-            field_entities: dto.fields.map { |field| field.convert_to_entity(content_api_id: id) }
-          )
-        end
-
-        # rubocop:disable all
-        # @rbs (dto: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto, context: ::Application::UseCase::ContentApi::UpdateContentApiContext) -> void
-        # rubocop:enable all
-        def validate_update_context!(dto:, context:)
-          validate_workspace(content_api_service: content_api_service, content_api: context.content_api,
-                             work_space_id: dto.work_space_id)
-          validate_update_uniqueness(content_api_service: content_api_service, content_api: context.content_api,
-                                     dto: dto, id: context.id)
-        end
-
-        # @rbs (context: ::Application::UseCase::ContentApi::UpdateContentApiContext) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
-        def update_and_build_response(context:)
-          updated_entity = build_updated_entity(content_api: context.content_api, id: context.id,
-                                                content_api_dto: context.content_api_dto,
-                                                field_entities: context.field_entities)
-          result_entity = content_api_repository.update(content_api_entity: updated_entity)
-          CONTENT_API_WITH_FIELDS_DTO.build(content_api_entity: result_entity, field_entities: result_entity.fields)
-        end
-
-        # @rbs (content_api_service: untyped, content_api: untyped, dto: untyped, id: String) -> void
-        def validate_update_uniqueness(content_api_service:, content_api:, dto:, id:)
-          content_api_dto = dto.content_api
-
+        # @rbs (content_api: untyped, arg: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> void
+        def validate_uniqueness!(content_api:, arg:)
           validate_endpoint_uniqueness!(
             content_api_service: content_api_service,
             work_space_id: content_api.work_space_id.value,
-            endpoint: content_api_dto.endpoint,
-            exclude_id: id
+            endpoint: arg.content_api.endpoint,
+            exclude_id: arg.id
           )
           validate_field_id_uniqueness!(
             content_api_service: content_api_service,
-            field_ids: dto.fields.map(&:field_id)
+            field_ids: arg.fields.map(&:field_id)
           )
         end
 
-        # @rbs (content_api: untyped, id: String, content_api_dto: untyped, field_entities: Array[untyped]) -> ::Domain::Entity::ContentApi::ContentApiEntity
-        def build_updated_entity(content_api:, id:, content_api_dto:, field_entities:)
+        # @rbs (content_api: untyped, arg: ::Application::Dto::ContentApi::UpdateContentApiWithFieldsInputDto) -> ::Domain::Entity::ContentApi::ContentApiEntity
+        def build_updated_entity(content_api:, arg:)
+          fields = arg.fields.map { |field| field.convert_to_entity(content_api_id: arg.id) }
           ::Domain::Entity::ContentApi::ContentApiEntity.build_with_id(
-            id: id,
+            id: arg.id,
             work_space_id: content_api.work_space_id.value,
-            name: content_api_dto.name,
-            endpoint: content_api_dto.endpoint,
-            api_type: content_api_dto.api_type,
-            fields: field_entities
+            name: arg.content_api.name,
+            endpoint: arg.content_api.endpoint,
+            api_type: arg.content_api.api_type,
+            fields: fields
           )
         end
 
-        # @rbs () -> untyped
-        def content_api_repository
-          @content_api_repository ||= resolve(CONTENT_API_REPOSITORY)
-        end
-
-        # @rbs () -> untyped
-        def content_api_service
-          @content_api_service ||= resolve(CONTENT_API_SERVICE)
-        end
-
-        # @rbs (content_api_service: untyped, content_api: untyped, work_space_id: String) -> void
-        def validate_workspace(content_api_service:, content_api:, work_space_id:)
-          validate_workspace!(content_api_service: content_api_service, content_api: content_api,
-                              work_space_id: work_space_id)
-        end
-
-        # @rbs (content_api_service: untyped, content_api: untyped, work_space_id: String) -> void
-        def validate_workspace!(content_api_service:, content_api:, work_space_id:)
-          work_space = find_workspace_by_slug!(content_api_service: content_api_service, work_space_slug: work_space_id)
-          validate_content_api_workspace!(content_api: content_api, work_space: work_space)
+        # @rbs (updated_entity: ::Domain::Entity::ContentApi::ContentApiEntity) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
+        def save_and_response(updated_entity:)
+          result_entity = content_api_repository.update(content_api_entity: updated_entity)
+          CONTENT_API_WITH_FIELDS_DTO.build(content_api_entity: result_entity, field_entities: result_entity.fields)
         end
       end
     end

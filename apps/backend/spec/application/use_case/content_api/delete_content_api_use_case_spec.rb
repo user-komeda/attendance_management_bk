@@ -3,40 +3,36 @@
 require 'spec_helper'
 
 RSpec.describe Application::UseCase::ContentApi::DeleteContentApiUseCase do
-  let(:content_api_id) { SecureRandom.uuid }
-  let(:work_space_id) { SecureRandom.uuid }
-  let(:work_space_slug) { 'test-workspace' }
-  let(:content_api_repo) { instance_double(Domain::Repository::ContentApi::ContentApiRepository) }
-  let(:content_api_service) { instance_double(Domain::Service::ContentApi::ContentApiService) }
-
-  def rom_gateway
-    @rom_gateway ||= instance_double(ROM::Gateway)
+  def content_api_id
+    @content_api_id ||= SecureRandom.uuid
   end
 
-  def rom_config
-    @rom_config ||= instance_double(ROM::Configuration, gateways: { default: rom_gateway })
+  def work_space_id
+    @work_space_id ||= SecureRandom.uuid
+  end
+
+  def work_space_slug
+    'test-workspace'
+  end
+
+  def content_api_repo
+    @content_api_repo ||= instance_double(Domain::Repository::ContentApi::ContentApiRepository)
+  end
+
+  def content_api_service
+    @content_api_service ||= instance_double(Domain::Service::ContentApi::ContentApiService)
+  end
+
+  def transaction_manager
+    @transaction_manager ||= instance_double(Infrastructure::Transaction::TransactionManager)
   end
 
   def use_case
-    @use_case ||= described_class.new.tap { |uc| stub_dependencies(use_case: uc) }
-  end
-
-  def stub_dependencies(use_case:)
-    stub_content_api_repository(use_case: use_case)
-    stub_content_api_service(use_case: use_case)
-    stub_rom_config(use_case: use_case)
-  end
-
-  def stub_content_api_repository(use_case:)
-    allow(use_case).to receive(:resolve).with(described_class::CONTENT_API_REPOSITORY).and_return(content_api_repo)
-  end
-
-  def stub_content_api_service(use_case:)
-    allow(use_case).to receive(:resolve).with(described_class::CONTENT_API_SERVICE).and_return(content_api_service)
-  end
-
-  def stub_rom_config(use_case:)
-    allow(use_case).to receive(:resolve).with('db.config').and_return(rom_config)
+    @use_case ||= described_class.new(
+      content_api_repository: content_api_repo,
+      content_api_service: content_api_service,
+      transaction_manager: transaction_manager
+    )
   end
 
   def content_api_entity
@@ -50,7 +46,7 @@ RSpec.describe Application::UseCase::ContentApi::DeleteContentApiUseCase do
   end
 
   before do
-    allow(rom_gateway).to receive(:transaction).and_yield
+    allow(transaction_manager).to receive(:run).and_yield
   end
 
   describe '#invoke' do

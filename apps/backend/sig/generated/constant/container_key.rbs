@@ -86,5 +86,11 @@ module Constant
       # @rbs CONTENT_API_ROM_REPOSITORY: Hash[Symbol, Key]
       CONTENT_API_ROM_REPOSITORY: untyped
     end
+
+    # トランザクションマネージャーのキー
+    module TransactionKey
+      # @rbs TRANSACTION_MANAGER: Key
+      TRANSACTION_MANAGER: untyped
+    end
   end
 end

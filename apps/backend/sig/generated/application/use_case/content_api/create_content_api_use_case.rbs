@@ -4,6 +4,12 @@ module Application
   module UseCase
     module ContentApi
       class CreateContentApiUseCase < ContentApiBaseUseCase
+        attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+
+        attr_reader content_api_service: Domain::Service::ContentApi::ContentApiService
+
+        attr_reader transaction_manager: Infrastructure::Transaction::TransactionManager
+
         # @rbs (arg: ::Application::Dto::ContentApi::CreateContentApiWithFieldsInputDto) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
         def invoke: (arg: ::Application::Dto::ContentApi::CreateContentApiWithFieldsInputDto) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
 

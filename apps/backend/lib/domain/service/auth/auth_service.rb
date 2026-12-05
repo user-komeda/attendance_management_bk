@@ -6,10 +6,16 @@ module Domain
   module Service
     module Auth
       class AuthService < AuthBaseService
+        include AutoInject[
+                  auth_repository: REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader auth_repository: Domain::Repository::Auth::AuthRepository
+
         # @rbs (email: String) -> bool
         def exist?(email:)
-          caller = resolve(REPOSITORY_KEY)
-          result = caller.find_by_email(email: email)
+          result = auth_repository.find_by_email(email: email)
           !result.nil?
         end
 

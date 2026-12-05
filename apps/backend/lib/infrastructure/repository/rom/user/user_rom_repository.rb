@@ -35,8 +35,8 @@ module Infrastructure
               .call(attrs)
           end
 
-          # @rbs (String email) -> ::Infrastructure::Entity::User::UserEntity?
-          def find_by_email(email)
+          # @rbs (email: String) -> ::Infrastructure::Entity::User::UserEntity?
+          def find_by_email(email:)
             # @type var user: ::Infrastructure::Entity::User::UserEntity?
             users
               .map_to(::Infrastructure::Entity::User::UserEntity)

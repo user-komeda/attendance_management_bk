@@ -4,6 +4,8 @@ module Infrastructure
   module Repository
     module User
       class UserRepository < UserBaseRepository
+        attr_reader rom_repository: Infrastructure::Repository::Rom::User::UserRomRepository
+
         # @rbs () -> Array[::Domain::Entity::User::UserEntity]
         def get_all: () -> Array[::Domain::Entity::User::UserEntity]
 
@@ -19,15 +21,10 @@ module Infrastructure
         # @rbs (email: String) -> ::Domain::Entity::User::UserEntity?
         def find_by_email: (email: String) -> ::Domain::Entity::User::UserEntity?
 
-        # rubocop:disable Layout/LineLength
-        # @rbs (user_with_auth_user: {user_with_auth_user: Domain::Entity::User::UserEntity, auth_user: Domain::Entity::Auth::AuthUserEntity}) -> {user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity}
-        # rubocop:enable Layout/LineLength
-        def create_with_auth_user: (user_with_auth_user: { user_with_auth_user: Domain::Entity::User::UserEntity, auth_user: Domain::Entity::Auth::AuthUserEntity }) -> { user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity }
-
-        private
-
-        # @rbs () -> untyped
-        def rom_repository: () -> untyped
+        # rubocop:disable all
+        # @rbs (user_with_auth_user: Hash[Symbol, untyped]) -> {user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity}
+        # rubocop:enable all
+        def create_with_auth_user: (user_with_auth_user: Hash[Symbol, untyped]) -> { user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity }
       end
     end
   end
