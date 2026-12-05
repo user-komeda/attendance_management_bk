@@ -3,17 +3,11 @@
 require 'spec_helper'
 
 RSpec.describe Application::UseCase::Auth::SignupUseCase do
-  subject(:use_case) { described_class.new }
-
-  before do
-    if defined?(service_caller)
-      allow(use_case).to receive(:resolve).with(described_class::SERVICE_KEY)
-                                          .and_return(service_caller)
-    end
-    if defined?(user_repo)
-      allow(use_case).to receive(:resolve).with(described_class::USER_REPOSITORY_KEY)
-                                          .and_return(user_repo)
-    end
+  subject(:use_case) do
+    described_class.new(
+      auth_service: defined?(service_caller) ? service_caller : instance_double(Domain::Service::Auth::AuthService),
+      user_repository: defined?(user_repo) ? user_repo : instance_double(Domain::Repository::User::UserRepository)
+    )
   end
 
   let(:input_dto) do

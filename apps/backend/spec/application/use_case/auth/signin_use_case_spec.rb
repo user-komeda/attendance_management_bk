@@ -3,17 +3,11 @@
 require 'spec_helper'
 
 RSpec.describe Application::UseCase::Auth::SigninUseCase do
-  subject(:use_case) { described_class.new }
-
-  before do
-    if defined?(auth_repo)
-      allow(use_case).to receive(:resolve).with(described_class::AUTH_REPOSITORY_KEY)
-                                          .and_return(auth_repo)
-    end
-    if defined?(service_caller)
-      allow(use_case).to receive(:resolve).with(described_class::SERVICE_KEY)
-                                          .and_return(service_caller)
-    end
+  subject(:use_case) do
+    described_class.new(
+      auth_repository: defined?(auth_repo) ? auth_repo : instance_double(Domain::Repository::Auth::AuthRepository),
+      auth_service: defined?(service_caller) ? service_caller : instance_double(Domain::Service::Auth::AuthService)
+    )
   end
 
   let(:input_dto) do

@@ -9,6 +9,13 @@ module Infrastructure
   module Repository
     module ContentApi
       class ContentApiRepository < ContentApiBaseRepository
+        include AutoInject[
+                  rom_caller: ROM_REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader rom_caller: Infrastructure::Repository::Rom::ContentApi::ContentApiRomRepository
+
         # @rbs (content_api_entity: ::Domain::Entity::ContentApi::ContentApiEntity) -> ::Domain::Entity::ContentApi::ContentApiEntity
         def create(content_api_entity:)
           caller = rom_caller
@@ -73,22 +80,8 @@ module Infrastructure
           end
         end
 
-        private
-
         # rubocop:disable all
-        # @rbs (caller: untyped, domain: ::Domain::Entity::ContentApi::ContentApiEntity, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity]) -> ::Domain::Entity::ContentApi::ContentApiEntity
-        # rubocop:enable all
-        def rebuild_with_fields(caller:, domain:, field_entities:)
-          fields = bulk_create_fields(caller: caller, content_api_id: domain.id.value, field_entities: field_entities)
-
-          ::Infrastructure::Mapper::ContentApiMapper.content_api_domain_with_fields(
-            domain: domain,
-            fields: fields
-          )
-        end
-
-        # rubocop:disable all
-        # @rbs (content_api_id: String, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity], caller: untyped?) -> Array[::Domain::Entity::ContentApi::FieldEntity]
+        # @rbs (content_api_id: String, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity], ?caller: untyped?) -> Array[::Domain::Entity::ContentApi::FieldEntity]
         # rubocop:enable all
         def bulk_create_fields(content_api_id:, field_entities:, caller: nil)
           caller ||= rom_caller
@@ -107,11 +100,19 @@ module Infrastructure
           end
         end
 
-        def rom_caller
-          resolve(ROM_REPOSITORY_KEY)
-        end
+        private
 
-        public :bulk_create_fields
+        # rubocop:disable all
+        # @rbs (caller: untyped, domain: ::Domain::Entity::ContentApi::ContentApiEntity, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity]) -> ::Domain::Entity::ContentApi::ContentApiEntity
+        # rubocop:enable all
+        def rebuild_with_fields(caller:, domain:, field_entities:)
+          fields = bulk_create_fields(caller: caller, content_api_id: domain.id.value, field_entities: field_entities)
+
+          ::Infrastructure::Mapper::ContentApiMapper.content_api_domain_with_fields(
+            domain: domain,
+            fields: fields
+          )
+        end
       end
     end
   end

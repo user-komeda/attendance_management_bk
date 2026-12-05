@@ -59,26 +59,6 @@ RSpec.describe Presentation::Controller::Auth::AuthControllerBase do
     end
   end
 
-  describe '#invoke_use_case' do
-    context 'when calling signup use case' do
-      let(:mock_use_case) { instance_spy(Application::UseCase::Auth::SignupUseCase) }
-      let(:expected_key) { 'application.use_case.auth.signup_use_case' }
-
-      before do
-        allow(controller).to receive(:resolve)
-          .with(expected_key)
-          .and_return(mock_use_case)
-
-        allow(mock_use_case).to receive(:invoke).and_return(:ok)
-      end
-
-      it 'resolves and invokes the use case' do
-        result = controller.send(:invoke_use_case, :signup, nil)
-        expect(result).to eq(:ok)
-      end
-    end
-  end
-
   describe 'constants' do
     it 'has AUTH_USE_CASE frozen' do
       expect(described_class::AUTH_USE_CASE).to be_frozen

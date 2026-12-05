@@ -56,46 +56,6 @@ RSpec.describe Presentation::Controller::User::UserControllerBase do
     end
   end
 
-  describe '#invoke_use_case' do
-    context 'when calling use case' do
-      let(:mock_use_case) { instance_spy(Application::UseCase::User::GetAllUserUseCase) }
-      let(:dtos) do
-        [
-          instance_double(Application::Dto::User::UserDto, id: '1', first_name: 'Taro'),
-          instance_double(Application::Dto::User::UserDto, id: '2', first_name: 'Hanako')
-        ]
-      end
-
-      before do
-        allow(controller).to receive(:resolve)
-          .with('application.use_case.user.get_all_user_use_case')
-          .and_return(mock_use_case)
-
-        allow(mock_use_case).to receive(:invoke).and_return(dtos)
-      end
-
-      it 'returns an array' do
-        result = controller.send(:invoke_use_case, :get_all)
-        expect(result).to be_a(Array)
-      end
-
-      it 'returns two elements' do
-        result = controller.send(:invoke_use_case, :get_all)
-        expect(result.size).to eq(2)
-      end
-
-      it 'returns first id' do
-        result = controller.send(:invoke_use_case, :get_all)
-        expect(result.first.id).to eq('1')
-      end
-
-      it 'returns last id' do
-        result = controller.send(:invoke_use_case, :get_all)
-        expect(result.last.id).to eq('2')
-      end
-    end
-  end
-
   describe 'constants' do
     it 'has USER_USE_CASE frozen' do
       expect(described_class::USER_USE_CASE).to be_frozen

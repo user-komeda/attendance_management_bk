@@ -4,9 +4,7 @@ require 'spec_helper'
 
 RSpec.describe Domain::Repository::WorkSpace::MemberShipsRepository do
   subject(:repository) do
-    repo = described_class.allocate
-    allow(repo).to receive(:resolve).with(described_class::REPOSITORY_KEY).and_return(infra_repo)
-    repo
+    described_class.new(infra_repository: infra_repo)
   end
 
   let(:dependencies) { { described_class::REPOSITORY_KEY => infra_repo } }

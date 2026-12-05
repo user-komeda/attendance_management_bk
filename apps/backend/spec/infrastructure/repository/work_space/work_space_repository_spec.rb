@@ -4,9 +4,7 @@ require 'spec_helper'
 
 RSpec.describe Infrastructure::Repository::WorkSpace::WorkSpaceRepository do
   let(:repository) do
-    described_class.new.tap do |repo|
-      allow(repo).to receive(:resolve).with(described_class::ROM_REPOSITORY_KEY).and_return(rom_repo)
-    end
+    described_class.new(rom_repository: rom_repo)
   end
 
   let(:workspace_id) { SecureRandom.uuid }

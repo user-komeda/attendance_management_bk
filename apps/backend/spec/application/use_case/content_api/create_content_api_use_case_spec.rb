@@ -7,15 +7,14 @@ RSpec.describe Application::UseCase::ContentApi::CreateContentApiUseCase do # ru
   let(:content_api_id) { SecureRandom.uuid }
   let(:content_api_repo) { instance_double(Domain::Repository::ContentApi::ContentApiRepository) }
   let(:content_api_service) { instance_double(Domain::Service::ContentApi::ContentApiService) }
-  let(:rom_gateway) { instance_double(ROM::Gateway) }
-  let(:rom_config) { instance_double(ROM::Configuration, gateways: { default: rom_gateway }) }
+  let(:transaction_manager) { instance_double(Infrastructure::Transaction::TransactionManager) }
 
   let(:use_case) do
-    described_class.new.tap do |uc|
-      allow(uc).to receive(:resolve).with(described_class::CONTENT_API_REPOSITORY).and_return(content_api_repo)
-      allow(uc).to receive(:resolve).with(described_class::CONTENT_API_SERVICE).and_return(content_api_service)
-      allow(uc).to receive(:resolve).with('db.config').and_return(rom_config)
-    end
+    described_class.new(
+      content_api_repository: content_api_repo,
+      content_api_service: content_api_service,
+      transaction_manager: transaction_manager
+    )
   end
 
   let(:field_entity) do
@@ -61,7 +60,7 @@ RSpec.describe Application::UseCase::ContentApi::CreateContentApiUseCase do # ru
   end
 
   before do
-    allow(rom_gateway).to receive(:transaction).and_yield
+    allow(transaction_manager).to receive(:run).and_yield
     allow(input_dto).to receive_messages(work_space_slug: work_space_slug, convert_to_entity: content_api_entity)
   end
 

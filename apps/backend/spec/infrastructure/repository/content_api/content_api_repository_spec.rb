@@ -8,9 +8,7 @@ RSpec.describe Infrastructure::Repository::ContentApi::ContentApiRepository do
   let(:rom_repo) { instance_double(Infrastructure::Repository::Rom::ContentApi::ContentApiRomRepository) }
 
   let(:repository) do
-    described_class.new.tap do |repo|
-      allow(repo).to receive(:resolve).with(described_class::ROM_REPOSITORY_KEY).and_return(rom_repo)
-    end
+    described_class.new(rom_caller: rom_repo)
   end
 
   def field_infra_entity

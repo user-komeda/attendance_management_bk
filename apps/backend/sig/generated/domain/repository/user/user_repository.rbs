@@ -4,6 +4,8 @@ module Domain
   module Repository
     module User
       class UserRepository < UserRepositoryBase
+        attr_reader infra_repository: Infrastructure::Repository::User::UserRepository
+
         # @rbs () -> Array[::Domain::Entity::User::UserEntity]
         def get_all: () -> Array[::Domain::Entity::User::UserEntity]
 
@@ -16,14 +18,16 @@ module Domain
         # @rbs (user_entity: Domain::Entity::User::UserEntity) -> ::Domain::Entity::User::UserEntity
         def update: (user_entity: Domain::Entity::User::UserEntity) -> ::Domain::Entity::User::UserEntity
 
-        # @rbs (::Domain::Entity::User::UserEntity object) -> void
-        def delete: (::Domain::Entity::User::UserEntity object) -> void
+        # @rbs (untyped object) -> void
+        def delete: (untyped object) -> void
 
-        # @rbs (String email) -> ::Infrastructure::Entity::User::UserEntity?
-        def find_by_email: (String email) -> ::Infrastructure::Entity::User::UserEntity?
+        # @rbs (String email) -> ::Domain::Entity::User::UserEntity?
+        def find_by_email: (String email) -> ::Domain::Entity::User::UserEntity?
 
-        # @rbs (user_with_auth_user: Domain::Entity::User::UserEntity) -> Hash[Symbol, untyped]
-        def create_with_auth_user: (user_with_auth_user: Domain::Entity::User::UserEntity) -> Hash[Symbol, untyped]
+        # rubocop:disable all
+        # @rbs (user_with_auth_user: Hash[Symbol, untyped]) -> { user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity }
+        # rubocop:enable all
+        def create_with_auth_user: (user_with_auth_user: Hash[Symbol, untyped]) -> { user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity }
       end
     end
   end
