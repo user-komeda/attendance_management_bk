@@ -869,11 +869,11 @@ __metadata:
   linkType: hard
 
 "@lucide/solid@npm:^1.84.0":
-  version: 1.86.0
-  resolution: "@lucide/solid@npm:1.86.0"
+  version: 1.87.0
+  resolution: "@lucide/solid@npm:1.87.0"
   peerDependencies:
     solid-js: ^2.0.0-rc.0
-  checksum: 10c0/d4d29b444a9e494524e5f3484b1a10bb36b49143a3a1ddd689aa73cba1a3cd1b07e40ee55c2d8feb3e98accbe7406a947bc8fd92bcb46a8499c2d1a7ec4a8a94
+  checksum: 10c0/c8988b84f883815ea227215d25e13a0355860809a377699cecef6381d5a346eb0f2a70552674a3f1116808916bbf57b8f23294ad5a4ba153cb0cfa0db162d147
   languageName: node
   linkType: hard
 
