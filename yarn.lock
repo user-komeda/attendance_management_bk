@@ -1700,10 +1700,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solidjs/signals@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "@solidjs/signals@npm:2.0.4"
-  checksum: 10c0/610d0d6770b832a8a55857317a046f0f2b505a77ef050105df8926910ffeb4ae6c21a730d33f0a808e51d61d074e2ff9ac6fdf5412f950100ac70e4c5c9d4158
+"@solidjs/signals@npm:^2.0.5":
+  version: 2.0.5
+  resolution: "@solidjs/signals@npm:2.0.5"
+  checksum: 10c0/b3c8ffa725c052aec006d03053bb4c56e5f06290121f101a5fbaef6ea27c238992dd3b8138327ae5938815ac0014103ef975f1ac318129aa307c80a4a0cb0202
   languageName: node
   linkType: hard
 
@@ -1750,15 +1750,15 @@ __metadata:
   linkType: hard
 
 "@solidjs/web@npm:^2.0.3":
-  version: 2.0.4
-  resolution: "@solidjs/web@npm:2.0.4"
+  version: 2.0.5
+  resolution: "@solidjs/web@npm:2.0.5"
   dependencies:
     csstype: "npm:^3.1.0"
     seroval: "npm:^1.8.0"
     seroval-plugins: "npm:^1.8.0"
   peerDependencies:
-    solid-js: ^2.0.4
-  checksum: 10c0/41bb2a84b4b7f59f841220fd5394b832a9d5871228fb249efb8db05e908372025ddf3b18dabab3920b6dbeb75a31d2e7ad37adef72f1e01a01869639a4a26eeb
+    solid-js: ^2.0.5
+  checksum: 10c0/7f13157d11d9b33dfe58a67c6a0a8c6250c385212a8f6fe416ef44ac154def321bcdf5f0ce02a4f155d7fddebde1c5058f0532bddeef37bb1f89cb62c65d67de
   languageName: node
   linkType: hard
 
@@ -1987,44 +1987,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turbo/darwin-64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/darwin-64@npm:2.11.13"
+"@turbo/darwin-64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/darwin-64@npm:2.11.14"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/darwin-arm64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/darwin-arm64@npm:2.11.13"
+"@turbo/darwin-arm64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/darwin-arm64@npm:2.11.14"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/linux-64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/linux-64@npm:2.11.13"
+"@turbo/linux-64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/linux-64@npm:2.11.14"
   conditions: (os=android | os=linux) & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/linux-arm64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/linux-arm64@npm:2.11.13"
+"@turbo/linux-arm64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/linux-arm64@npm:2.11.14"
   conditions: (os=android | os=linux) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/windows-64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/windows-64@npm:2.11.13"
+"@turbo/windows-64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/windows-64@npm:2.11.14"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/windows-arm64@npm:2.11.13":
-  version: 2.11.13
-  resolution: "@turbo/windows-arm64@npm:2.11.13"
+"@turbo/windows-arm64@npm:2.11.14":
+  version: 2.11.14
+  resolution: "@turbo/windows-arm64@npm:2.11.14"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -2273,21 +2273,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui-sdk/core@npm:0.1.0-beta.23":
-  version: 0.1.0-beta.23
-  resolution: "@ui-sdk/core@npm:0.1.0-beta.23"
-  checksum: 10c0/5ed0b910001de1050e79c797aae2058defd95139a0ddf1ef97e12ddc6db6561a6cc8c26ace7a9988646a6379997af04f9e46e025e6ec44ebe3af1ae0906001b0
+"@ui-sdk/core@npm:0.1.0-beta.24":
+  version: 0.1.0-beta.24
+  resolution: "@ui-sdk/core@npm:0.1.0-beta.24"
+  checksum: 10c0/a8fd555e510bc3a60ce27a775de873b7d70b778d7c716c6438a52fbd6d3a2f3db4af692c0c4f18bd248b5af4f9ac6fb3bbcea729e93bc555902052c729334ad1
   languageName: node
   linkType: hard
 
-"@ui-sdk/solid@npm:0.1.0-beta.23":
-  version: 0.1.0-beta.23
-  resolution: "@ui-sdk/solid@npm:0.1.0-beta.23"
+"@ui-sdk/solid@npm:0.1.0-beta.24":
+  version: 0.1.0-beta.24
+  resolution: "@ui-sdk/solid@npm:0.1.0-beta.24"
   peerDependencies:
     "@solidjs/web": ^2.0.0
-    "@ui-sdk/core": ^0.1.0-beta.23
+    "@ui-sdk/core": ^0.1.0-beta.24
     solid-js: ^2.0.0
-  checksum: 10c0/e4c9e18c37f0b8be85f185d4033dda2260f8950ef6eeb3bd647d55d0ec0030a9404000c917fc24d549ad07fbaf8119cdb1f9b6aa22b7263f2f5dc6f25635d9b7
+  checksum: 10c0/7fc8aabc464f9927ad677157d6175a29a3f2bc1993b91603ea77f5cc462ede16476ac33b0eff4294fc29477c8d1edaedefdb6ba24711ed49f7e458f200b4a8ac
   languageName: node
   linkType: hard
 
@@ -2746,9 +2746,9 @@ __metadata:
     concurrently: "npm:^10.0.5"
     dotenv: "npm:18.0.10"
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
-    lefthook: "npm:2.2.4"
+    lefthook: "npm:2.3.1"
     redis: "npm:^6.3.0"
-    turbo: "npm:2.11.13"
+    turbo: "npm:2.11.14"
     uuid: "npm:^14.0.2"
   languageName: unknown
   linkType: soft
@@ -3848,8 +3848,8 @@ __metadata:
     "@testing-library/user-event": "npm:14.6.13"
     "@types/jsdom": "npm:30.0.0"
     "@types/node": "npm:26.6.11"
-    "@ui-sdk/core": "npm:0.1.0-beta.23"
-    "@ui-sdk/solid": "npm:0.1.0-beta.23"
+    "@ui-sdk/core": "npm:0.1.0-beta.24"
+    "@ui-sdk/solid": "npm:0.1.0-beta.24"
     "@vitest/coverage-v8": "npm:5.1.2"
     "@vitest/eslint-plugin": "npm:1.6.28"
     class-variance-authority: "npm:^0.7.1"
@@ -4571,9 +4571,9 @@ __metadata:
   linkType: hard
 
 "jose@npm:^6.2.12":
-  version: 6.2.19
-  resolution: "jose@npm:6.2.19"
-  checksum: 10c0/7ec2af9b20395ab6a8ab0ebfd0d0bbea3c9032f944f4a4bab75892eb9b3ba3425bd0e14a92d21f9cbfc724891b368426bda97565447f806c07baf6448ad0c99c
+  version: 6.3.0
+  resolution: "jose@npm:6.3.0"
+  checksum: 10c0/2aee88737a925ca93c96687b3ea6ed17494017c5fc38ead15fa84eaa9db9410aad8236823a6a949dc177bc51c2736a1acb64b47bd57cf6de8d547396f01552a1
   languageName: node
   linkType: hard
 
@@ -4695,98 +4695,98 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lefthook-android-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-android-arm64@npm:2.2.4"
+"lefthook-android-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-android-arm64@npm:2.3.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-darwin-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-darwin-arm64@npm:2.2.4"
+"lefthook-darwin-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-darwin-arm64@npm:2.3.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-darwin-x64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-darwin-x64@npm:2.2.4"
+"lefthook-darwin-x64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-darwin-x64@npm:2.3.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"lefthook-freebsd-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-freebsd-arm64@npm:2.2.4"
+"lefthook-freebsd-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-freebsd-arm64@npm:2.3.1"
   conditions: os=freebsd & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-freebsd-x64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-freebsd-x64@npm:2.2.4"
+"lefthook-freebsd-x64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-freebsd-x64@npm:2.3.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"lefthook-linux-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-linux-arm64@npm:2.2.4"
+"lefthook-linux-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-linux-arm64@npm:2.3.1"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-linux-x64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-linux-x64@npm:2.2.4"
+"lefthook-linux-x64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-linux-x64@npm:2.3.1"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"lefthook-openbsd-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-openbsd-arm64@npm:2.2.4"
+"lefthook-openbsd-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-openbsd-arm64@npm:2.3.1"
   conditions: os=openbsd & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-openbsd-x64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-openbsd-x64@npm:2.2.4"
+"lefthook-openbsd-x64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-openbsd-x64@npm:2.3.1"
   conditions: os=openbsd & cpu=x64
   languageName: node
   linkType: hard
 
-"lefthook-windows-arm64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-windows-arm64@npm:2.2.4"
+"lefthook-windows-arm64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-windows-arm64@npm:2.3.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"lefthook-windows-x64@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook-windows-x64@npm:2.2.4"
+"lefthook-windows-x64@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook-windows-x64@npm:2.3.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"lefthook@npm:2.2.4":
-  version: 2.2.4
-  resolution: "lefthook@npm:2.2.4"
+"lefthook@npm:2.3.1":
+  version: 2.3.1
+  resolution: "lefthook@npm:2.3.1"
   dependencies:
-    lefthook-android-arm64: "npm:2.2.4"
-    lefthook-darwin-arm64: "npm:2.2.4"
-    lefthook-darwin-x64: "npm:2.2.4"
-    lefthook-freebsd-arm64: "npm:2.2.4"
-    lefthook-freebsd-x64: "npm:2.2.4"
-    lefthook-linux-arm64: "npm:2.2.4"
-    lefthook-linux-x64: "npm:2.2.4"
-    lefthook-openbsd-arm64: "npm:2.2.4"
-    lefthook-openbsd-x64: "npm:2.2.4"
-    lefthook-windows-arm64: "npm:2.2.4"
-    lefthook-windows-x64: "npm:2.2.4"
+    lefthook-android-arm64: "npm:2.3.1"
+    lefthook-darwin-arm64: "npm:2.3.1"
+    lefthook-darwin-x64: "npm:2.3.1"
+    lefthook-freebsd-arm64: "npm:2.3.1"
+    lefthook-freebsd-x64: "npm:2.3.1"
+    lefthook-linux-arm64: "npm:2.3.1"
+    lefthook-linux-x64: "npm:2.3.1"
+    lefthook-openbsd-arm64: "npm:2.3.1"
+    lefthook-openbsd-x64: "npm:2.3.1"
+    lefthook-windows-arm64: "npm:2.3.1"
+    lefthook-windows-x64: "npm:2.3.1"
   dependenciesMeta:
     lefthook-android-arm64:
       optional: true
@@ -4812,7 +4812,7 @@ __metadata:
       optional: true
   bin:
     lefthook: bin/index.js
-  checksum: 10c0/ebe0eb07ee85ea49af44fdd6e0acaf4fc3569b503444aead4e3aa28ca8e4147a4bc3a573daad767b945efb72f0d3354a62cdfb5d5c79663ee0b302cd30633ee6
+  checksum: 10c0/fca72717513951777c71c6bf72526ca42866fdb544d7af659def982ab0b1a5286705c6f8ec5c73eb66be32d354c088c1d70e496c07ae6da7b8a14364ad477007
   languageName: node
   linkType: hard
 
@@ -6011,13 +6011,13 @@ __metadata:
   linkType: hard
 
 "solid-js@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "solid-js@npm:2.0.4"
+  version: 2.0.5
+  resolution: "solid-js@npm:2.0.5"
   dependencies:
-    "@solidjs/signals": "npm:^2.0.4"
+    "@solidjs/signals": "npm:^2.0.5"
     seroval: "npm:^1.8.0"
     seroval-plugins: "npm:^1.8.0"
-  checksum: 10c0/9ea2d90893a3542ede956d138bde4671d981b624e9d3e04e04aecb579513cc6a70ea729ab6916a5bd3bce1a9781102173f746419b834208c8cf9659577db7a7c
+  checksum: 10c0/c39f473fe38991b69c1743d2f342088263a9e88013b3b68e6b57cd645facac6c82c9b10c874580b00510d61080bfdf4123eb3311accff78fe21edd51f1c29aa4
   languageName: node
   linkType: hard
 
@@ -6206,10 +6206,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:8.1.3":
-  version: 8.1.3
-  resolution: "tar@npm:8.1.3"
-  checksum: 10c0/e0461b34a76dbba5501636d7f2b3bbc60e0e0310fb21927f7e9710ab0dc65d26d429e767c8170d6e026b91a8d97fef14e23aed28c200ccb457f64eab4aca9666
+"tar@npm:8.1.4":
+  version: 8.1.4
+  resolution: "tar@npm:8.1.4"
+  checksum: 10c0/742611a44fe46338d9f13e82b260db0171fc262ffbac794b62ae3d0d61ece925687e7c93a7bafbb2680f28d3537d5ca2ca8981879e61161568496942bde948f7
   languageName: node
   linkType: hard
 
@@ -6326,16 +6326,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo@npm:2.11.13":
-  version: 2.11.13
-  resolution: "turbo@npm:2.11.13"
+"turbo@npm:2.11.14":
+  version: 2.11.14
+  resolution: "turbo@npm:2.11.14"
   dependencies:
-    "@turbo/darwin-64": "npm:2.11.13"
-    "@turbo/darwin-arm64": "npm:2.11.13"
-    "@turbo/linux-64": "npm:2.11.13"
-    "@turbo/linux-arm64": "npm:2.11.13"
-    "@turbo/windows-64": "npm:2.11.13"
-    "@turbo/windows-arm64": "npm:2.11.13"
+    "@turbo/darwin-64": "npm:2.11.14"
+    "@turbo/darwin-arm64": "npm:2.11.14"
+    "@turbo/linux-64": "npm:2.11.14"
+    "@turbo/linux-arm64": "npm:2.11.14"
+    "@turbo/windows-64": "npm:2.11.14"
+    "@turbo/windows-arm64": "npm:2.11.14"
   dependenciesMeta:
     "@turbo/darwin-64":
       optional: true
@@ -6351,7 +6351,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10c0/61059dd063cf6e21810b24d958252e521af30b96a36b2ef2e76fbae0c326c14b289436a1f23ef8ca02d2f659e198d450d15c684e75e060e500bb92567b41e7f5
+  checksum: 10c0/18e45fa882faa1e63c4b504f84cb471de89d09f6f63510de100480b730859c163d980a4481f416deb63150eea1c11bde6321dc45ae12c99b92af02aa3956952c
   languageName: node
   linkType: hard
 
@@ -6610,14 +6610,14 @@ __metadata:
   linkType: hard
 
 "valibot@npm:^1.5.0":
-  version: 1.5.0
-  resolution: "valibot@npm:1.5.0"
+  version: 1.6.0
+  resolution: "valibot@npm:1.6.0"
   peerDependencies:
     typescript: ">=5"
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/d49dab2b2fcbb477c894def73466de598b602859a47ab92b26d387c4d2a472cbfd4ef57b49eea91aeeff143c38f5a9523914dc5a73469ec93c7cfd4326eb5fbf
+  checksum: 10c0/2b20c7a955c10c95b4b821b03788889c649ce01e8d8f0b416c76a4f3e8a39e8ffc15654b8519156403c410206ebf906d5c8b1f8da7c75628cbe6af8df1b5794d
   languageName: node
   linkType: hard
 
