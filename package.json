@@ -19,7 +19,7 @@
     "turbo": "2.11.14"
   },
   "resolutions": {
-    "tar": "8.1.7"
+    "tar": "8.1.8"
   },
   "packageManager": "yarn@4.19.0",
   "dependencies": {
