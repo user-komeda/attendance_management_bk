@@ -2362,21 +2362,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui-sdk/core@npm:0.1.0-beta.24":
-  version: 0.1.0-beta.24
-  resolution: "@ui-sdk/core@npm:0.1.0-beta.24"
-  checksum: 10c0/a8fd555e510bc3a60ce27a775de873b7d70b778d7c716c6438a52fbd6d3a2f3db4af692c0c4f18bd248b5af4f9ac6fb3bbcea729e93bc555902052c729334ad1
+"@ui-sdk/core@npm:0.1.0-beta.25":
+  version: 0.1.0-beta.25
+  resolution: "@ui-sdk/core@npm:0.1.0-beta.25"
+  checksum: 10c0/62bf9d6fb9fd71707395aec7f92cf0dd6ea72ad2bc2ad8e5b3753edb059e0f8ad8040787e7500a2f92745c55b316ddf029a5d28353c63f37ff98420b4db3cff9
   languageName: node
   linkType: hard
 
-"@ui-sdk/solid@npm:0.1.0-beta.24":
-  version: 0.1.0-beta.24
-  resolution: "@ui-sdk/solid@npm:0.1.0-beta.24"
+"@ui-sdk/solid@npm:0.1.0-beta.25":
+  version: 0.1.0-beta.25
+  resolution: "@ui-sdk/solid@npm:0.1.0-beta.25"
   peerDependencies:
     "@solidjs/web": ^2.0.0
-    "@ui-sdk/core": ^0.1.0-beta.24
+    "@ui-sdk/core": ^0.1.0-beta.25
     solid-js: ^2.0.0
-  checksum: 10c0/7fc8aabc464f9927ad677157d6175a29a3f2bc1993b91603ea77f5cc462ede16476ac33b0eff4294fc29477c8d1edaedefdb6ba24711ed49f7e458f200b4a8ac
+  checksum: 10c0/8bea4d858c422763fbf49f7c3926faba3c7b037066143cc781fb8d3f826be9985ef490eab15d167d9169cf29380969a39010ebf985ea2c2cfb2864d383ccd3dd
   languageName: node
   linkType: hard
 
@@ -3926,8 +3926,8 @@ __metadata:
     "@testing-library/user-event": "npm:14.6.13"
     "@types/jsdom": "npm:30.0.0"
     "@types/node": "npm:26.6.12"
-    "@ui-sdk/core": "npm:0.1.0-beta.24"
-    "@ui-sdk/solid": "npm:0.1.0-beta.24"
+    "@ui-sdk/core": "npm:0.1.0-beta.25"
+    "@ui-sdk/solid": "npm:0.1.0-beta.25"
     "@vitest/coverage-v8": "npm:5.1.2"
     "@vitest/eslint-plugin": "npm:1.6.28"
     class-variance-authority: "npm:^0.7.1"
