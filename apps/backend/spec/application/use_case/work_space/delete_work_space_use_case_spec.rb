@@ -4,9 +4,9 @@ require 'spec_helper'
 
 RSpec.describe Application::UseCase::WorkSpace::DeleteWorkSpaceUseCase do
   let(:use_case) do
-    described_class.new.tap do |uc|
-      allow(uc).to receive(:resolve).with(described_class::WORK_SPACE_REPOSITORY).and_return(work_space_repo)
-    end
+    described_class.new(
+      work_space_repository: work_space_repo
+    )
   end
 
   let(:workspace_id) { SecureRandom.uuid }

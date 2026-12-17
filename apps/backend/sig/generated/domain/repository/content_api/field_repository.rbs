@@ -4,6 +4,8 @@ module Domain
   module Repository
     module ContentApi
       class FieldRepository < FieldRepositoryBase
+        attr_reader infra_repository: Infrastructure::Repository::ContentApi::ContentApiRepository
+
         # @rbs (content_api_id: String, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity]) -> Array[::Domain::Entity::ContentApi::FieldEntity]
         def bulk_create: (content_api_id: String, field_entities: Array[::Domain::Entity::ContentApi::FieldEntity]) -> Array[::Domain::Entity::ContentApi::FieldEntity]
 

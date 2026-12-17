@@ -1,29 +1,11 @@
+import { User } from '@lucide/solid'
 import { render, screen } from '@solidjs/testing-library'
-import { User } from 'lucide-solid'
 import { describe, expect, it, vi } from 'vitest'
 
 import { SideMenuWithTooltip } from '~/components/sideMenu/sideMenuWithTooltip'
 
 vi.mock('~/components/ui/button', () => ({
   buttonVariants: () => 'button-class',
-}))
-
-vi.mock('~/components/ui/tooltip', () => ({
-  Tooltip: (props: { children: import('solid-js').JSX.Element }) => (
-    <div>{props.children}</div>
-  ),
-  TooltipTrigger: (props: {
-    children: import('solid-js').JSX.Element
-    href?: string
-    class?: string
-  }) => (
-    <a href={props.href} class={props.class}>
-      {props.children}
-    </a>
-  ),
-  TooltipContent: (props: { children: import('solid-js').JSX.Element }) => (
-    <div>{props.children}</div>
-  ),
 }))
 
 describe('SideMenuWithTooltip', () => {

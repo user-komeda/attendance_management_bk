@@ -4,6 +4,8 @@ module Infrastructure
   module Repository
     module Auth
       class AuthRepository < AuthBaseRepository
+        attr_reader rom_repository: Infrastructure::Repository::Rom::Auth::AuthRomRepository
+
         # @rbs (email: String) -> ::Domain::Entity::Auth::AuthUserEntity?
         def find_by_email: (email: String) -> ::Domain::Entity::Auth::AuthUserEntity?
       end

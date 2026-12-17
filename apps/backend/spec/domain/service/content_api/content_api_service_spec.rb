@@ -4,10 +4,10 @@ require 'spec_helper'
 
 RSpec.describe Domain::Service::ContentApi::ContentApiService do
   subject(:service) do
-    svc = described_class.allocate
-    allow(svc).to receive(:resolve).with(described_class::REPOSITORY_KEY).and_return(content_api_repo)
-    allow(svc).to receive(:resolve).with(described_class::WORK_SPACE_REPOSITORY_KEY).and_return(work_space_repo)
-    svc
+    described_class.new(
+      content_api_repository: content_api_repo,
+      work_space_repository: work_space_repo
+    )
   end
 
   let(:content_api_repo) { instance_double(Infrastructure::Repository::ContentApi::ContentApiRepository) }

@@ -1,10 +1,10 @@
-import { useSession } from '@solidjs/start/http'
 import { describe, it, expect, vi } from 'vitest'
 
 import getCurrentUserId from '~/lib/getCurrentUserId'
+import { useSession } from '~/lib/session'
 import { redisGet } from '~/util/redisClient'
 
-vi.mock('@solidjs/start/http', () => ({
+vi.mock('~/lib/session', () => ({
   useSession: vi.fn(),
 }))
 

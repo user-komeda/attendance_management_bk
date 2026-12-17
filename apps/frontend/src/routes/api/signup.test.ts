@@ -6,8 +6,8 @@ import createSession from '~/lib/createSeession'
 import { POST } from '~/routes/api/signup'
 import fetchWrapper from '~/util/fetchWrapper'
 
-vi.mock(import('~/util/fetchWrapper'))
-vi.mock(import('~/lib/createSeession'))
+vi.mock('~/util/fetchWrapper', () => ({ default: vi.fn() }))
+vi.mock('~/lib/createSeession', () => ({ default: vi.fn() }))
 
 describe('signup API', () => {
   beforeEach(() => {

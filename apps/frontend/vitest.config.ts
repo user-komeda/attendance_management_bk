@@ -2,17 +2,13 @@
 
 import { resolve } from 'node:path'
 
+import solid from '@solidjs/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
-import solid from 'vite-plugin-solid'
+import { fileRoutes } from 'filesystem-routing/vite'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    solid({
-      hot: false,
-    }) as any,
-  ],
+  plugins: [tailwindcss(), solid() as any, fileRoutes({ httpMethods: true })],
   resolve: {
     preserveSymlinks: true,
     conditions: ['development', 'browser'],
@@ -32,8 +28,6 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/app.tsx',
-        'src/entry-client.tsx',
-        'src/entry-server.tsx',
         'src/global.d.ts',
         'src/types',
         'src/components/ui/**',
@@ -52,7 +46,7 @@ export default defineConfig({
     },
     server: {
       deps: {
-        inline: ['@solidjs/router', '@solidjs/start', 'solid-js', 'valibot'],
+        inline: ['@solidjs/router', 'solid-js', 'valibot'],
       },
     },
   },

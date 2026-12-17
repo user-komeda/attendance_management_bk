@@ -1,7 +1,7 @@
 import { render, screen } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
 
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 import { BasicInfo } from '~/features/components/workspaces/contentApi/basicInfo'
 
@@ -13,11 +13,11 @@ vi.mock('~/components/ui/card', () => ({
 }))
 
 vi.mock('~/components/ui/text-field', () => ({
-  TextField: (props: { children: JSX.Element }) => <div>{props.children}</div>,
-  TextFieldLabel: (props: { children: JSX.Element; for?: string }) => (
+  Field: (props: { children: JSX.Element }) => <div>{props.children}</div>,
+  FieldLabel: (props: { children: JSX.Element; for?: string }) => (
     <label for={props.for}>{props.children}</label>
   ),
-  TextFieldInput: (props: { id?: string; name?: string; type?: string }) => (
+  Input: (props: { id?: string; name?: string; type?: string }) => (
     <input
       data-testid={`input-${props.name}`}
       id={props.id}
@@ -25,7 +25,7 @@ vi.mock('~/components/ui/text-field', () => ({
       type={props.type}
     />
   ),
-  TextFieldErrorMessage: (props: { children: JSX.Element }) => (
+  FieldError: (props: { children: JSX.Element }) => (
     <span data-testid="error">{props.children}</span>
   ),
 }))

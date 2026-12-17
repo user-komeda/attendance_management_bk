@@ -6,6 +6,13 @@ module Infrastructure
   module Repository
     module User
       class UserRepository < UserBaseRepository
+        include AutoInject[
+                  rom_repository: ROM_REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader rom_repository: Infrastructure::Repository::Rom::User::UserRomRepository
+
         # @rbs () -> Array[::Domain::Entity::User::UserEntity]
         def get_all
           rom_repository.rom_get_all.map(&:to_domain)
@@ -37,9 +44,9 @@ module Infrastructure
           rom_repository.find_by_email(email: email)&.to_domain
         end
 
-        # rubocop:disable Layout/LineLength
-        # @rbs (user_with_auth_user: {user_with_auth_user: Domain::Entity::User::UserEntity, auth_user: Domain::Entity::Auth::AuthUserEntity}) -> {user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity}
-        # rubocop:enable Layout/LineLength
+        # rubocop:disable all
+        # @rbs (user_with_auth_user: Hash[Symbol, untyped]) -> {user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity}
+        # rubocop:enable all
         def create_with_auth_user(user_with_auth_user:)
           infra_entity = rom_repository.create_with_auth_user(
             USER_ENTITY.build_with_auth_user(
@@ -47,13 +54,6 @@ module Infrastructure
             )
           )
           USER_ENTITY.struct_to_domain_with_auth_user(struct: infra_entity)
-        end
-
-        private
-
-        # @rbs () -> untyped
-        def rom_repository
-          resolve(ROM_REPOSITORY_KEY)
         end
       end
     end

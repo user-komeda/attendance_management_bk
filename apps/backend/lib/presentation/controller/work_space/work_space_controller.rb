@@ -6,12 +6,27 @@ module Presentation
   module Controller
     module WorkSpace
       class WorkSpaceController < WorkSpaceControllerBase
+        include AutoInject[
+                  get_all_work_space_use_case: Constant::ContainerKey::ApplicationKey::WORK_SPACE_USE_CASE[:get_all].key,
+                  get_detail_work_space_use_case: Constant::ContainerKey::ApplicationKey::WORK_SPACE_USE_CASE[:get_detail].key,
+                  create_work_space_use_case: Constant::ContainerKey::ApplicationKey::WORK_SPACE_USE_CASE[:create_work_space].key,
+                  update_work_space_use_case: Constant::ContainerKey::ApplicationKey::WORK_SPACE_USE_CASE[:update_work_space].key,
+                  delete_work_space_use_case: Constant::ContainerKey::ApplicationKey::WORK_SPACE_USE_CASE[:delete_work_space].key
+                ]
+
+        # @rbs!
+        #   attr_reader get_all_work_space_use_case: Application::UseCase::WorkSpace::GetAllWorkSpaceUseCase
+        #   attr_reader get_detail_work_space_use_case: Application::UseCase::WorkSpace::GetDetailWorkSpaceUseCase
+        #   attr_reader create_work_space_use_case: Application::UseCase::WorkSpace::CreateWorkSpaceUseCase
+        #   attr_reader update_work_space_use_case: Application::UseCase::WorkSpace::UpdateWorkSpaceUseCase
+        #   attr_reader delete_work_space_use_case: Application::UseCase::WorkSpace::DeleteWorkSpaceUseCase
+
         # @rbs (Hash[Symbol, untyped] params) -> Hash[Symbol, untyped]
         def index(params)
           work_space_params = WORK_SPACE_PARAMS.build(params)
           input_dto = work_space_params.convert_to_dto
 
-          result = invoke_use_case(:get_all, input_dto)
+          result = get_all_work_space_use_case.invoke(arg: input_dto)
 
           build_index_response(result, work_space_params)
         end
@@ -35,7 +50,7 @@ module Presentation
         def show(id)
           raise ArgumentError if ::UtilMethod.nil_or_empty?(id)
 
-          work_space_with_member_ships = invoke_use_case(:get_detail, id)
+          work_space_with_member_ships = get_detail_work_space_use_case.invoke(arg: id)
           build_work_space_with_member_ships_response(work_space_with_member_ships)
         end
 
@@ -43,7 +58,7 @@ module Presentation
         def update(params, id)
           params[:id] = id
           update_work_space_request = build_request(params, UPDATE_REQUEST)
-          work_space = invoke_use_case(:update_work_space, update_work_space_request.convert_to_dto)
+          work_space = update_work_space_use_case.invoke(arg: update_work_space_request.convert_to_dto)
           WORK_SPACE_RESPONSE.build(work_space: work_space)
         end
 
@@ -51,13 +66,13 @@ module Presentation
         def destroy(id)
           raise ArgumentError if ::UtilMethod.nil_or_empty?(id)
 
-          invoke_use_case(:delete_work_space, id)
+          delete_work_space_use_case.invoke(arg: id)
         end
 
         # @rbs (Hash[Symbol, untyped] params) -> Hash[Symbol, String]
         def create(params)
           create_work_space_request = build_request(params, CREATE_REQUEST)
-          result = invoke_use_case(:create_work_space, create_work_space_request.convert_to_dto)
+          result = create_work_space_use_case.invoke(arg: create_work_space_request.convert_to_dto)
           build_work_space_with_member_ships_response(result)
         end
 

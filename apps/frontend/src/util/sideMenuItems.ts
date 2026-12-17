@@ -7,7 +7,7 @@ import {
   Settings,
   User,
   Users,
-} from 'lucide-solid'
+} from '@lucide/solid'
 
 import type { Accessor } from 'solid-js'
 import type {

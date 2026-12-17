@@ -4,6 +4,10 @@ module Presentation
   module Controller
     module Auth
       class AuthController < AuthControllerBase
+        attr_reader signin_use_case: Application::UseCase::Auth::SigninUseCase
+
+        attr_reader signup_use_case: Application::UseCase::Auth::SignupUseCase
+
         # @rbs (Hash[Symbol, untyped] params) -> Hash[Symbol, String]
         def signup: (Hash[Symbol, untyped] params) -> Hash[Symbol, String]
 

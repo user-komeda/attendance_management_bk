@@ -1,60 +1,54 @@
-import type { ValidComponent } from 'solid-js'
-import { Match, splitProps, Switch } from 'solid-js'
-
-import * as CheckboxPrimitive from '@kobalte/core/checkbox'
-import type { PolymorphicProps } from '@kobalte/core/polymorphic'
+import type { ComponentProps } from '@solidjs/web'
+import {
+  Checkbox as SdkCheckbox,
+  CheckboxIndicator,
+} from '@ui-sdk/solid/checkbox'
+import { omit } from 'solid-js'
 
 import { cn } from '~/lib/utils'
 
-type CheckboxRootProps<T extends ValidComponent = 'div'> =
-  CheckboxPrimitive.CheckboxRootProps<T> & { class?: string | undefined }
+type CheckboxProps = Omit<ComponentProps<typeof SdkCheckbox>, 'class'> & {
+  class?: string
+}
 
-const Checkbox = <T extends ValidComponent = 'div'>(
-  props: PolymorphicProps<T, CheckboxRootProps<T>>,
-) => {
-  const [local, others] = splitProps(props as CheckboxRootProps, ['class'])
+const Checkbox = (props: CheckboxProps) => {
+  const rest = omit(props, 'class', 'children')
   return (
-    <CheckboxPrimitive.Root
-      class={cn('items-top group relative flex space-x-2', local.class)}
-      {...others}
+    <SdkCheckbox
+      {...rest}
+      class={cn(
+        'group/checkbox peer border-primary focus-visible:ring-ring data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:bg-primary data-indeterminate:text-primary-foreground relative flex size-4 shrink-0 items-center justify-center rounded-sm border outline-none focus-visible:ring-2 data-checked:border-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-indeterminate:border-none',
+        props.class,
+      )}
     >
-      <CheckboxPrimitive.Input class="peer" />
-      <CheckboxPrimitive.Control class="border-primary ring-offset-background peer-focus-visible:ring-ring data-[checked]:bg-primary data-[indeterminate]:bg-primary data-[checked]:text-primary-foreground data-[indeterminate]:text-primary-foreground size-4 shrink-0 rounded-sm border peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[checked]:border-none data-[indeterminate]:border-none">
-        <CheckboxPrimitive.Indicator>
-          <Switch>
-            <Match when={!others.indeterminate}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-4"
-              >
-                <path d="M5 12l5 5l10 -10" />
-              </svg>
-            </Match>
-            <Match when={others.indeterminate}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-4"
-              >
-                <path d="M5 12l14 0" />
-              </svg>
-            </Match>
-          </Switch>
-        </CheckboxPrimitive.Indicator>
-      </CheckboxPrimitive.Control>
-    </CheckboxPrimitive.Root>
+      <CheckboxIndicator>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="size-4 group-data-indeterminate/checkbox:hidden"
+        >
+          <path d="M5 12l5 5l10 -10" />
+        </svg>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="hidden size-4 group-data-indeterminate/checkbox:block"
+        >
+          <path d="M5 12l14 0" />
+        </svg>
+      </CheckboxIndicator>
+    </SdkCheckbox>
   )
 }
 
-export { Checkbox }
+export { Checkbox, type CheckboxProps }

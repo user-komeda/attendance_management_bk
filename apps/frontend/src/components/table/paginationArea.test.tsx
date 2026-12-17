@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@solidjs/testing-library'
-import { ColumnDef, TableFeatures } from '@tanstack/solid-table'
+import { ColumnDef, TableFeatures } from '@tanstack/table-core'
 import { describe, it, expect, vi } from 'vitest'
 
 import { BasicDataTable } from '~/components/table/BasicDataTable'

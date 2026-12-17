@@ -1,25 +1,36 @@
-import { Router } from '@solidjs/router'
-import { FileRoutes } from '@solidjs/start/router'
-import { ErrorBoundary, Suspense } from 'solid-js'
+import { Errored, Loading, onHydrationEnd } from 'solid-js'
 
 import Nav from '~/components/Nav'
+import { Router } from '~/router'
 import '~/app.css'
 
 export default function App() {
+  if (typeof document !== 'undefined') {
+    onHydrationEnd(() => {
+      document.body.dataset.hydrated = 'true'
+    })
+  }
   return (
-    <Router
-      root={(props) => (
+    <Router>
+      {(props) => (
         <>
           <Nav />
-          <ErrorBoundary
-            fallback={(err) => <div>{err?.message || String(err)}</div>}
+          <Errored
+            fallback={(err) => {
+              const error = err()
+              return (
+                <div>
+                  {error instanceof Error
+                    ? error.message || String(error)
+                    : String(error)}
+                </div>
+              )
+            }}
           >
-            <Suspense>{props.children}</Suspense>
-          </ErrorBoundary>
+            <Loading>{props.children}</Loading>
+          </Errored>
         </>
       )}
-    >
-      <FileRoutes />
     </Router>
   )
 }

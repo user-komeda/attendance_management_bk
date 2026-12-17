@@ -4,6 +4,10 @@ module Application
   module UseCase
     module Auth
       class SigninUseCase < AuthBaseUseCase
+        attr_reader auth_repository: Domain::Repository::Auth::AuthRepository
+
+        attr_reader auth_service: Domain::Service::Auth::AuthService
+
         # @rbs (arg: ::Application::Dto::Auth::SigninInputDto) -> ::Application::Dto::Auth::AuthOutputDto
         def invoke: (arg: ::Application::Dto::Auth::SigninInputDto) -> ::Application::Dto::Auth::AuthOutputDto
       end

@@ -4,8 +4,10 @@ module Application
   module UseCase
     module User
       class GetAllUserUseCase < UserBaseUseCase
-        # @rbs (?arg: nil) -> Array[::Application::Dto::User::UserDto]
-        def invoke: (?arg: nil) -> Array[::Application::Dto::User::UserDto]
+        attr_reader user_repository: Domain::Repository::User::UserRepository
+
+        # @rbs (?nil _arg) -> Array[::Application::Dto::User::UserDto]
+        def invoke: (?nil _arg) -> Array[::Application::Dto::User::UserDto]
       end
     end
   end

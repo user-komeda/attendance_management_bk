@@ -4,6 +4,12 @@ module Presentation
   module Controller
     module User
       class UserController < UserControllerBase
+        attr_reader get_all_user_use_case: Application::UseCase::User::GetAllUserUseCase
+
+        attr_reader get_detail_user_use_case: Application::UseCase::User::GetDetailUserUseCase
+
+        attr_reader update_user_use_case: Application::UseCase::User::UpdateUserUseCase
+
         # @rbs () -> Array[Hash[Symbol, String]]
         def index: () -> Array[Hash[Symbol, String]]
 

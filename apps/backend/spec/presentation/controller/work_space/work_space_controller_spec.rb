@@ -3,12 +3,39 @@
 require 'spec_helper'
 
 RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
-  let(:controller) { described_class.new }
+  def mock_get_all
+    @mock_get_all ||= instance_double(Application::UseCase::WorkSpace::GetAllWorkSpaceUseCase)
+  end
+
+  def mock_get_detail
+    @mock_get_detail ||= instance_double(Application::UseCase::WorkSpace::GetDetailWorkSpaceUseCase)
+  end
+
+  def mock_create
+    @mock_create ||= instance_double(Application::UseCase::WorkSpace::CreateWorkSpaceUseCase)
+  end
+
+  def mock_update
+    @mock_update ||= instance_double(Application::UseCase::WorkSpace::UpdateWorkSpaceUseCase)
+  end
+
+  def mock_delete
+    @mock_delete ||= instance_double(Application::UseCase::WorkSpace::DeleteWorkSpaceUseCase)
+  end
+
+  let(:controller) do
+    described_class.new(
+      get_all_work_space_use_case: mock_get_all,
+      get_detail_work_space_use_case: mock_get_detail,
+      create_work_space_use_case: mock_create,
+      update_work_space_use_case: mock_update,
+      delete_work_space_use_case: mock_delete
+    )
+  end
   let(:workspace_id) { SecureRandom.uuid }
   let(:user_id) { SecureRandom.uuid }
 
   describe '#index' do
-    let(:mock_use_case) { instance_double(Application::UseCase::WorkSpace::GetAllWorkSpaceUseCase) }
     let(:dto) do
       instance_double(
         Application::Dto::WorkSpace::WorkSpaceWithStatusDto,
@@ -21,8 +48,7 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
     end
 
     before do
-      allow(controller).to receive(:resolve).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return({ data: [dto], total_count: 1 })
+      allow(mock_get_all).to receive(:invoke).and_return({ data: [dto], total_count: 1 })
     end
 
     it 'returns an object with data and meta' do
@@ -56,7 +82,6 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
   end
 
   describe '#show' do
-    let(:mock_use_case) { instance_double(Application::UseCase::WorkSpace::GetDetailWorkSpaceUseCase) }
     let(:dto) do
       ws_dto = instance_double(Application::Dto::WorkSpace::WorkSpaceDto,
                                id: workspace_id, name: 'Test', slug: 'test')
@@ -73,8 +98,7 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
     end
 
     before do
-      allow(controller).to receive(:resolve).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return(dto)
+      allow(mock_get_detail).to receive(:invoke).and_return(dto)
     end
 
     it 'returns workspace with memberships' do
@@ -107,7 +131,6 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
   end
 
   describe '#create' do
-    let(:mock_use_case) { instance_double(Application::UseCase::WorkSpace::CreateWorkSpaceUseCase) }
     let(:params) { { name: 'New WorkSpace', slug: 'new-workspace' } }
 
     before do
@@ -123,8 +146,7 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
         content_api_names: [],
         content_apis: []
       )
-      allow(controller).to receive(:resolve).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return(dto)
+      allow(mock_create).to receive(:invoke).and_return(dto)
     end
 
     it 'creates a workspace' do
@@ -137,13 +159,11 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
   end
 
   describe '#update' do
-    let(:mock_use_case) { instance_double(Application::UseCase::WorkSpace::UpdateWorkSpaceUseCase) }
     let(:params) { { name: 'Updated' } }
 
     before do
       dto = instance_double(Application::Dto::WorkSpace::WorkSpaceDto, id: workspace_id, name: 'Updated', slug: 'test')
-      allow(controller).to receive(:resolve).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke).and_return(dto)
+      allow(mock_update).to receive(:invoke).and_return(dto)
     end
 
     it 'updates a workspace' do
@@ -156,16 +176,13 @@ RSpec.describe Presentation::Controller::WorkSpace::WorkSpaceController do
   end
 
   describe '#destroy' do
-    let(:mock_use_case) { instance_double(Application::UseCase::WorkSpace::DeleteWorkSpaceUseCase) }
-
     before do
-      allow(controller).to receive(:resolve).and_return(mock_use_case)
-      allow(mock_use_case).to receive(:invoke)
+      allow(mock_delete).to receive(:invoke)
     end
 
     it 'deletes a workspace' do
       controller.destroy(workspace_id)
-      expect(mock_use_case).to have_received(:invoke).with(arg: workspace_id)
+      expect(mock_delete).to have_received(:invoke).with(arg: workspace_id)
     end
 
     it 'raises ArgumentError with empty id' do

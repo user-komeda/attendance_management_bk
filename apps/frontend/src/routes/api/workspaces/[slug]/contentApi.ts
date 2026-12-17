@@ -1,5 +1,6 @@
-import { APIEvent } from '@solidjs/start/server/spa'
 import * as v from 'valibot'
+
+import type { APIEvent } from 'filesystem-routing/api'
 
 import getCurrentUserId from '~/lib/getCurrentUserId'
 import { CreateContentApiWithFieldsSchema } from '~/schema/contentApi/createContentApiWithFieldsSchhema'
@@ -16,7 +17,7 @@ export const POST = async (event: APIEvent) => {
     })
   }
 
-  const slug = event.params.slug
+  const slug = event.params?.slug
 
   if (!slug) {
     return new Response(

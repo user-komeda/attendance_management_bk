@@ -3,7 +3,20 @@
 require_relative '../../../spec_helper'
 
 RSpec.describe Presentation::Controller::Auth::AuthController do
-  let(:controller) { described_class.new }
+  def signup_use_case
+    @signup_use_case ||= instance_double(Application::UseCase::Auth::SignupUseCase)
+  end
+
+  def signin_use_case
+    @signin_use_case ||= instance_double(Application::UseCase::Auth::SigninUseCase)
+  end
+
+  let(:controller) do
+    described_class.new(
+      signup_use_case: signup_use_case,
+      signin_use_case: signin_use_case
+    )
+  end
 
   def valid_params
     {
@@ -26,8 +39,8 @@ RSpec.describe Presentation::Controller::Auth::AuthController do
         .with(valid_params, described_class::SIGNUP_REQUEST)
         .and_return(signup_request_double)
 
-      allow(controller).to receive(:invoke_use_case)
-        .with(:signup, input_dto)
+      allow(signup_use_case).to receive(:invoke)
+        .with(arg: input_dto)
         .and_return(use_case_result)
     end
 
@@ -43,9 +56,8 @@ RSpec.describe Presentation::Controller::Auth::AuthController do
     end
 
     it 'invokes signup use case with dto converted from request' do
-      allow(controller).to receive(:invoke_use_case).with(:signup, input_dto).and_return(use_case_result)
       controller.signup(valid_params)
-      expect(controller).to have_received(:invoke_use_case).with(:signup, input_dto)
+      expect(signup_use_case).to have_received(:invoke).with(arg: input_dto)
     end
   end
 
@@ -60,8 +72,8 @@ RSpec.describe Presentation::Controller::Auth::AuthController do
         .with(signin_params, described_class::SIGNIN_REQUEST)
         .and_return(signin_request_double)
 
-      allow(controller).to receive(:invoke_use_case)
-        .with(:signin, signin_input_dto)
+      allow(signin_use_case).to receive(:invoke)
+        .with(arg: signin_input_dto)
         .and_return(use_case_result)
     end
 
@@ -72,7 +84,7 @@ RSpec.describe Presentation::Controller::Auth::AuthController do
 
     it 'invokes signin use case' do
       controller.signin(signin_params)
-      expect(controller).to have_received(:invoke_use_case).with(:signin, signin_input_dto)
+      expect(signin_use_case).to have_received(:invoke).with(arg: signin_input_dto)
     end
   end
 end

@@ -37,7 +37,7 @@ describe('HomeTable', () => {
 
   it('workspacesがない場合はLoadingを表示すること', () => {
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () => undefined,
           isLoadingWorkspaces: () => true,
@@ -45,7 +45,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     expect(screen.getByText('Loading...')).toBeInTheDocument()
@@ -54,7 +54,7 @@ describe('HomeTable', () => {
 
   it('workspacesのdataが空の場合はBasicDataTableに空配列とpaginationMetaを渡すこと', () => {
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () => ({
             data: [],
@@ -70,7 +70,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     expect(screen.getByTestId('basic-data-table')).toBeInTheDocument()
@@ -79,7 +79,7 @@ describe('HomeTable', () => {
 
   it('workspacesのdataがない場合はfallbackの空配列をBasicDataTableに渡すこと', () => {
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () =>
             ({
@@ -96,7 +96,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     expect(screen.getByTestId('basic-data-table')).toBeInTheDocument()
@@ -105,7 +105,7 @@ describe('HomeTable', () => {
 
   it('workspacesのmetaがない場合はfallbackのpaginationMetaをBasicDataTableに渡すこと', () => {
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () =>
             ({
@@ -117,7 +117,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     expect(screen.getByTestId('basic-data-table')).toBeInTheDocument()
@@ -149,7 +149,7 @@ describe('HomeTable', () => {
     }
 
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () => workspaces,
           isLoadingWorkspaces: () => false,
@@ -157,7 +157,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     expect(screen.getByTestId('basic-data-table')).toBeInTheDocument()
@@ -173,7 +173,7 @@ describe('HomeTable', () => {
     }
 
     render(() => (
-      <WorkspaceContext.Provider
+      <WorkspaceContext
         value={{
           workspaces: () => ({
             data: [workspace],
@@ -189,7 +189,7 @@ describe('HomeTable', () => {
         }}
       >
         <HomeTable />
-      </WorkspaceContext.Provider>
+      </WorkspaceContext>
     ))
 
     const getRowHref = basicDataTableMock.props?.getRowHref as

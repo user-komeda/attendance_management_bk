@@ -6,46 +6,48 @@ module Domain
   module Repository
     module User
       class UserRepository < UserRepositoryBase
+        include AutoInject[
+                  infra_repository: REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader infra_repository: Infrastructure::Repository::User::UserRepository
+
         # @rbs () -> Array[::Domain::Entity::User::UserEntity]
         def get_all
-          caller = resolve(REPOSITORY_KEY)
-          caller.get_all
+          infra_repository.get_all
         end
 
         # @rbs (id: String) -> ::Domain::Entity::User::UserEntity?
         def get_by_id(id:)
-          caller = resolve(REPOSITORY_KEY)
-          caller.get_by_id(id: id)
+          infra_repository.get_by_id(id: id)
         end
 
         # @rbs (::Domain::Entity::User::UserEntity object) -> ::Domain::Entity::User::UserEntity
         def create(object)
-          caller = resolve(REPOSITORY_KEY)
-          caller.create(object)
+          infra_repository.create(user_entity: object)
         end
 
         # @rbs (user_entity: Domain::Entity::User::UserEntity) -> ::Domain::Entity::User::UserEntity
         def update(user_entity:)
-          caller = resolve(REPOSITORY_KEY)
-          caller.update(user_entity: user_entity)
+          infra_repository.update(user_entity: user_entity)
         end
 
-        # @rbs (::Domain::Entity::User::UserEntity object) -> void
+        # @rbs (untyped object) -> void
         def delete(object)
-          caller = resolve(REPOSITORY_KEY)
-          caller.delete(object)
+          infra_repository.delete(object)
         end
 
-        # @rbs (String email) -> ::Infrastructure::Entity::User::UserEntity?
+        # @rbs (String email) -> ::Domain::Entity::User::UserEntity?
         def find_by_email(email)
-          caller = resolve(REPOSITORY_KEY)
-          caller.find_by_email(email)
+          infra_repository.find_by_email(email: email)
         end
 
-        # @rbs (user_with_auth_user: Domain::Entity::User::UserEntity) -> Hash[Symbol, untyped]
+        # rubocop:disable all
+        # @rbs (user_with_auth_user: Hash[Symbol, untyped]) -> { user_entity: Domain::Entity::User::UserEntity, auth_user_entity: Domain::Entity::Auth::AuthUserEntity }
+        # rubocop:enable all
         def create_with_auth_user(user_with_auth_user:)
-          caller = resolve(REPOSITORY_KEY)
-          caller.create_with_auth_user(user_with_auth_user: user_with_auth_user)
+          infra_repository.create_with_auth_user(user_with_auth_user: user_with_auth_user)
         end
       end
     end

@@ -1,5 +1,6 @@
-import { APIEvent } from '@solidjs/start/server/spa'
 import * as v from 'valibot'
+
+import type { APIEvent } from 'filesystem-routing/api'
 
 import getCurrentUserId from '~/lib/getCurrentUserId'
 import {
