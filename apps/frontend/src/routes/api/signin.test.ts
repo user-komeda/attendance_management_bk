@@ -1,12 +1,13 @@
-import { APIEvent } from '@solidjs/start/server/spa'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+import type { APIEvent } from 'filesystem-routing/api'
 
 import createSession from '~/lib/createSeession'
 import { POST } from '~/routes/api/signin'
 import fetchWrapper from '~/util/fetchWrapper'
 
-vi.mock(import('~/util/fetchWrapper'))
-vi.mock(import('~/lib/createSeession'))
+vi.mock('~/util/fetchWrapper', () => ({ default: vi.fn() }))
+vi.mock('~/lib/createSeession', () => ({ default: vi.fn() }))
 
 describe('(signin) API', () => {
   beforeEach(() => {

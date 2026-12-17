@@ -4,12 +4,16 @@ module Application
   module UseCase
     module WorkSpace
       class UpdateWorkSpaceUseCase < WorkSpaceBaseUseCase
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
+        attr_reader work_space_service: Domain::Service::WorkSpace::WorkSpaceService
+
+        attr_reader transaction_manager: Infrastructure::Transaction::TransactionManager
+
         # @rbs (arg: ::Application::Dto::WorkSpace::UpdateWorkSpaceInputDto) -> ::Application::Dto::WorkSpace::WorkSpaceDto
         def invoke: (arg: ::Application::Dto::WorkSpace::UpdateWorkSpaceInputDto) -> ::Application::Dto::WorkSpace::WorkSpaceDto
 
         private
-
-        def with_transaction: () ?{ (?) -> untyped } -> untyped
 
         def update_workspace: (work_space: untyped, input_dto: untyped) -> untyped
 

@@ -4,6 +4,8 @@ module Application
   module UseCase
     module WorkSpace
       class DeleteWorkSpaceUseCase < WorkSpaceBaseUseCase
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
         # @rbs (arg: String) -> void
         def invoke: (arg: String) -> void
       end

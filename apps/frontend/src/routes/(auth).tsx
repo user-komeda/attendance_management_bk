@@ -1,7 +1,9 @@
 import { RouteSectionProps, useLocation, useParams } from '@solidjs/router'
-import { clientOnly } from '@solidjs/start'
-import { JSX, Show, createMemo } from 'solid-js'
+import { Show, createEffect, createMemo, createSignal } from 'solid-js'
 
+import type { JSX } from '@solidjs/web'
+
+import RequireAuth from '~/components/RequireAuth'
 import { SideMenuWrap } from '~/components/sideMenu/SideMenuWrap'
 import { Flex } from '~/components/ui/flex'
 import { UserIdProvider } from '~/provider/userIdProvider'
@@ -11,8 +13,6 @@ import {
 } from '~/provider/workspacesDetailProvider'
 import { useWorkspace, WorkspaceProvider } from '~/provider/workspacesProvider'
 import { buildSideIconItems, buildSideMenuItems } from '~/util/sideMenuItems'
-
-const RequireAuth = clientOnly(() => import('~/components/RequireAuth'), {})
 
 interface AuthLayoutContentProps {
   children: JSX.Element
@@ -59,16 +59,25 @@ const AuthLayoutContent = (props: AuthLayoutContentProps) => {
 
 export default function AuthLayout(props: RouteSectionProps) {
   const params = useParams()
+  const [mounted, setMounted] = createSignal(false)
+  createEffect(
+    () => true,
+    () => {
+      setMounted(true)
+    },
+  )
 
   return (
     <UserIdProvider>
-      <RequireAuth>
-        <WorkspaceProvider>
-          <WorkspaceDetailProvider slug={params.slug}>
-            <AuthLayoutContent>{props.children}</AuthLayoutContent>
-          </WorkspaceDetailProvider>
-        </WorkspaceProvider>
-      </RequireAuth>
+      <Show when={mounted()}>
+        <RequireAuth>
+          <WorkspaceProvider>
+            <WorkspaceDetailProvider slug={params.slug}>
+              <AuthLayoutContent>{props.children}</AuthLayoutContent>
+            </WorkspaceDetailProvider>
+          </WorkspaceProvider>
+        </RequireAuth>
+      </Show>
     </UserIdProvider>
   )
 }

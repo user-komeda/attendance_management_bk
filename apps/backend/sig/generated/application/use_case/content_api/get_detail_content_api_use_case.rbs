@@ -4,6 +4,8 @@ module Application
   module UseCase
     module ContentApi
       class GetDetailContentApiUseCase < ContentApiBaseUseCase
+        attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+
         # @rbs (arg: String) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
         def invoke: (arg: String) -> ::Application::Dto::ContentApi::ContentApiWithFieldsDto
       end

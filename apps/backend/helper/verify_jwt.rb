@@ -3,8 +3,6 @@
 # :nocov:
 
 module VerifyJwt
-  extend ContainerHelper
-
   PUBLIC_PATH = %w[/swagger /swagger/token /health /openapi].freeze
   BFF_JWT_PATH = %w[/signin /signup].freeze
 
@@ -32,7 +30,7 @@ module VerifyJwt
     raise Application::Exception::AuthenticationFailedException.new(message: 'missing bearer token') if token.nil?
 
     key = Constant::ContainerKey::ApplicationKey::AUTH_USE_CASE[:verify_jwt].key
-    invoker = resolve(key)
+    invoker = Container[key]
     invoker.invoke(token: token, type: type)
   end
 

@@ -1,9 +1,9 @@
-import { useSubmission } from '@solidjs/router'
 import { createEffect, createSignal } from 'solid-js'
 
 import { useWorkspace } from '~/provider/workspacesProvider'
 import { CreateWorkspaceSchema } from '~/schema/workspace/createWorkspaceSchema'
 import actionWrapper from '~/util/actionWrapper'
+import { useActionWrapperSubmission } from '~/util/actionWrapperSubmission'
 
 const action = actionWrapper<typeof CreateWorkspaceSchema>({
   path: '/api/workspaces',
@@ -15,17 +15,20 @@ const action = actionWrapper<typeof CreateWorkspaceSchema>({
 export const useCreateWorkspace = () => {
   const { refetchWorkspaces } = useWorkspace()
 
-  const submission = useSubmission(action)
+  const submission = useActionWrapperSubmission(action)
   const [isOpen, setIsOpen] = createSignal(false)
 
-  createEffect(() => {
-    if (submission.result?.ok !== true) {
-      return
-    }
+  createEffect(
+    () => submission.result,
+    (result) => {
+      if (result?.ok !== true) {
+        return
+      }
 
-    setIsOpen(false)
-    void refetchWorkspaces()
-  })
+      setIsOpen(false)
+      void refetchWorkspaces()
+    },
+  )
 
   const handleOpen = () => {
     setIsOpen(true)

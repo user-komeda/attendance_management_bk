@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
 
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 import { CreateForm } from '~/features/components/workspaces/contentApi/createForm'
 
@@ -118,7 +118,12 @@ describe('CreateForm', () => {
   })
 
   it('basicステップで次へボタンをクリックするとhandleNextが呼ばれること', () => {
-    const handleNext = vi.fn()
+    let target: EventTarget | null = null
+    const handleNext = vi.fn(
+      (_from: string, _to: string, event: MouseEvent) => {
+        target = event.currentTarget
+      },
+    )
     mockUseCreateContentApi.mockReturnValue({
       step: () => 'basic',
       submission: { pending: false },
@@ -128,13 +133,20 @@ describe('CreateForm', () => {
     })
 
     render(() => <CreateForm action={mockAction} />)
-    fireEvent.click(screen.getAllByText('次へ')[0])
+    const button = screen.getAllByText('次へ')[0]
+    fireEvent.click(button)
 
     expect(handleNext).toHaveBeenCalledWith('basic', 'type', expect.anything())
+    expect(target).toBe(button)
   })
 
   it('typeステップで次へボタンをクリックするとhandleNextが呼ばれること', () => {
-    const handleNext = vi.fn()
+    let target: EventTarget | null = null
+    const handleNext = vi.fn(
+      (_from: string, _to: string, event: MouseEvent) => {
+        target = event.currentTarget
+      },
+    )
     mockUseCreateContentApi.mockReturnValue({
       step: () => 'type',
       submission: { pending: false },
@@ -144,9 +156,11 @@ describe('CreateForm', () => {
     })
 
     render(() => <CreateForm action={mockAction} />)
-    fireEvent.click(screen.getAllByText('次へ')[1])
+    const button = screen.getAllByText('次へ')[1]
+    fireEvent.click(button)
 
     expect(handleNext).toHaveBeenCalledWith('type', 'schema', expect.anything())
+    expect(target).toBe(button)
   })
 
   it('typeステップで戻るボタンをクリックするとhandleBackが呼ばれること', () => {

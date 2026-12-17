@@ -1,28 +1,25 @@
-import { useSubmission } from '@solidjs/router'
 import { render, screen } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
 
-import type { Action, Submission } from '@solidjs/router'
+import type { Action } from '@solidjs/router'
 import type { ActionResultOf } from '~/types/action'
 
 import { SignupForm } from '~/features/components/signup/signupForm'
 import SignupSchema from '~/schema/signupSchema'
+import { useActionWrapperSubmission as useSubmission } from '~/util/actionWrapperSubmission'
 
 // mock useSubmission
-vi.mock(import('@solidjs/router'), async () => {
-  const actual = await vi.importActual('@solidjs/router')
-  return {
-    ...actual,
-    useSubmission: vi.fn(),
-  }
-})
+vi.mock('~/util/actionWrapperSubmission', () => ({
+  useActionWrapperSubmission: vi.fn(),
+}))
 
 describe(SignupForm, () => {
   it('should render signup form', () => {
     vi.mocked(useSubmission).mockReturnValue({
       result: undefined,
       pending: false,
-    } as unknown as Submission<[FormData], ActionResultOf<typeof SignupSchema>>)
+      clear: vi.fn(),
+    })
 
     render(() => (
       <SignupForm
@@ -54,9 +51,11 @@ describe(SignupForm, () => {
           { key: 'firstName', message: 'First name is required' },
           { key: 'email', message: 'Invalid email' },
         ],
+        message: '',
       },
       pending: false,
-    } as unknown as Submission<[FormData], ActionResultOf<typeof SignupSchema>>)
+      clear: vi.fn(),
+    })
 
     render(() => (
       <SignupForm
@@ -79,9 +78,11 @@ describe(SignupForm, () => {
       result: {
         ok: false,
         message: 'Something went wrong',
+        fieldErrors: [],
       },
       pending: false,
-    } as unknown as Submission<[FormData], ActionResultOf<typeof SignupSchema>>)
+      clear: vi.fn(),
+    })
 
     render(() => (
       <SignupForm
@@ -109,9 +110,11 @@ describe(SignupForm, () => {
           { key: 'password', message: 'Password is required' },
           { key: 'confirmPassword', message: 'Confirm password is required' },
         ],
+        message: '',
       },
       pending: false,
-    } as unknown as Submission<[FormData], ActionResultOf<typeof SignupSchema>>)
+      clear: vi.fn(),
+    })
 
     render(() => (
       <SignupForm
@@ -136,7 +139,8 @@ describe(SignupForm, () => {
     vi.mocked(useSubmission).mockReturnValue({
       result: undefined,
       pending: true,
-    } as unknown as Submission<[FormData], ActionResultOf<typeof SignupSchema>>)
+      clear: vi.fn(),
+    })
 
     render(() => (
       <SignupForm

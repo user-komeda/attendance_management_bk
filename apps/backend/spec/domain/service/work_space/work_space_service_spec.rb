@@ -4,9 +4,7 @@ require 'spec_helper'
 
 RSpec.describe Domain::Service::WorkSpace::WorkSpaceService do
   subject(:service) do
-    svc = described_class.allocate
-    allow(svc).to receive(:resolve).with(described_class::REPOSITORY_KEY).and_return(work_space_repo)
-    svc
+    described_class.new(work_space_repository: work_space_repo)
   end
 
   let(:work_space_repo) { instance_double(Infrastructure::Repository::WorkSpace::WorkSpaceRepository) }

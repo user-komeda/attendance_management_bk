@@ -60,6 +60,7 @@ describe('useSearchWorkspaces', () => {
     const { result } = renderHook(() => useSearchWorkspaces())
 
     result.setKeyword('  new search  ')
+    await waitFor(() => expect(result.keyword()).toBe('  new search  '))
     await result.handleSearch()
 
     expect(refetchWorkspaces).toHaveBeenCalledWith({

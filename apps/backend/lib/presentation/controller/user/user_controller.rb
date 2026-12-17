@@ -6,9 +6,20 @@ module Presentation
   module Controller
     module User
       class UserController < UserControllerBase
+        include AutoInject[
+                  get_all_user_use_case: Constant::ContainerKey::ApplicationKey::USER_USE_CASE[:get_all].key,
+                  get_detail_user_use_case: Constant::ContainerKey::ApplicationKey::USER_USE_CASE[:get_detail].key,
+                  update_user_use_case: Constant::ContainerKey::ApplicationKey::USER_USE_CASE[:update_user].key
+                ]
+
+        # @rbs!
+        #   attr_reader get_all_user_use_case: Application::UseCase::User::GetAllUserUseCase
+        #   attr_reader get_detail_user_use_case: Application::UseCase::User::GetDetailUserUseCase
+        #   attr_reader update_user_use_case: Application::UseCase::User::UpdateUserUseCase
+
         # @rbs () -> Array[Hash[Symbol, String]]
         def index
-          user_list = invoke_use_case(:get_all)
+          user_list = get_all_user_use_case.invoke
           RESPONSE.build_from_array(user_list)
         end
 
@@ -16,7 +27,7 @@ module Presentation
         def show(id)
           raise ArgumentError if ::UtilMethod.nil_or_empty?(id)
 
-          user = invoke_use_case(:get_detail, id)
+          user = get_detail_user_use_case.invoke(arg: id)
           RESPONSE.build(user)
         end
 
@@ -24,7 +35,7 @@ module Presentation
         def update(params, id)
           params[:id] = id
           update_user_request = build_request(params, UPDATE_REQUEST)
-          user = invoke_use_case(:update_user, update_user_request.convert_to_dto)
+          user = update_user_use_case.invoke(arg: update_user_request.convert_to_dto)
           RESPONSE.build(user)
         end
 

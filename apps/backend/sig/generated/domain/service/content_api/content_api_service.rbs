@@ -4,6 +4,10 @@ module Domain
   module Service
     module ContentApi
       class ContentApiService < ContentApiBaseService
+        attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
         # @rbs (work_space_id: String, endpoint: String) -> bool
         def endpoint_exists?: (work_space_id: String, endpoint: String) -> bool
 

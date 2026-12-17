@@ -4,6 +4,10 @@ module Application
   module UseCase
     module Auth
       class SignupUseCase < AuthBaseUseCase
+        attr_reader auth_service: Domain::Service::Auth::AuthService
+
+        attr_reader user_repository: Domain::Repository::User::UserRepository
+
         # @rbs (arg: ::Application::Dto::Auth::SignupInputDto) -> ::Application::Dto::Auth::AuthOutputDto
         def invoke: (arg: ::Application::Dto::Auth::SignupInputDto) -> ::Application::Dto::Auth::AuthOutputDto
 
@@ -18,8 +22,10 @@ module Application
         # @rbs (input_dto: ::Application::Dto::Auth::SignupInputDto) -> Hash[Symbol, untyped]
         def build_entities: (input_dto: ::Application::Dto::Auth::SignupInputDto) -> Hash[Symbol, untyped]
 
-        # @rbs (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: untyped) -> Hash[Symbol, untyped]
-        def persist: (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: untyped) -> Hash[Symbol, untyped]
+        # rubocop:disable all
+        # @rbs (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity) -> {user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity}
+        # rubocop:enable all
+        def persist: (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity) -> { user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity }
 
         # @rbs (result: Hash[Symbol, untyped]) -> Application::Dto::Auth::AuthOutputDto
         def build_output_dto: (result: Hash[Symbol, untyped]) -> Application::Dto::Auth::AuthOutputDto

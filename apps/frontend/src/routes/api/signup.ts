@@ -1,5 +1,6 @@
-import { APIEvent } from '@solidjs/start/server/spa'
 import * as v from 'valibot'
+
+import type { APIEvent } from 'filesystem-routing/api'
 
 import createSession from '~/lib/createSeession'
 import SignupSchema from '~/schema/signupSchema'

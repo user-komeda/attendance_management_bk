@@ -1,6 +1,16 @@
 import { test, expect, Page } from '@playwright/test'
 
 test.describe('E2E Authentication Tests', () => {
+  test('未認証トップの SSR がクライアント専用 API エラーにならないこと', async ({
+    request,
+  }) => {
+    const response = await request.get('/')
+    expect(response.ok()).toBe(true)
+    expect(await response.text()).not.toContain(
+      'Client-only API called on the server side',
+    )
+  })
+
   const safeGoto = async (page: Page, url: string) => {
     await page.goto(url, { waitUntil: 'domcontentloaded' })
     if (page.url().startsWith('chrome-error://')) {

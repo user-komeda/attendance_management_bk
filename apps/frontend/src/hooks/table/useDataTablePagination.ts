@@ -1,5 +1,5 @@
-import { PaginationState } from '@tanstack/solid-table'
-import { Accessor, createEffect, createSignal } from 'solid-js'
+import { PaginationState } from '@tanstack/table-core'
+import { Accessor, createSignal } from 'solid-js'
 
 import { PaginationMeta } from '~/schema/api/paginationMetas'
 
@@ -28,12 +28,10 @@ export const useDataTablePagination = ({
   // eslint-disable-next-line max-lines-per-function
 }: UseDataTablePaginationParams) => {
   const [pagination, setPagination] = createSignal<PaginationState>(
-    toPaginationState(paginationMeta()),
+    () => toPaginationState(paginationMeta()),
+    { ownedWrite: true },
   )
 
-  createEffect(() => {
-    setPagination(toPaginationState(paginationMeta()))
-  })
   const pageCount = () => paginationMeta().totalPages ?? 0
 
   const canPreviousPage = () => pagination().pageIndex > 0

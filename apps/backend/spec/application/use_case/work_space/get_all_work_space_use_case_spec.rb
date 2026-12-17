@@ -4,10 +4,10 @@ require 'spec_helper'
 
 RSpec.describe Application::UseCase::WorkSpace::GetAllWorkSpaceUseCase do
   let(:use_case) do
-    described_class.new.tap do |uc|
-      allow(uc).to receive(:resolve).with(described_class::WORK_SPACE_REPOSITORY).and_return(work_space_repo)
-      allow(uc).to receive(:resolve).with(described_class::MEMBER_SHIPS_REPOSITORY).and_return(membership_repo)
-    end
+    described_class.new(
+      work_space_repository: work_space_repo,
+      member_ships_repository: membership_repo
+    )
   end
 
   let(:user_id) { SecureRandom.uuid }

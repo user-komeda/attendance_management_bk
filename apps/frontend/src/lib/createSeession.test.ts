@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { useSession } from '@solidjs/start/http'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 import createSession from '~/lib/createSeession'
+import { useSession } from '~/lib/session'
 import { redisSet } from '~/util/redisClient'
 
 vi.mock(import('uuid'), () => ({
@@ -16,7 +16,7 @@ vi.mock(import('~/util/redisClient'), () => ({
   redisExpire: vi.fn(),
 }))
 
-vi.mock(import('@solidjs/start/http'), () => ({
+vi.mock(import('~/lib/session'), () => ({
   useSession: vi.fn(),
 }))
 

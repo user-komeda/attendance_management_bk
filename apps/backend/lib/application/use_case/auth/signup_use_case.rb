@@ -6,6 +6,15 @@ module Application
   module UseCase
     module Auth
       class SignupUseCase < AuthBaseUseCase
+        include AutoInject[
+                  auth_service: SERVICE_KEY,
+                  user_repository: USER_REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader auth_service: Domain::Service::Auth::AuthService
+        #   attr_reader user_repository: Domain::Repository::User::UserRepository
+
         # @rbs (arg: ::Application::Dto::Auth::SignupInputDto) -> ::Application::Dto::Auth::AuthOutputDto
         def invoke(arg:)
           check_duplicate!(input_dto: arg)
@@ -18,9 +27,8 @@ module Application
 
         # @rbs (input_dto: ::Application::Dto::Auth::SignupInputDto) -> untyped
         def check_duplicate!(input_dto:)
-          service_caller = resolve(SERVICE_KEY)
           email = input_dto.email
-          return unless service_caller.exist?(email: email)
+          return unless auth_service.exist?(email: email)
 
           raise ::Application::Exception::DuplicatedException.new(message: 'User already exists')
         end
@@ -47,13 +55,14 @@ module Application
           { user_entity: user_entity, auth_user_entity: auth_user_entity }
         end
 
-        # @rbs (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: untyped) -> Hash[Symbol, untyped]
+        # rubocop:disable all
+        # @rbs (user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity) -> {user_entity: ::Domain::Entity::User::UserEntity, auth_user_entity: ::Domain::Entity::Auth::AuthUserEntity}
+        # rubocop:enable all
         def persist(user_entity:, auth_user_entity:)
           user_with_auth_user = ::Domain::Entity::User::UserEntity.build_with_auth_user(
             user: user_entity,
             auth_user: auth_user_entity
           )
-          user_repository = resolve(USER_REPOSITORY_KEY)
           user_repository.create_with_auth_user(user_with_auth_user: user_with_auth_user)
         end
 

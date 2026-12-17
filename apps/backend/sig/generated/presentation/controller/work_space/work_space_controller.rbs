@@ -4,6 +4,16 @@ module Presentation
   module Controller
     module WorkSpace
       class WorkSpaceController < WorkSpaceControllerBase
+        attr_reader get_all_work_space_use_case: Application::UseCase::WorkSpace::GetAllWorkSpaceUseCase
+
+        attr_reader get_detail_work_space_use_case: Application::UseCase::WorkSpace::GetDetailWorkSpaceUseCase
+
+        attr_reader create_work_space_use_case: Application::UseCase::WorkSpace::CreateWorkSpaceUseCase
+
+        attr_reader update_work_space_use_case: Application::UseCase::WorkSpace::UpdateWorkSpaceUseCase
+
+        attr_reader delete_work_space_use_case: Application::UseCase::WorkSpace::DeleteWorkSpaceUseCase
+
         # @rbs (Hash[Symbol, untyped] params) -> Hash[Symbol, untyped]
         def index: (Hash[Symbol, untyped] params) -> Hash[Symbol, untyped]
 

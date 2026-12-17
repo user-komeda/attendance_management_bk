@@ -1,11 +1,12 @@
 module AutoInject
   # Returns a module to be included, providing dependency injection helpers
-  def self.[]: (String | Symbol | Array[String | Symbol]) -> Module
+  def self.[]: (*untyped, **untyped) -> Module
 end
 
 module Dry
   module AutoInject
     def self.new: (untyped) -> Module
-    def self.[]: (String | Symbol | Array[String | Symbol]) -> Module
+
+    def self.[]: (*untyped, **untyped) -> Module
   end
 end

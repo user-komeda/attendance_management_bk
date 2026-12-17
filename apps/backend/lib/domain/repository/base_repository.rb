@@ -5,8 +5,6 @@
 module Domain
   module Repository
     class BaseRepository
-      include ContainerHelper
-
       # @rbs () -> Array[::Domain::Entity::DomainEntity]
       def get_all
         raise NotImplementedError

@@ -12,6 +12,8 @@ module Application
 
         WORK_SPACE_SERVICE: untyped
 
+        TRANSACTION_MANAGER: untyped
+
         WORK_SPACE_DTO: untyped
 
         MEMBER_SHIPS_DTO: untyped

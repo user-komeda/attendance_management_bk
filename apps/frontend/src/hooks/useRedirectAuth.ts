@@ -1,6 +1,7 @@
 import { useNavigate } from '@solidjs/router'
-import { createEffect, createResource } from 'solid-js'
+import { createEffect } from 'solid-js'
 
+import { useAsyncData } from '~/hooks/useAsyncData'
 import bffFetchWrapper from '~/util/bffFetchWrapper'
 
 interface AuthState {
@@ -11,7 +12,7 @@ const fetchAuthState = async () => {
   const result = await bffFetchWrapper<AuthState>({
     path: '/api/auth/me',
     method: 'GET',
-  })
+  }).catch(() => ({ ok: false as const, data: undefined }))
 
   if (!result.ok) {
     return {
@@ -28,20 +29,23 @@ const fetchAuthState = async () => {
 
 const useRequireAuth = () => {
   const navigate = useNavigate()
-  const [auth] = createResource(fetchAuthState)
+  const { value: auth, loading: isLoading } = useAsyncData(
+    () => true,
+    fetchAuthState,
+  )
 
-  createEffect(() => {
-    if (auth.loading) {
-      return
-    }
-
-    if (!auth()?.authenticated) {
-      navigate('/signin', { replace: true })
-    }
-  })
+  createEffect(
+    () => ({
+      loading: isLoading(),
+      authenticated: auth()?.authenticated ?? false,
+    }),
+    ({ loading, authenticated }) => {
+      if (!loading && !authenticated) navigate('/signin', { replace: true })
+    },
+  )
 
   return {
-    isLoading: () => auth.loading,
+    isLoading,
     isAuthenticated: () => auth()?.authenticated ?? false,
   }
 }
