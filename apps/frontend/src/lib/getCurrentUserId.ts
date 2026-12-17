@@ -1,9 +1,9 @@
-import { useSession } from '@solidjs/start/http'
-
 import { getEnv } from '~/env'
+import { useSession } from '~/lib/session'
 import { redisGet } from '~/util/redisClient'
 
 interface SessionData {
+  [key: string]: unknown
   sessionId?: string
 }
 

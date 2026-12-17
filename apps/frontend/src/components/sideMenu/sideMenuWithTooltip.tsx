@@ -15,10 +15,9 @@ export const SideMenuWithTooltip = (props: Item) => {
   }
 
   return (
-    <Tooltip openDelay={0} closeDelay={0} placement="right">
+    <Tooltip delay={0} closeDelay={0}>
       <TooltipTrigger
-        as="a"
-        href={href}
+        render={(partProps) => <a {...partProps} href={href} />}
         class={cn(
           buttonVariants({ size: 'icon' }),
           'size-9',
@@ -33,7 +32,9 @@ export const SideMenuWithTooltip = (props: Item) => {
         <span class="sr-only">{text}</span>
       </TooltipTrigger>
 
-      <TooltipContent class="flex items-center gap-4">{text}</TooltipContent>
+      <TooltipContent side="right" class="flex items-center gap-4">
+        {text}
+      </TooltipContent>
     </Tooltip>
   )
 }

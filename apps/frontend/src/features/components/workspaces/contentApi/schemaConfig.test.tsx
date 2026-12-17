@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from '@solidjs/testing-library'
+import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
 import { describe, it, expect, vi } from 'vitest'
 
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 import { SchemaConfig } from '~/features/components/workspaces/contentApi/schemaConfig'
 
@@ -13,11 +13,11 @@ vi.mock('~/components/ui/card', () => ({
 }))
 
 vi.mock('~/components/ui/text-field', () => ({
-  TextField: (props: { children: JSX.Element }) => <div>{props.children}</div>,
-  TextFieldLabel: (props: { children: JSX.Element; for?: string }) => (
+  Field: (props: { children: JSX.Element }) => <div>{props.children}</div>,
+  FieldLabel: (props: { children: JSX.Element; for?: string }) => (
     <label for={props.for}>{props.children}</label>
   ),
-  TextFieldInput: (props: { id?: string; name?: string; type?: string }) => (
+  Input: (props: { id?: string; name?: string; type?: string }) => (
     <input
       data-testid={`input-${props.name}`}
       id={props.id}
@@ -25,37 +25,21 @@ vi.mock('~/components/ui/text-field', () => ({
       type={props.type}
     />
   ),
-  TextFieldErrorMessage: (props: { children: JSX.Element }) => (
+  FieldError: (props: { children: JSX.Element }) => (
     <span data-testid="error">{props.children}</span>
   ),
 }))
 
 vi.mock('~/components/ui/select', () => ({
-  Select: (props: {
-    children: JSX.Element
-    itemComponent?: (p: {
-      item: { rawValue: { label: string } }
-    }) => JSX.Element
-  }) => {
-    props.itemComponent?.({ item: { rawValue: { label: 'テキスト' } } })
-    return <div>{props.children}</div>
-  },
-  SelectContent: () => <div />,
-  SelectHiddenSelect: () => <select />,
+  Select: (props: { children: JSX.Element }) => <div>{props.children}</div>,
+  SelectContent: (props: { children: JSX.Element }) => (
+    <div>{props.children}</div>
+  ),
   SelectItem: (props: { children: JSX.Element }) => <div>{props.children}</div>,
   SelectTrigger: (props: { children: JSX.Element }) => (
     <div>{props.children}</div>
   ),
-  SelectValue: (props: {
-    children: (state: {
-      selectedOption: () => { label: string } | undefined
-    }) => string | JSX.Element
-  }) => (
-    <div>
-      {props.children({ selectedOption: () => ({ label: 'テキスト' }) })}
-      {props.children({ selectedOption: () => undefined })}
-    </div>
-  ),
+  SelectValue: () => <div />,
 }))
 
 vi.mock('~/components/ui/switch', () => ({
@@ -64,13 +48,9 @@ vi.mock('~/components/ui/switch', () => ({
       {props.children}
     </div>
   ),
-  SwitchControl: (props: { children: JSX.Element }) => (
-    <div>{props.children}</div>
-  ),
-  SwitchThumb: () => <span>thumb</span>,
 }))
 
-vi.mock('lucide-solid', () => ({
+vi.mock('@lucide/solid', () => ({
   GripVertical: () => <span>grip</span>,
   Plus: () => <span>plus</span>,
   Settings: () => <span>settings</span>,
@@ -107,18 +87,18 @@ describe('SchemaConfig', () => {
     expect(screen.queryByText('エラーが発生しました')).not.toBeInTheDocument()
   })
 
-  it('フィールド追加と削除ができること', () => {
+  it('フィールド追加と削除ができること', async () => {
     render(() => <SchemaConfig result={() => undefined} />)
 
     expect(screen.getAllByText('削除')).toHaveLength(1)
 
     fireEvent.click(screen.getByText('フィールドを追加'))
 
-    expect(screen.getAllByText('削除')).toHaveLength(2)
+    await waitFor(() => expect(screen.getAllByText('削除')).toHaveLength(2))
 
     const removeButtons = screen.getAllByText('削除')
     fireEvent.click(removeButtons[0])
 
-    expect(screen.getAllByText('削除')).toHaveLength(1)
+    await waitFor(() => expect(screen.getAllByText('削除')).toHaveLength(1))
   })
 })

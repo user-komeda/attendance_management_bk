@@ -1,5 +1,6 @@
 // @ts-check
 /* eslint-disable max-lines */
+import { fixupConfigRules } from '@eslint/compat'
 import eslint from '@eslint/js'
 import vitest from '@vitest/eslint-plugin'
 import { defineConfig } from 'eslint/config'
@@ -26,8 +27,10 @@ export default defineConfig(
     ],
   },
   eslint.configs.recommended,
-  importPlugin.flatConfigs.recommended,
-  importPlugin.flatConfigs.typescript,
+  ...fixupConfigRules([
+    importPlugin.flatConfigs.recommended,
+    importPlugin.flatConfigs.typescript,
+  ]),
   configs.strict,
   configs.stylistic,
   prettier,
@@ -43,7 +46,7 @@ export default defineConfig(
     settings: {
       'import/resolver': {
         typescript: {
-          project: './tsconfig.json',
+          project: './tsconfig.eslint.json',
         },
       },
       'import/internal-regex': '^~/',

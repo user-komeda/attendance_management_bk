@@ -1,11 +1,8 @@
-import {
-  Accessor,
-  createContext,
-  createResource,
-  JSX,
-  useContext,
-} from 'solid-js'
+import { Accessor, createContext, useContext } from 'solid-js'
 
+import type { JSX } from '@solidjs/web'
+
+import { useAsyncData } from '~/hooks/useAsyncData'
 import { PaginationMeta } from '~/schema/api/paginationMetas'
 import { ListWorkSpacesResponse } from '~/schema/api/workSpaces'
 import bffFetchWrapper from '~/util/bffFetchWrapper'
@@ -56,21 +53,20 @@ export interface WorkspaceContextValue {
   ) => Promise<ListWorkSpacesResponse | null | undefined>
 }
 
-export const WorkspaceContext = createContext<WorkspaceContextValue>()
+export const WorkspaceContext = createContext<WorkspaceContextValue | null>(
+  null,
+)
 
 interface WorkspaceProviderProps {
   children: JSX.Element
 }
 
 export const WorkspaceProvider = (props: WorkspaceProviderProps) => {
-  const [workspaces, { refetch }] = createResource<ListWorkSpacesResponse>(
-    (_, info) =>
-      fetchWorkspacesRequest(
-        info.refetching as FetchWorkspacesParams | undefined,
-      ),
-  )
-
-  const isLoadingWorkspaces = () => workspaces.loading
+  const {
+    value: workspaces,
+    loading: isLoadingWorkspaces,
+    refetch,
+  } = useAsyncData(() => ({}) as FetchWorkspacesParams, fetchWorkspacesRequest)
 
   const refetchWorkspaces = async (
     params?: FetchWorkspacesParams,
@@ -79,7 +75,7 @@ export const WorkspaceProvider = (props: WorkspaceProviderProps) => {
   }
 
   return (
-    <WorkspaceContext.Provider
+    <WorkspaceContext
       value={{
         workspaces,
         isLoadingWorkspaces,
@@ -87,7 +83,7 @@ export const WorkspaceProvider = (props: WorkspaceProviderProps) => {
       }}
     >
       {props.children}
-    </WorkspaceContext.Provider>
+    </WorkspaceContext>
   )
 }
 

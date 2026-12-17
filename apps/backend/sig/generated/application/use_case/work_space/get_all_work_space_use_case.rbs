@@ -4,6 +4,10 @@ module Application
   module UseCase
     module WorkSpace
       class GetAllWorkSpaceUseCase < WorkSpaceBaseUseCase
+        attr_reader member_ships_repository: Domain::Repository::WorkSpace::MemberShipsRepository
+
+        attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
         # @rbs (arg: ::Application::Dto::WorkSpace::GetAllWorkSpaceInputDto) -> { data: Array[::Application::Dto::WorkSpace::WorkSpaceWithStatusDto], total_count: Integer }
         def invoke: (arg: ::Application::Dto::WorkSpace::GetAllWorkSpaceInputDto) -> { data: Array[::Application::Dto::WorkSpace::WorkSpaceWithStatusDto], total_count: Integer }
 

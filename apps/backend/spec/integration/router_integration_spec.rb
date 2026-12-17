@@ -4,10 +4,6 @@ require 'securerandom'
 
 require_relative '../spec_helper'
 
-unless Application::UseCase::BaseUseCase.include?(ContainerHelper)
-  Application::UseCase::BaseUseCase.include(ContainerHelper)
-end
-
 RSpec.describe 'Router / SinatraSettings / SinatraErrorHandler integration', type: :request do
   include Rack::Test::Methods
 

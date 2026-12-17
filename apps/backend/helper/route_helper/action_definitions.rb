@@ -28,9 +28,8 @@ module RouteHelper
     end
 
     def define_show_route(context)
-      controller = context.controller.new
-
       get context.id_path do
+        controller = context.controller.new
         result = with_validated_id(context) do |id|
           controller.show(id)
         end
@@ -40,9 +39,8 @@ module RouteHelper
     end
 
     def define_create_route(context)
-      controller = context.controller.new
-
       post context.collection_path do
+        controller = context.controller.new
         validate_parent_id!(context.parent)
         merged = context.merge_parent_params(body_params: parse_params(request), work_space_id: params[:work_space_id])
         result = controller.create(merged)
@@ -52,9 +50,8 @@ module RouteHelper
     end
 
     def define_update_route(context)
-      controller = context.controller.new
-
       patch context.id_path do
+        controller = context.controller.new
         merged = context.merge_parent_params(body_params: parse_params(request), work_space_id: params[:work_space_id])
         result = with_validated_id(context) do |id|
           controller.update(merged, id)
@@ -65,9 +62,8 @@ module RouteHelper
     end
 
     def define_destroy_route(context)
-      controller = context.controller.new
-
       delete context.id_path do
+        controller = context.controller.new
         deleted_id = with_validated_id(context) do |id|
           context.parent? ? controller.destroy(id, params[:work_space_id]) : controller.destroy(id)
         end

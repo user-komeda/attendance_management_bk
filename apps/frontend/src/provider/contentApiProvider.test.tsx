@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@solidjs/testing-library'
+import { createRoot } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import {
@@ -18,7 +19,7 @@ vi.mock('~/util/bffFetchWrapper', () => ({
 
 describe('contentApiProvider', () => {
   it('useContentApi throws error when used outside provider', () => {
-    expect(() => useContentApi()).toThrow(
+    expect(() => createRoot(() => useContentApi())).toThrow(
       'useContentApi must be used within ContentApiProvider',
     )
   })

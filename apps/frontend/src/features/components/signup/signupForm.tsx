@@ -1,4 +1,3 @@
-import { useSubmission } from '@solidjs/router'
 import { Accessor, Show } from 'solid-js'
 
 import type { ActionResultOf, FormDataActionOf } from '~/types/action'
@@ -7,6 +6,7 @@ import { FormInputText } from '~/components/formInputText'
 import { Button } from '~/components/ui/button'
 import { CommonCard } from '~/components/ui/commonCard'
 import SignupSchema from '~/schema/signupSchema'
+import { useActionWrapperSubmission } from '~/util/actionWrapperSubmission'
 import { createObjectSchemaFields } from '~/util/createObjectSchemaFields'
 import { findActionMessage } from '~/util/error'
 
@@ -70,7 +70,7 @@ const Content = (props: { result: Accessor<SignupResult | undefined> }) => {
 }
 
 export const SignupForm = ({ action }: { action: SignupAction }) => {
-  const submission = useSubmission(action)
+  const submission = useActionWrapperSubmission(action)
   const formId = 'signup-form'
 
   return (

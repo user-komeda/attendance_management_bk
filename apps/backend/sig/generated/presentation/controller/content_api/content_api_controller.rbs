@@ -4,6 +4,14 @@ module Presentation
   module Controller
     module ContentApi
       class ContentApiController < ContentApiControllerBase
+        attr_reader get_detail_content_api_use_case: Application::UseCase::ContentApi::GetDetailContentApiUseCase
+
+        attr_reader create_content_api_use_case: Application::UseCase::ContentApi::CreateContentApiUseCase
+
+        attr_reader update_content_api_use_case: Application::UseCase::ContentApi::UpdateContentApiUseCase
+
+        attr_reader delete_content_api_use_case: Application::UseCase::ContentApi::DeleteContentApiUseCase
+
         # @rbs (String id) -> Hash[Symbol, untyped]
         def show: (String id) -> Hash[Symbol, untyped]
 

@@ -3,8 +3,8 @@
 require 'spec_helper'
 
 RSpec.describe Application::UseCase::User::GetDetailUserUseCase do
-  let(:use_case) { described_class.new }
   let(:fake_repo) { instance_double(Domain::Repository::User::UserRepository) }
+  let(:use_case) { described_class.new(user_repository: fake_repo) }
 
   def build_user(id: 1, first_name: 'Taro', last_name: 'Yamada', email: 'taro@example.com')
     Domain::Entity::User::UserEntity.build_with_id(
@@ -19,7 +19,6 @@ RSpec.describe Application::UseCase::User::GetDetailUserUseCase do
   context 'when user exists' do
     before do
       allow(fake_repo).to receive(:get_by_id).with(id: '10').and_return(build_user(id: '10'))
-      allow(use_case).to receive(:resolve).and_return(fake_repo)
     end
 
     it 'returns user dto' do
@@ -31,7 +30,6 @@ RSpec.describe Application::UseCase::User::GetDetailUserUseCase do
   context 'when user missing' do
     before do
       allow(fake_repo).to receive(:get_by_id).with(id: '999').and_return(nil)
-      allow(use_case).to receive(:resolve).and_return(fake_repo)
     end
 
     it 'raises not found' do

@@ -5,8 +5,6 @@
 module Infrastructure
   module Repository
     class RepositoryBase
-      include ContainerHelper
-
       ABSTRACT_REPOSITORY_MESSAGE = 'RepositoryBase subclasses must implement this method'
 
       # @rbs () -> Array[::Domain::Entity::DomainEntity]

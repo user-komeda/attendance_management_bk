@@ -2,8 +2,8 @@ import {
   ColumnDef,
   RowSelectionState,
   TableFeatures,
-} from '@tanstack/solid-table'
-import { createRoot } from 'solid-js'
+} from '@tanstack/table-core'
+import { createRoot, flush, runWithOwner } from 'solid-js'
 import { describe, it, expect, vi } from 'vitest'
 
 import { useDataTablePagination } from '~/hooks/table/useDataTablePagination'
@@ -71,7 +71,9 @@ describe('useSelectableDataTable', () => {
         paginationData,
       )
 
-      table.setRowSelection({ '0': true })
+      runWithOwner(null, () =>
+        flush(() => table.setRowSelection({ '0': true })),
+      )
       expect(rowSelection()).toEqual({ '0': true })
       dispose()
     })
@@ -96,10 +98,14 @@ describe('useSelectableDataTable', () => {
         paginationData,
       )
 
-      table.setRowSelection((prev: RowSelectionState) => ({
-        ...prev,
-        '0': true,
-      }))
+      runWithOwner(null, () =>
+        flush(() =>
+          table.setRowSelection((prev: RowSelectionState) => ({
+            ...prev,
+            '0': true,
+          })),
+        ),
+      )
       expect(rowSelection()).toEqual({ '0': true })
       dispose()
     })

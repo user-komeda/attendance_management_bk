@@ -6,6 +6,15 @@ module Domain
   module Service
     module ContentApi
       class ContentApiService < ContentApiBaseService
+        include AutoInject[
+                  content_api_repository: REPOSITORY_KEY,
+                  work_space_repository: WORK_SPACE_REPOSITORY_KEY
+                ]
+
+        # @rbs!
+        #   attr_reader content_api_repository: Domain::Repository::ContentApi::ContentApiRepository
+        #   attr_reader work_space_repository: Domain::Repository::WorkSpace::WorkSpaceRepository
+
         # @rbs (work_space_id: String, endpoint: String) -> bool
         def endpoint_exists?(work_space_id:, endpoint:)
           !!find_by_work_space_and_endpoint(work_space_id: work_space_id, endpoint: endpoint)
@@ -24,7 +33,6 @@ module Domain
 
         # @rbs (slug: String) -> Domain::Entity::WorkSpace::WorkSpaceEntity?
         def find_work_space_by_slug(slug:)
-          work_space_repository = resolve(WORK_SPACE_REPOSITORY_KEY)
           work_space_repository.find_by_slug(slug: slug)
         end
 
@@ -32,7 +40,7 @@ module Domain
 
         # @rbs (work_space_id: String, endpoint: String) -> untyped
         def find_by_work_space_and_endpoint(work_space_id:, endpoint:)
-          resolve(REPOSITORY_KEY).find_by_work_space_and_endpoint(
+          content_api_repository.find_by_work_space_and_endpoint(
             work_space_id: work_space_id,
             endpoint: endpoint
           )

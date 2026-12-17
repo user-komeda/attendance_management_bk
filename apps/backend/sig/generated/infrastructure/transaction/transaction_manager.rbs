@@ -1,0 +1,12 @@
+# Generated from lib/infrastructure/transaction/transaction_manager.rb with RBS::Inline
+
+module Infrastructure
+  module Transaction
+    class TransactionManager
+      attr_reader db: untyped
+
+      # @rbs [T] () { () -> T } -> T
+      def run: [T] () { () -> T } -> T
+    end
+  end
+end

@@ -152,5 +152,11 @@ module Constant
         field: ContainerKey.key(value: 'infrastructure.repository.rom.content_api.field_rom_repository')
       }.freeze
     end
+
+    # トランザクションマネージャーのキー
+    module TransactionKey
+      # @rbs TRANSACTION_MANAGER: Key
+      TRANSACTION_MANAGER = ContainerKey.key(value: 'infrastructure.transaction.transaction_manager').freeze
+    end
   end
 end

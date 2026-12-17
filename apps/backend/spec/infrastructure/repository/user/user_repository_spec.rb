@@ -3,7 +3,8 @@
 require 'spec_helper'
 
 RSpec.describe Infrastructure::Repository::User::UserRepository do
-  let(:repo) { described_class.new }
+  let(:rom) { instance_double(Infrastructure::Repository::Rom::User::UserRomRepository) }
+  let(:repo) { described_class.new(rom_repository: rom) }
 
   def build_domain_user(id:, first_name:, last_name:, email:)
     Domain::Entity::User::UserEntity.build_with_id(
@@ -19,10 +20,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
     subject(:result) { repo.get_all }
 
     let(:rom) { instance_double(Infrastructure::Repository::Rom::User::UserRomRepository, rom_get_all: []) }
-
-    before do
-      allow(repo).to receive(:resolve).and_return(rom)
-    end
 
     it 'returns an Array' do
       expect(result).to be_a(Array)
@@ -51,7 +48,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
       allow(rom).to receive(:rom_get_by_id)
         .with(id: '00000000-0000-0000-0000-000000000001')
         .and_return(infra_entity)
-      allow(repo).to receive(:resolve).and_return(rom)
     end
 
     it 'returns domain entity' do
@@ -77,7 +73,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
       allow(rom).to receive(:rom_get_by_id)
         .with(id: '00000000-0000-0000-0000-000000000001')
         .and_return(nil)
-      allow(repo).to receive(:resolve).and_return(rom)
     end
 
     it 'returns nil' do
@@ -114,7 +109,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
       allow(rom).to receive(:rom_create)
         .with(instance_of(Infrastructure::Entity::User::UserEntity))
         .and_return(created_struct)
-      allow(repo).to receive(:resolve).and_return(rom)
     end
 
     it 'returns domain entity' do
@@ -157,7 +151,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
       allow(rom).to receive(:rom_update)
         .with(user_entity: instance_of(Infrastructure::Entity::User::UserEntity))
         .and_return(updated_struct)
-      allow(repo).to receive(:resolve).and_return(rom)
     end
 
     it 'returns domain entity' do
@@ -185,7 +178,6 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
 
     before do
       allow(rom).to receive(:find_by_email).with(email: 'x@example.com').and_return(nil)
-      allow(repo).to receive(:resolve).and_return(rom)
     end
 
     it 'returns nil when not found' do
@@ -230,25 +222,32 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
   describe '#create_with_auth_user' do
     subject(:result) { repo.create_with_auth_user(user_with_auth_user: input) }
 
-    let(:user_id) { SecureRandom.uuid }
-    let(:auth_user_id) { SecureRandom.uuid }
-    let(:email) { 'test@example.com' }
+    def test_user_id
+      @test_user_id ||= SecureRandom.uuid
+    end
+
+    def test_auth_user_id
+      @test_auth_user_id ||= SecureRandom.uuid
+    end
+
+    def test_email
+      'test@example.com'
+    end
+
     let(:input) do
       {
         user_name: Domain::ValueObject::User::UserName.build('Taro', 'Yamada'),
-        email: Domain::ValueObject::User::UserEmail.build(email),
+        email: Domain::ValueObject::User::UserEmail.build(test_email),
         auth_user: {
-          email: Domain::ValueObject::User::UserEmail.build(email),
+          email: Domain::ValueObject::User::UserEmail.build(test_email),
           password_digest: Domain::ValueObject::AuthUser::PasswordDigest.build('Password123!')
         }
       }
     end
 
-    before do
-      rom_repo = instance_double(Infrastructure::Repository::Rom::User::UserRomRepository,
-                                 create_with_auth_user: infra_entity)
-      allow(Infrastructure::Repository::Rom::User::UserRomRepository).to receive(:new).and_return(rom_repo)
-      allow(repo).to receive(:resolve).and_return(rom_repo)
+    let(:rom) do
+      instance_double(Infrastructure::Repository::Rom::User::UserRomRepository,
+                      create_with_auth_user: infra_entity)
     end
 
     it 'returns domain entities' do
@@ -264,12 +263,12 @@ RSpec.describe Infrastructure::Repository::User::UserRepository do
     auth_user_struct = Struct.new(
       :id, :user_id, :email, :password_digest,
       :provider, :is_active, :last_login_at
-    ).new(auth_user_id, user_id, email, 'Password123!', 'email', true, nil)
+    ).new(test_auth_user_id, test_user_id, test_email, 'Password123!', 'email', true, nil)
 
     Struct.new(
       :id, :first_name, :last_name, :email,
       :session_version, :auth_user
-    ).new(user_id, 'Taro', 'Yamada', email, 1, auth_user_struct)
+    ).new(test_user_id, 'Taro', 'Yamada', test_email, 1, auth_user_struct)
   end
 
   describe 'Infrastructure::Entity::User::UserEntity' do

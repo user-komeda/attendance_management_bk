@@ -18,8 +18,8 @@ module Infrastructure
 
           def create_with_auth_user: (untyped attrs) -> untyped
 
-          # @rbs (String email) -> ::Infrastructure::Entity::User::UserEntity?
-          def find_by_email: (String email) -> ::Infrastructure::Entity::User::UserEntity?
+          # @rbs (email: String) -> ::Infrastructure::Entity::User::UserEntity?
+          def find_by_email: (email: String) -> ::Infrastructure::Entity::User::UserEntity?
         end
       end
     end

@@ -1,4 +1,5 @@
-import type { ActionResultOf, FormDataActionOf } from '~/types/action'
+import type { FormAction } from '@solidjs/router'
+import type { ActionResultOf } from '~/types/action'
 
 import { Button } from '~/components/ui/button'
 import { Flex } from '~/components/ui/flex'
@@ -9,15 +10,14 @@ import { useCreateContentApi } from '~/hooks/contentApi/useCreateContentApi'
 import { CreateContentApiWithFieldsSchema } from '~/schema/contentApi/createContentApiWithFieldsSchhema'
 
 export type ApiType = 'list' | 'object'
-type CreateContentApiAction = FormDataActionOf<
-  typeof CreateContentApiWithFieldsSchema
->
 export type CreateContentApiResult = ActionResultOf<
   typeof CreateContentApiWithFieldsSchema
 >
 
-// eslint-disable-next-line max-lines-per-function
-export const CreateForm = (props: { action: CreateContentApiAction }) => {
+export const CreateForm = <V extends unknown[]>(props: {
+  action: FormAction<[FormData], CreateContentApiResult, V>
+  // eslint-disable-next-line max-lines-per-function
+}) => {
   const { step, submission, result, handleNext, handleBack } =
     useCreateContentApi({
       action: props.action,
@@ -29,13 +29,21 @@ export const CreateForm = (props: { action: CreateContentApiAction }) => {
       method="post"
       class="min-h-screen bg-white px-8 py-8"
     >
-      <section classList={{ hidden: step() !== 'basic' }}>
+      <section class={{ hidden: step() !== 'basic' }}>
         <BasicInfo result={result} />
 
         <Flex justifyContent="end" class="mx-auto mt-8 max-w-[760px]">
           <Button
             type="button"
-            onClick={(event) => handleNext('basic', 'type', event)}
+            onClick={(event) => {
+              handleNext(
+                'basic',
+                'type',
+                event as unknown as MouseEvent & {
+                  currentTarget: HTMLButtonElement
+                },
+              )
+            }}
             class="h-10"
           >
             次へ
@@ -43,7 +51,7 @@ export const CreateForm = (props: { action: CreateContentApiAction }) => {
         </Flex>
       </section>
 
-      <section classList={{ hidden: step() !== 'type' }}>
+      <section class={{ hidden: step() !== 'type' }}>
         <TypeSelect result={result} />
 
         <Flex class="mx-auto mt-8 max-w-[680px]">
@@ -57,7 +65,15 @@ export const CreateForm = (props: { action: CreateContentApiAction }) => {
 
           <Button
             type="button"
-            onClick={(event) => handleNext('type', 'schema', event)}
+            onClick={(event) => {
+              handleNext(
+                'type',
+                'schema',
+                event as unknown as MouseEvent & {
+                  currentTarget: HTMLButtonElement
+                },
+              )
+            }}
             class="h-10"
           >
             次へ
@@ -65,7 +81,7 @@ export const CreateForm = (props: { action: CreateContentApiAction }) => {
         </Flex>
       </section>
 
-      <section classList={{ hidden: step() !== 'schema' }}>
+      <section class={{ hidden: step() !== 'schema' }}>
         <SchemaConfig result={result} />
 
         <Flex class="mx-auto mt-8 max-w-[760px]">

@@ -16,34 +16,36 @@ const WorkspaceCreateActionArea = (
     formId: string
   },
 ) => {
-  const { submission, handleClose, formId } = props
   return (
     <div class="mt-6 flex justify-end gap-2">
       <Button
         type="button"
         variant="outline"
-        onClick={handleClose}
-        disabled={submission.pending}
+        onClick={props.handleClose}
+        disabled={props.submission.pending}
       >
         キャンセル
       </Button>
 
-      <Button type="submit" form={formId} disabled={submission.pending}>
-        {submission.pending ? '追加中...' : '追加'}
+      <Button
+        type="submit"
+        form={props.formId}
+        disabled={props.submission.pending}
+      >
+        {props.submission.pending ? '追加中...' : '追加'}
       </Button>
     </div>
   )
 }
 
 const Content = (props: Pick<CreateWorkspace, 'submission'>) => {
-  const { submission } = props
   return (
     <div class="space-y-4">
       <div>
         <FormInputText
           name={'name'}
           label={'ワークスペース名'}
-          result={submission.result}
+          result={props.submission.result}
         />
       </div>
 
@@ -51,7 +53,7 @@ const Content = (props: Pick<CreateWorkspace, 'submission'>) => {
         <FormInputText
           name={'slug'}
           label={'ワークスペースID'}
-          result={submission.result}
+          result={props.submission.result}
         />
       </div>
 
@@ -59,7 +61,7 @@ const Content = (props: Pick<CreateWorkspace, 'submission'>) => {
         サービスIDは英小文字・数字・ハイフンのみ使用できます。
       </p>
 
-      <Show when={findActionMessage(submission.result)}>
+      <Show when={findActionMessage(props.submission.result)}>
         {(message) => <p class="text-destructive text-sm">{message()}</p>}
       </Show>
     </div>
