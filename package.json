@@ -16,7 +16,7 @@
     "dotenv": "18.0.10",
     "infisicalLauncher": "git+ssh://git@github.com:user-komeda/infisicalLauncher.git",
     "lefthook": "2.3.3",
-    "turbo": "2.11.14"
+    "turbo": "2.11.15"
   },
   "resolutions": {
     "tar": "8.1.8"
