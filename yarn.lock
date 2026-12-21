@@ -3948,7 +3948,7 @@ __metadata:
     eslint-plugin-testing-library: "npm:7.16.3"
     eslint-plugin-unused-imports: "npm:4.4.1"
     filesystem-routing: "npm:0.5.0"
-    h3: "npm:2.1.1"
+    h3: "npm:2.1.2"
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
     jose: "npm:^6.2.12"
     jsdom: "npm:31.0.1"
@@ -4138,12 +4138,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"h3@npm:2.1.1":
-  version: 2.1.1
-  resolution: "h3@npm:2.1.1"
+"h3@npm:2.1.2":
+  version: 2.1.2
+  resolution: "h3@npm:2.1.2"
   dependencies:
     rou3: "npm:^1.0.0"
-    srvx: "npm:^1.0.10"
+    srvx: "npm:^1.0.11"
   peerDependencies:
     crossws: ^0.4.12
     ocache: ">=0.3.0"
@@ -4154,7 +4154,7 @@ __metadata:
       optional: true
   bin:
     h3: ./bin/h3.mjs
-  checksum: 10c0/12b7439529ba8e913a019f4f9cd3665cae472b43d52201083f17d28561ba94d594d301dbb6ed6f13eacabb9d71f4168bb55bb7a02f266eb91ec78c75535c68e4
+  checksum: 10c0/3031f9515663cc01609c4adf30aee1affada76f1e72b83ea8ac39fa89285b5a037d902f1b02e1f843008979253d17aa718090fb9d5babc3c06d7fb6e1aaa48ef
   languageName: node
   linkType: hard
 
@@ -6109,12 +6109,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"srvx@npm:^1.0.10":
-  version: 1.0.10
-  resolution: "srvx@npm:1.0.10"
+"srvx@npm:^1.0.11":
+  version: 1.0.11
+  resolution: "srvx@npm:1.0.11"
   bin:
     srvx: ./bin/srvx.mjs
-  checksum: 10c0/97d9b152013d9bb89f0a03245c76348afacf8668207dad8f22bf085a6c47fcf104b0bc78ea2d6d4ae2af50be0fb6001ea250b46b0f9f2a1798fdf2dd2e67d1e9
+  checksum: 10c0/9a70782a80e16be66a5801fb384d47caa9852be191196aadc07e3b5f9992830944943d7c0f067ddabf33b247095eaf384a6639db0f640c8e27ba821e2df04f74
   languageName: node
   linkType: hard
 
