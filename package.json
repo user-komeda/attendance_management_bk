@@ -16,10 +16,10 @@
     "dotenv": "18.0.10",
     "infisicalLauncher": "git+ssh://git@github.com:user-komeda/infisicalLauncher.git",
     "lefthook": "2.3.3",
-    "turbo": "2.11.16"
+    "turbo": "2.11.17"
   },
   "resolutions": {
-    "tar": "8.1.9"
+    "tar": "8.1.10"
   },
   "packageManager": "yarn@4.19.0",
   "dependencies": {

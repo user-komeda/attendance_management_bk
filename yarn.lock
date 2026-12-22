@@ -869,11 +869,11 @@ __metadata:
   linkType: hard
 
 "@lucide/solid@npm:^1.84.0":
-  version: 1.93.0
-  resolution: "@lucide/solid@npm:1.93.0"
+  version: 1.94.0
+  resolution: "@lucide/solid@npm:1.94.0"
   peerDependencies:
     solid-js: ^2.0.0-rc.0
-  checksum: 10c0/d1ab500cd9616b1357d06fb2d41d53fe43d20096b14d4a2229a5fd3cfe5b16a72edc50906adad0f7927c8fbd761f08e95c5cdafc9e61e281648fa2187baf78cd
+  checksum: 10c0/0d30d061756978e4fccc6b0598f72ae211ec90843c718a74a81cd6c274cc844c01bbbbc7520f7187dfc5f92062d2a322f89b22fd1a15c3d91fa9b20e5a33490b
   languageName: node
   linkType: hard
 
@@ -1074,14 +1074,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:1.66.0":
-  version: 1.66.0
-  resolution: "@playwright/test@npm:1.66.0"
+"@playwright/test@npm:1.66.1":
+  version: 1.66.1
+  resolution: "@playwright/test@npm:1.66.1"
   dependencies:
-    playwright: "npm:1.66.0"
+    playwright: "npm:1.66.1"
   bin:
     playwright: cli.js
-  checksum: 10c0/506a1a4d4edced164783399aa92238cd71bca78ad8d420f29c2cdb4708ca670709e87f3ba31902fb9fc018060170d3fb0afc3e809531295cbdb92812ad853433
+  checksum: 10c0/4b1f0bb01762a97bd96c1d83e425a90537dd116ce0322439d1ba005525733cee1a05ab54f8a68f76b00a264ec5177e46b276028a6a002f7e2c31154afd61cb95
   languageName: node
   linkType: hard
 
@@ -1987,44 +1987,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turbo/darwin-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/darwin-64@npm:2.11.16"
+"@turbo/darwin-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-64@npm:2.11.17"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/darwin-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/darwin-arm64@npm:2.11.16"
+"@turbo/darwin-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-arm64@npm:2.11.17"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/linux-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/linux-64@npm:2.11.16"
+"@turbo/linux-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/linux-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/linux-arm64@npm:2.11.16"
+"@turbo/linux-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-arm64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/windows-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/windows-64@npm:2.11.16"
+"@turbo/windows-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-64@npm:2.11.17"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/windows-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/windows-arm64@npm:2.11.16"
+"@turbo/windows-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-arm64@npm:2.11.17"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -2365,21 +2365,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui-sdk/core@npm:0.1.0-beta.25":
-  version: 0.1.0-beta.25
-  resolution: "@ui-sdk/core@npm:0.1.0-beta.25"
-  checksum: 10c0/62bf9d6fb9fd71707395aec7f92cf0dd6ea72ad2bc2ad8e5b3753edb059e0f8ad8040787e7500a2f92745c55b316ddf029a5d28353c63f37ff98420b4db3cff9
+"@ui-sdk/core@npm:0.1.0-beta.26":
+  version: 0.1.0-beta.26
+  resolution: "@ui-sdk/core@npm:0.1.0-beta.26"
+  checksum: 10c0/ef4a1fbc6be82a20011777db9f7f257a3f879e0b24cbbcd24053ef73da8c47654985c5001afb8d7625497cae5870fd840afbd9e5947d7d54e7c0de2342829db1
   languageName: node
   linkType: hard
 
-"@ui-sdk/solid@npm:0.1.0-beta.25":
-  version: 0.1.0-beta.25
-  resolution: "@ui-sdk/solid@npm:0.1.0-beta.25"
+"@ui-sdk/solid@npm:0.1.0-beta.26":
+  version: 0.1.0-beta.26
+  resolution: "@ui-sdk/solid@npm:0.1.0-beta.26"
   peerDependencies:
     "@solidjs/web": ^2.0.0
-    "@ui-sdk/core": ^0.1.0-beta.25
+    "@ui-sdk/core": ^0.1.0-beta.26
     solid-js: ^2.0.0
-  checksum: 10c0/8bea4d858c422763fbf49f7c3926faba3c7b037066143cc781fb8d3f826be9985ef490eab15d167d9169cf29380969a39010ebf985ea2c2cfb2864d383ccd3dd
+  checksum: 10c0/6012b481b79867d7a55ed8cd3d1af50a1a8ef5c3267adcfd8f1d8a962a331d3edb46fadfe2bf8f2dc1dedf6146e6011f432a8c6214a4506b14d0a5b49c797a0a
   languageName: node
   linkType: hard
 
@@ -2840,7 +2840,7 @@ __metadata:
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
     lefthook: "npm:2.3.3"
     redis: "npm:^6.3.0"
-    turbo: "npm:2.11.16"
+    turbo: "npm:2.11.17"
     uuid: "npm:^14.0.2"
   languageName: unknown
   linkType: soft
@@ -3924,7 +3924,7 @@ __metadata:
     "@eslint/compat": "npm:2.1.1"
     "@eslint/js": "npm:10.0.1"
     "@lucide/solid": "npm:^1.84.0"
-    "@playwright/test": "npm:1.66.0"
+    "@playwright/test": "npm:1.66.1"
     "@solidjs/router": "npm:^2.0.1"
     "@solidjs/testing-library": "npm:1.0.0-rc.2"
     "@solidjs/vite-plugin": "npm:3.0.1"
@@ -3936,8 +3936,8 @@ __metadata:
     "@testing-library/user-event": "npm:14.6.15"
     "@types/jsdom": "npm:30.0.0"
     "@types/node": "npm:26.6.12"
-    "@ui-sdk/core": "npm:0.1.0-beta.25"
-    "@ui-sdk/solid": "npm:0.1.0-beta.25"
+    "@ui-sdk/core": "npm:0.1.0-beta.26"
+    "@ui-sdk/solid": "npm:0.1.0-beta.26"
     "@vitest/coverage-v8": "npm:5.1.2"
     "@vitest/eslint-plugin": "npm:1.6.28"
     class-variance-authority: "npm:^0.7.1"
@@ -3955,7 +3955,7 @@ __metadata:
     eslint-plugin-testing-library: "npm:7.16.3"
     eslint-plugin-unused-imports: "npm:4.4.1"
     filesystem-routing: "npm:0.5.0"
-    h3: "npm:2.1.1"
+    h3: "npm:2.1.2"
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
     jose: "npm:^6.2.12"
     jsdom: "npm:31.3.0"
@@ -4145,12 +4145,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"h3@npm:2.1.1":
-  version: 2.1.1
-  resolution: "h3@npm:2.1.1"
+"h3@npm:2.1.2":
+  version: 2.1.2
+  resolution: "h3@npm:2.1.2"
   dependencies:
     rou3: "npm:^1.0.0"
-    srvx: "npm:^1.0.10"
+    srvx: "npm:^1.0.11"
   peerDependencies:
     crossws: ^0.4.12
     ocache: ">=0.3.0"
@@ -4161,7 +4161,7 @@ __metadata:
       optional: true
   bin:
     h3: ./bin/h3.mjs
-  checksum: 10c0/12b7439529ba8e913a019f4f9cd3665cae472b43d52201083f17d28561ba94d594d301dbb6ed6f13eacabb9d71f4168bb55bb7a02f266eb91ec78c75535c68e4
+  checksum: 10c0/3031f9515663cc01609c4adf30aee1affada76f1e72b83ea8ac39fa89285b5a037d902f1b02e1f843008979253d17aa718090fb9d5babc3c06d7fb6e1aaa48ef
   languageName: node
   linkType: hard
 
@@ -5548,23 +5548,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.66.0":
-  version: 1.66.0
-  resolution: "playwright-core@npm:1.66.0"
+"playwright-core@npm:1.66.1":
+  version: 1.66.1
+  resolution: "playwright-core@npm:1.66.1"
   bin:
     playwright-core: cli.js
-  checksum: 10c0/10db7b6261ce140aed0be988c7d461e7c07b3d280f3a1c8b2c08c9fc8adb95ac3b4a211c6a43be1b84f2f373c9fff6a7d43c7df90dd08ae60dc2bdef99a1af5d
+  checksum: 10c0/756f1267b1f2d280dce04b21779852c4f39654f42da74270fa3123145a732c44077574f204f7bbc979e54fac8a75ebbf884372b5e1885f07fc2f763b66d55d9b
   languageName: node
   linkType: hard
 
-"playwright@npm:1.66.0":
-  version: 1.66.0
-  resolution: "playwright@npm:1.66.0"
+"playwright@npm:1.66.1":
+  version: 1.66.1
+  resolution: "playwright@npm:1.66.1"
   dependencies:
-    playwright-core: "npm:1.66.0"
+    playwright-core: "npm:1.66.1"
   bin:
     playwright: cli.js
-  checksum: 10c0/5d1747bb6f1a51cd0b684ee2f9cdd78c4146e166a9e2619066c66b14fbfc76d15faa4bd744c02ca16a3a9d4e4c39c1541e1d6cc84c37116dbaf25d6c68678932
+  checksum: 10c0/e1083bd9909303333a81b134ed51b11d0f8c8784cc3a5625103b0f7c0eb182bdd67802367c8270680de857e63dc52b809016d4a998f480c1ca8f1334bf112456
   languageName: node
   linkType: hard
 
@@ -6117,12 +6117,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"srvx@npm:^1.0.10":
-  version: 1.0.10
-  resolution: "srvx@npm:1.0.10"
+"srvx@npm:^1.0.11":
+  version: 1.0.11
+  resolution: "srvx@npm:1.0.11"
   bin:
     srvx: ./bin/srvx.mjs
-  checksum: 10c0/97d9b152013d9bb89f0a03245c76348afacf8668207dad8f22bf085a6c47fcf104b0bc78ea2d6d4ae2af50be0fb6001ea250b46b0f9f2a1798fdf2dd2e67d1e9
+  checksum: 10c0/9a70782a80e16be66a5801fb384d47caa9852be191196aadc07e3b5f9992830944943d7c0f067ddabf33b247095eaf384a6639db0f640c8e27ba821e2df04f74
   languageName: node
   linkType: hard
 
@@ -6295,10 +6295,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:8.1.9":
-  version: 8.1.9
-  resolution: "tar@npm:8.1.9"
-  checksum: 10c0/93e9b51c1bf6ad6ab62b230a5684b173b018f5f89f17d2bc9859871145b0e1e2bc41a326be3e71777e91de490fe95507e70876cd18bfa983e622852312e193f3
+"tar@npm:8.1.10":
+  version: 8.1.10
+  resolution: "tar@npm:8.1.10"
+  checksum: 10c0/04b9b0c845696115011ecb7b1d2bf79e8e2ca039d480105b2ad2a048cf487a0396c9c2f6ece2cbbca0eaa19c41cdab607606d2991ebbb74edf78a7eca16403ae
   languageName: node
   linkType: hard
 
@@ -6415,16 +6415,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo@npm:2.11.16":
-  version: 2.11.16
-  resolution: "turbo@npm:2.11.16"
+"turbo@npm:2.11.17":
+  version: 2.11.17
+  resolution: "turbo@npm:2.11.17"
   dependencies:
-    "@turbo/darwin-64": "npm:2.11.16"
-    "@turbo/darwin-arm64": "npm:2.11.16"
-    "@turbo/linux-64": "npm:2.11.16"
-    "@turbo/linux-arm64": "npm:2.11.16"
-    "@turbo/windows-64": "npm:2.11.16"
-    "@turbo/windows-arm64": "npm:2.11.16"
+    "@turbo/darwin-64": "npm:2.11.17"
+    "@turbo/darwin-arm64": "npm:2.11.17"
+    "@turbo/linux-64": "npm:2.11.17"
+    "@turbo/linux-arm64": "npm:2.11.17"
+    "@turbo/windows-64": "npm:2.11.17"
+    "@turbo/windows-arm64": "npm:2.11.17"
   dependenciesMeta:
     "@turbo/darwin-64":
       optional: true
@@ -6440,7 +6440,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10c0/456ee65a903052e2d6c0a3214ec254d5acaa070568c7357e6eff73371d9a26b24b9573dba91c30387dce7913c1d2ae0644a851985d940b7c62782d99e03decc7
+  checksum: 10c0/6f9204f8ca26645e6f08ad5a270c1cde73f90b226d4c45cdfc547bd304199d55017a9801d6d3f49f93ddf66a4241c79136e45e94bf855437e612cfeab96d5489
   languageName: node
   linkType: hard
 
