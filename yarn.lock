@@ -1933,12 +1933,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/table-core@npm:9.3.3":
-  version: 9.3.3
-  resolution: "@tanstack/table-core@npm:9.3.3"
+"@tanstack/table-core@npm:9.3.4":
+  version: 9.3.4
+  resolution: "@tanstack/table-core@npm:9.3.4"
   dependencies:
     "@tanstack/store": "npm:^0.11.3"
-  checksum: 10c0/b54663de2a33e4b82c3cc77e4b56c09fffa25da2631ee3a4a6029b9c6d207e0df614564848c1eb14a94dafc59636bcaca466f0f3483b49543f9f8796d642168e
+  checksum: 10c0/1f1f17002ad44df5c2bd43417b013123b350aa87455124bfd6fc18d72d83b3120a0da12c040a4c5a2cc8925e88b4958dec2b8776fc62a0dbfa2d14072a028bfc
   languageName: node
   linkType: hard
 
@@ -3930,7 +3930,7 @@ __metadata:
     "@solidjs/vite-plugin": "npm:3.0.1"
     "@solidjs/web": "npm:^2.0.3"
     "@tailwindcss/vite": "npm:4.3.5"
-    "@tanstack/table-core": "npm:9.3.3"
+    "@tanstack/table-core": "npm:9.3.4"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/jest-dom": "npm:8.0.0"
     "@testing-library/user-event": "npm:14.6.15"
